@@ -21,6 +21,7 @@
         "name": "appleskin-neoforge-mc26.3-3.0.10.jar"
       },
       "support": "native",
+      "mod": "appleskin",
       "test": {
         "file": "crates/client/src/scenario_appleskin.rs",
         "name": "icons_from_jar"
@@ -45,6 +46,7 @@
         "name": "ls_spooky_foods-1.0.3-neoforge-26.3.jar"
       },
       "support": "native",
+      "mod": "ls_spooky_foods",
       "test": {
         "file": "mods/ls_spooky_foods/tests/integration/jar_coverage.rs",
         "name": "every_jar_file_parses"
@@ -69,6 +71,7 @@
         "name": "mcw-windows-2.4.3-mc26.3neoforge.jar"
       },
       "support": "native",
+      "mod": "mcwwindows",
       "test": {
         "file": "mods/mcwwindows/tests/integration/jar_coverage.rs",
         "name": "every_jar_file_parses"
@@ -93,9 +96,60 @@
         "name": "Waddles-neoforge-26.3-0.15.0.jar"
       },
       "support": "native",
+      "mod": "waddles",
       "test": {
         "file": "mods/waddles/tests/integration/jar_waddles.rs",
         "name": "spawn_egg_icon_from_jar"
+      }
+    },
+    {
+      "kind": "mod",
+      "name": "Carry On",
+      "modrinth": {
+        "project": "joEfVgkn",
+        "version": "Z1mEZ2F3",
+        "number": "2.12.4"
+      },
+      "file": {
+        "name": "carryon-neoforge-26.3-2.12.4.jar",
+        "size": 379779,
+        "sha1": "c30988f66ee985fe7a4a2c1d48a6d7e488d37165",
+        "sha512": "0307073760999a533fbaa4e652a661c494464774c9772aec3bae637f55870ee9ed28dfb76654f6a3fdae67f66ceaf68e70dd2c222ed4a4e486eb758458183bfb"
+      },
+      "install": {
+        "dir": "mods",
+        "name": "carryon-neoforge-26.3-2.12.4.jar"
+      },
+      "support": "native",
+      "mod": "carryon",
+      "test": {
+        "file": "mods/carryon/tests/integration/jar_carryon.rs",
+        "name": "jar_is_recognized_and_kept"
+      }
+    },
+    {
+      "kind": "mod",
+      "name": "Mouse Tweaks",
+      "modrinth": {
+        "project": "aC3cM3Vq",
+        "version": "f4tPRGDq",
+        "number": "26.3-2.31-neoforge"
+      },
+      "file": {
+        "name": "MouseTweaks-neoforge-mc26.3-2.31.jar",
+        "size": 74133,
+        "sha1": "de224d4e3c270b749345c3a6703b51336a3ce5d3",
+        "sha512": "93e7ac34bbc15de635073722054b11fed3981e0f39954286e8a57214ce5ce007e5562882cb81cd230c8ea49970970c84548cfc598332c539777986090b090798"
+      },
+      "install": {
+        "dir": "mods",
+        "name": "MouseTweaks-neoforge-mc26.3-2.31.jar"
+      },
+      "support": "native",
+      "mod": "mousetweaks",
+      "test": {
+        "file": "mods/mousetweaks/tests/integration/jar_mousetweaks.rs",
+        "name": "jar_is_recognized_and_kept"
       }
     },
     {
@@ -168,6 +222,30 @@
       "test": {
         "file": "crates/jvmbridge/tests/integration/jar_compat_bridge.rs",
         "name": "fences_jar_works"
+      }
+    },
+    {
+      "kind": "mod",
+      "name": "Macaw's Furniture",
+      "modrinth": {
+        "project": "dtWC90iB",
+        "version": "uozKZar1",
+        "number": "3.4.2"
+      },
+      "file": {
+        "name": "mcw-furniture-3.4.2-mc26.3neoforge.jar",
+        "size": 2450372,
+        "sha1": "f8aed8896b25c9fcd205aa22663ca3383c03b56d",
+        "sha512": "0bd481f1c29ec86a82a366fcdc63118eacd952638637142f62d98afa1be65cef903878aadb8ef99fd1b93b04a4a3b0af33e6395b6fa9c510b17574849c520fa5"
+      },
+      "install": {
+        "dir": "mods",
+        "name": "mcw-furniture-3.4.2-mc26.3neoforge.jar"
+      },
+      "support": "bridge",
+      "test": {
+        "file": "crates/jvmbridge/tests/integration/jar_compat_bridge_furniture.rs",
+        "name": "furniture_jar_registers"
       }
     },
     {
@@ -336,6 +414,54 @@
       "test": {
         "file": "crates/structure/tests/integration/jar_structure_templates.rs",
         "name": "every_jar_template_matches_vanilla"
+      }
+    },
+    {
+      "kind": "shader",
+      "name": "BSL Shaders",
+      "modrinth": {
+        "project": "Q1vvjJYV",
+        "version": "7va59jcf",
+        "number": "10.1.10"
+      },
+      "file": {
+        "name": "BSL_v10.1.10.zip",
+        "size": 1137708,
+        "sha1": "c9e4e5a1b3be923201347335a8e3fbd152b4147e",
+        "sha512": "006d309d1283ba95da1f8b6f85f882c8558e33c44f32b625b4e68a0002179b76d99181716d20081239e221f78e66787c395828abc81b0f28080e89895db8b277"
+      },
+      "install": {
+        "dir": "shaderpacks",
+        "name": "BSL_v10.1.10.zip"
+      },
+      "support": "data",
+      "test": {
+        "file": "crates/shaderpack/tests/integration/jar_shaderpack_verified.rs",
+        "name": "bsl_translates"
+      }
+    },
+    {
+      "kind": "shader",
+      "name": "Complementary Shaders - Reimagined",
+      "modrinth": {
+        "project": "HVnmMxH1",
+        "version": "fokAwHpM",
+        "number": "r5.10.1"
+      },
+      "file": {
+        "name": "ComplementaryReimagined_r5.10.1.zip",
+        "size": 567666,
+        "sha1": "7fc947d1e7032616e39d6adf8a7c5e6fc171b807",
+        "sha512": "0dd864b05e7682b7321111ffce667b7599bf61f8e99a53790a5fd6911cd16809e4b8f381b5d6b316e930e14eafafe1eb8b6e69a99c51459f931078edb224321e"
+      },
+      "install": {
+        "dir": "shaderpacks",
+        "name": "ComplementaryReimagined_r5.10.1.zip"
+      },
+      "support": "data",
+      "test": {
+        "file": "crates/shaderpack/tests/integration/jar_shaderpack_verified.rs",
+        "name": "complementary_translates"
       }
     }
   ]

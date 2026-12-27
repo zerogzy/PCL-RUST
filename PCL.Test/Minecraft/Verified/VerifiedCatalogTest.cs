@@ -31,6 +31,23 @@ public class VerifiedCatalogTest
     }
 
     [TestMethod]
+    public void PortedModId_IsReadAndCannotBreakTheCommandLine()
+    {
+        var item = _Item();
+        item["mod"] = "ls_spooky_foods";
+        Assert.AreEqual(
+            "ls_spooky_foods",
+            VerifiedCatalog.Parse(_Catalog(item)).Items.Single().PortedModId);
+
+        foreach (var id in new[] { "", "a,b", "a b", "a\"" })
+        {
+            var bad = _Item();
+            bad["mod"] = id;
+            Assert.ThrowsExactly<InvalidDataException>(() => VerifiedCatalog.Parse(_Catalog(bad)));
+        }
+    }
+
+    [TestMethod]
     public void FindRemoteFile_RequiresProjectVersionAndHash()
     {
         var catalog = VerifiedCatalog.Parse(_Catalog(_Item()));

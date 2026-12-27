@@ -214,6 +214,10 @@ public static partial class GameLaunch
             $"{instance.PathInstance}{instance.Name}.jar",
             _GetRustMcLogPath(instance))
         {
+            Mods = RustMcGame.GetPortedMods(
+                instance.PathIndie,
+                VerifiedCatalogService.Current,
+                LocalComp.GetSha512),
             World = currentLaunchOptions?.WorldName,
             ExtraArguments = string.IsNullOrEmpty(instanceArguments)
                 ? Config.Launch.GameArgs

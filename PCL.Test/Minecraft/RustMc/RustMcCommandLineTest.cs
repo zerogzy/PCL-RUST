@@ -30,6 +30,17 @@ public sealed class RustMcCommandLineTest
     }
 
     [TestMethod]
+    public void EnablesListedModsUnlessTheUserChoseThem()
+    {
+        var line = new RustMcCommandLine(@"D:\g", @"D:\j", @"D:\l") { Mods = ["incontrol", "waddles"] };
+
+        Assert.EndsWith("""--mods "incontrol,waddles" --mods-dir x""",
+            (line with { ExtraArguments = "--mods-dir x" }).ToString());
+        Assert.EndsWith("""--log "D:\l" --size 1x1 --mods appleskin""",
+            (line with { ExtraArguments = "--size 1x1 --mods appleskin" }).ToString());
+    }
+
+    [TestMethod]
     public void RejectsValuesThatBreakQuoting()
     {
         var line = new RustMcCommandLine(@"D:\g", @"D:\j", @"D:\l");
