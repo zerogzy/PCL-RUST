@@ -2,9 +2,11 @@ using System.Diagnostics;
 using PCL.Core.App;
 using PCL.Core.App.Localization;
 using PCL.Core.Logging;
+using PCL.Core.Minecraft.Java;
 using PCL.Core.Minecraft.Profile;
 using PCL.Core.Minecraft.Profile.Models;
 using PCL.Core.Minecraft.RustMc;
+using PCL.Core.Minecraft.Verified;
 using PCL.Core.Minecraft.Watcher;
 
 namespace PCL;
@@ -12,6 +14,12 @@ namespace PCL;
 public static partial class GameLaunch
 {
     private const int CrashLogLines = 15;
+
+    /// <summary>客户端的兼容桥至少要这个版本的 Java。</summary>
+    private const int RustMcJavaVersion = 25;
+
+    /// <summary>这次启动给兼容桥用的 Java 目录；用不着或玩家自己指定过时是 null。</summary>
+    private static string? _rustMcJavaHome;
 
     private static string _GetRustMcLogPath(McInstance instance)
     {
@@ -79,6 +87,14 @@ public static partial class GameLaunch
         return
         [
             mcLoginLoader,
+            new Loading.LoaderTask<int, int>(
+                Lang.Text("Minecraft.Launch.Stage.GetJava"),
+                _SelectRustMcJava)
+            {
+                ProgressWeight = 4d,
+                Identifier = LaunchStageGetJavaId,
+                DisplayNameFactory = () => Lang.Text("Minecraft.Launch.Stage.GetJava")
+            },
             new Loading.LoaderCombo<string>(
                 Lang.Text("Minecraft.Launch.Stage.CompleteFiles"),
                 GameDownload.DlClientFix(
@@ -124,6 +140,43 @@ public static partial class GameLaunch
                 DisplayNameFactory = () => Lang.Text("Minecraft.Launch.Stage.End")
             }
         ];
+    }
+
+    private static void _SelectRustMcJava(Loading.LoaderTask<int, int> task)
+    {
+        _rustMcJavaHome = null;
+        var directory = InstanceList.McMcInstanceSelected!.PathIndie;
+        if (RustMcGame.HasOwnJava(directory)
+            || !RustMcGame.NeedsJava(
+                directory,
+                VerifiedCatalogService.Current,
+                LocalComp.GetSha512))
+            return;
+
+        lock (JavaRuntime.JavaLock)
+        {
+            var java = SelectJava();
+            if (java is null)
+            {
+                if (!JavaRuntime.JavaDownloadConfirm($"Java {RustMcJavaVersion}"))
+                    throw new CancelledException();
+                _DownloadJava(task, RustMcJavaVersion.ToString());
+                if (task.IsAborted)
+                    return;
+                java = SelectJava()
+                    ?? throw new Exception(Lang.Text("Minecraft.Launch.Error.NoJava"));
+            }
+
+            McLaunchLog($"兼容桥用的 Java：{java}");
+            _rustMcJavaHome = Path.GetDirectoryName(
+                Path.TrimEndingDirectorySeparator(java.Installation.JavaFolder));
+        }
+
+        static JavaEntry? SelectJava() =>
+            JavaRuntime.JavaSelect(
+                new Version(RustMcJavaVersion, 0, 0, 0),
+                new Version(999, 999, 999, 999),
+                enforceVersionRange: true);
     }
 
     private static void _PrepareRustMcDirectory(McInstance instance)
@@ -174,6 +227,8 @@ public static partial class GameLaunch
             UseShellExecute = false,
             CreateNoWindow = true
         };
+        if (_rustMcJavaHome is not null)
+            startInfo.Environment["JAVA_HOME"] = _rustMcJavaHome;
         var process = Process.Start(startInfo)
             ?? throw new InvalidOperationException("系统没有返回新进程");
         McLaunchLog($"已启动 rust-mc（{process.Id}）：{startInfo.FileName} {arguments}");

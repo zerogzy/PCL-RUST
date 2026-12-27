@@ -8,6 +8,12 @@ namespace PCL;
 
 public static partial class LocalComp
 {
+    /// <summary>文件的 SHA-512，算过的从缓存取。</summary>
+    internal static string GetSha512(string path)
+    {
+        return HashCache.Value.GetSHA512Async(path).GetAwaiter().GetResult();
+    }
+
     public partial class LocalCompFile
     {
         public delegate void OnCompUpdateEventHandler(LocalCompFile sender);
@@ -52,8 +58,7 @@ public static partial class LocalComp
 
         internal void CheckVerified(VerifiedCatalog catalog, CompType type)
         {
-            var sha512 = HashCache.Value.GetSHA512Async(path).GetAwaiter().GetResult();
-            IsUnverified = !IsVerifiedContent(catalog, sha512, type);
+            IsUnverified = !IsVerifiedContent(catalog, GetSha512(path), type);
         }
 
         // 类别也要一致：数据包放进 mods 里，游戏不会读

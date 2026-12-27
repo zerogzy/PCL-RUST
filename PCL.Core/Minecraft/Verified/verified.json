@@ -52,30 +52,6 @@
     },
     {
       "kind": "mod",
-      "name": "Macaw's Furniture",
-      "modrinth": {
-        "project": "dtWC90iB",
-        "version": "uozKZar1",
-        "number": "3.4.2"
-      },
-      "file": {
-        "name": "mcw-furniture-3.4.2-mc26.3neoforge.jar",
-        "size": 2450372,
-        "sha1": "f8aed8896b25c9fcd205aa22663ca3383c03b56d",
-        "sha512": "0bd481f1c29ec86a82a366fcdc63118eacd952638637142f62d98afa1be65cef903878aadb8ef99fd1b93b04a4a3b0af33e6395b6fa9c510b17574849c520fa5"
-      },
-      "install": {
-        "dir": "mods",
-        "name": "mcw-furniture-3.4.2-mc26.3neoforge.jar"
-      },
-      "support": "native",
-      "test": {
-        "file": "mods/mcwfurnitures/tests/integration/jar_coverage.rs",
-        "name": "every_counter_file_parses"
-      }
-    },
-    {
-      "kind": "mod",
       "name": "Macaw's Windows",
       "modrinth": {
         "project": "C7I0BCni",

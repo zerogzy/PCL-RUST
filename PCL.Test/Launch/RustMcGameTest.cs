@@ -1,6 +1,8 @@
 using System;
 using System.IO;
+using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using PCL.Core.Minecraft.Verified;
 
 namespace PCL.Test.Launch;
 
@@ -45,6 +47,58 @@ public sealed class RustMcGameTest
         Assert.AreEqual(
             Path.Combine(root, "rust-mc") + Path.DirectorySeparatorChar,
             new McInstance(root).PathIndie);
+    }
+
+    [TestMethod]
+    public void JavaIsNeededOnlyForVerifiedBridgeMods()
+    {
+        var catalog = VerifiedCatalogService.Current;
+        var native = catalog.Items.First(item => item.Support == VerifiedSupport.Native);
+        var bridge = catalog.Items.First(item => item.Support == VerifiedSupport.Bridge);
+        var root = Directory.CreateTempSubdirectory("rmc-test-java-").FullName;
+        try
+        {
+            Assert.IsFalse(NeedsJava());
+
+            var mods = Directory.CreateDirectory(Path.Combine(root, "mods")).FullName;
+            File.WriteAllText(Path.Combine(mods, "native.jar"), native.Sha512);
+            File.WriteAllText(Path.Combine(mods, "unknown.jar"), "x");
+            File.WriteAllText(Path.Combine(mods, "off.jar.disabled"), bridge.Sha512);
+            Assert.IsFalse(NeedsJava());
+
+            File.WriteAllText(Path.Combine(mods, "bridge.jar"), bridge.Sha512);
+            Assert.IsTrue(NeedsJava());
+        }
+        finally
+        {
+            Directory.Delete(root, true);
+        }
+
+        return;
+
+        // 文件里直接写哈希，不用真的模组
+        bool NeedsJava() => RustMcGame.NeedsJava(root, catalog, File.ReadAllText);
+    }
+
+    [TestMethod]
+    public void JavaChosenByThePlayerIsRecognized()
+    {
+        var root = Directory.CreateTempSubdirectory("rmc-test-java-").FullName;
+        try
+        {
+            Assert.IsFalse(RustMcGame.HasOwnJava(root));
+
+            Directory.CreateDirectory(Path.Combine(root, "jre"));
+            Assert.IsTrue(RustMcGame.HasOwnJava(root));
+
+            Directory.Delete(Path.Combine(root, "jre"));
+            File.WriteAllText(Path.Combine(root, "java-home.txt"), "D:\\java");
+            Assert.IsTrue(RustMcGame.HasOwnJava(root));
+        }
+        finally
+        {
+            Directory.Delete(root, true);
+        }
     }
 
     /// <summary>实例的 json 没了、只剩游戏目录时，重装不能把存档一起清掉。</summary>

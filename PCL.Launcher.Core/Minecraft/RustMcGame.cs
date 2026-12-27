@@ -24,6 +24,27 @@ public static class RustMcGame
         return Path.Combine(GetGameDirectory(instance.PathInstance), RustMcAccountFile.FileName);
     }
 
+    /// <summary>装了要走 Java 兼容桥的验证过的模组。没有 Java 时客户端会跳过它们，只写日志。</summary>
+    public static bool NeedsJava(
+        string gameDirectory,
+        VerifiedCatalog catalog,
+        Func<string, string> getSha512)
+    {
+        var mods = Path.Combine(gameDirectory, "mods");
+        return Directory.Exists(mods)
+            && Directory
+                .EnumerateFiles(mods, "*.jar")
+                .Any(file =>
+                    catalog.FindBySha512(getSha512(file))?.Support == VerifiedSupport.Bridge);
+    }
+
+    /// <summary>玩家自己给游戏目录指定过 Java。客户端先看这两处，再看环境变量 JAVA_HOME。</summary>
+    public static bool HasOwnJava(string gameDirectory)
+    {
+        return File.Exists(Path.Combine(gameDirectory, "java-home.txt"))
+            || Directory.Exists(Path.Combine(gameDirectory, "jre"));
+    }
+
     /// <summary>只有版本对得上、没装加载器的原版实例能给 rust-mc 用。</summary>
     public static bool IsSupported(McInstance instance)
     {
