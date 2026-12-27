@@ -3,6 +3,7 @@ using PCL.Core.App.IoC;
 using PCL.Core.App.Localization;
 using PCL.Core.App.Media;
 using PCL.Core.Logging;
+using PCL.Core.Minecraft.RustMc;
 using PCL.Core.Minecraft.Watcher;
 using PCL.Core.UI.Background;
 using PCL.Core.UI.Hints;
@@ -68,7 +69,8 @@ public sealed class GameWatcherUiService : GeneralService
 
     private static void OnSessionCrashed(object? sender, GameSessionCrashedEventArgs e)
     {
-        if (_instance is null)
+        // rust-mc 崩溃时直接给日志，没有 Java 版的错误分析
+        if (_instance is null || !JavaEdition.IsEnabled)
             return;
 
         if (Config.Launch.DisableCrashAnalysis)
