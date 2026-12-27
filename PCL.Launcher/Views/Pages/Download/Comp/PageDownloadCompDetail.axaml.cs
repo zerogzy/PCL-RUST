@@ -10,6 +10,7 @@ using PCL.Core.App.Localization;
 using PCL.Core.IO;
 using PCL.Core.Logging;
 using PCL.Core.Minecraft.ResourceProject;
+using PCL.Core.Minecraft.RustMc;
 using PCL.Core.Platform;
 using PCL.Core.UI;
 using PCL.Core.UI.Dialogs;
@@ -1107,21 +1108,11 @@ public partial class PageDownloadCompDetail : MyPageRight
                 instance.Load();
             var allowedLoaders = GetAllowedLoaders(file, project);
 
-            var subFolder = LocalComp.GetPathNameByCompType(file.Type);
-            if (string.IsNullOrEmpty(subFolder) || subFolder == "Nothing")
-            {
-                HintService.Show(Hints.Error(Lang.Text("Download.Comp.Error.OperationFailed")));
+            var folder = JavaEdition.IsEnabled
+                ? GetJavaInstallFolder(instance, file)
+                : await Comp.GetRustMcInstallFolderAsync(instance, file);
+            if (folder is null)
                 return;
-            }
-
-            var baseFolder = instance.PathIndie;
-            if (instance.Info.HasLabyMod && file.Type == Comp.CompType.Mod)
-                baseFolder = Path.Combine(
-                    baseFolder,
-                    "labymod-neo",
-                    "fabric",
-                    instance.Info.VanillaName);
-            var folder = Path.Combine(baseFolder, subFolder);
             Directory.CreateDirectory(folder);
             var targetPath = Path.Combine(folder, Comp.CompFileNameGet(project, file));
             if (!_installingFiles.Add(file.FileName))
@@ -1167,6 +1158,25 @@ public partial class PageDownloadCompDetail : MyPageRight
                 LauncherLogLevel.Feedback,
                 userSummary: Lang.Text("Download.Comp.Error.OperationFailed"));
         }
+    }
+
+    private static string? GetJavaInstallFolder(McInstance instance, Comp.CompFile file)
+    {
+        var subFolder = LocalComp.GetPathNameByCompType(file.Type);
+        if (string.IsNullOrEmpty(subFolder) || subFolder == "Nothing")
+        {
+            HintService.Show(Hints.Error(Lang.Text("Download.Comp.Error.OperationFailed")));
+            return null;
+        }
+
+        var baseFolder = instance.PathIndie;
+        if (instance.Info.HasLabyMod && file.Type == Comp.CompType.Mod)
+            baseFolder = Path.Combine(
+                baseFolder,
+                "labymod-neo",
+                "fabric",
+                instance.Info.VanillaName);
+        return Path.Combine(baseFolder, subFolder);
     }
 
     private async Task InstallModpackAsync(Comp.CompFile file)

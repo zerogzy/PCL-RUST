@@ -655,6 +655,12 @@
     <sys:String x:Key="Download.Comp.QuickDownload.Hint.NoInstance">当前未选中任何 Minecraft 实例</sys:String>
     <sys:String x:Key="Download.Comp.QuickDownload.Hint.SelectFolder">请选择保存位置</sys:String>
 
+    <!-- Download.Comp.RustMc -->
+
+    <sys:String x:Key="Download.Comp.RustMc.NoWorld">数据包要装在世界里。请先进游戏建一个世界。</sys:String>
+    <sys:String x:Key="Download.Comp.RustMc.NotVerified">这个文件没有验证过能在 rust-mc 里用。</sys:String>
+    <sys:String x:Key="Download.Comp.RustMc.SelectWorld">装到哪个世界？</sys:String>
+
     <!-- Download.Comp.Type -->
 
     <sys:String x:Key="Download.Comp.Type.Any">任意</sys:String>

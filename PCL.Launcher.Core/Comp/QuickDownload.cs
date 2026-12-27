@@ -2,6 +2,7 @@ using System.Text;
 using PCL.Core.App;
 using PCL.Core.App.Localization;
 using PCL.Core.IO;
+using PCL.Core.Minecraft.RustMc;
 using PCL.Core.UI;
 using PCL.Network.Loaders;
 
@@ -118,7 +119,11 @@ public static partial class Comp
             return;
         }
 
-        var folder = instance.PathIndie + _GetSubFolder(project.Type);
+        var folder = JavaEdition.IsEnabled
+            ? instance.PathIndie + _GetSubFolder(project.Type)
+            : GetRustMcInstallFolderAsync(instance, file).GetAwaiter().GetResult();
+        if (folder is null)
+            return;
         Directory.CreateDirectory(folder);
         var target = Path.Combine(folder, CompFileNameGet(project, file));
         if (startedTargets is not null && !startedTargets.Add(target))
@@ -308,6 +313,8 @@ public static partial class Comp
     {
         if (version is null) return false;
         if (!version.IsLoaded) version.Load();
+        if (!JavaEdition.IsEnabled)
+            return RustMcGame.IsSupported(version) && FindVerified(file) is not null;
 
         if (file.Type is CompType.Mod or CompType.DataPack)
             if (file.GameVersions.Any(v => v.Contains('.'))

@@ -1,5 +1,6 @@
 using System.Text;
 using PCL.Core.App;
+using PCL.Core.Minecraft.RustMc;
 using PCL.Core.Utils.Caching;
 
 namespace PCL;
@@ -139,6 +140,10 @@ public static partial class Comp
 
     public static string CompFileNameGet(CompProject proj, CompFile file)
     {
+        // rust-mc 按扩展名认文件，有的数据包下载下来是 .jar，要改名
+        if (!JavaEdition.IsEnabled && FindVerified(file) is { } item)
+            return item.InstallName;
+
         var fileName = (proj.TranslatedName ?? "") == (proj.RawName ?? "")
             ? _BuildDefaultFileName(proj, file)
             : _BuildLocalizedFileName(proj, file);

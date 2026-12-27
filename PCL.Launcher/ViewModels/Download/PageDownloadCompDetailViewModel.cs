@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using PCL.Core.App;
 using PCL.Core.App.Localization;
+using PCL.Core.Minecraft.RustMc;
 using PCL.Core.Utils;
 using PCL.Core.ViewModel;
 
@@ -786,7 +787,7 @@ public sealed class CompFileItemViewModel(
     {
         Comp.CompType.ModPack => CompFileAction.InstallModpack,
         Comp.CompType.World => CompFileAction.InstallWorld,
-        _ => CompFileAction.Save
+        _ => JavaEdition.IsEnabled ? CompFileAction.Save : CompFileAction.InstallToInstance
     };
 
     private static string GetStatusLogo(Comp.CompFile file)
