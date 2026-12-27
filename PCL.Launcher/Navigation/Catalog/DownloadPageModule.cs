@@ -40,8 +40,7 @@ public sealed class DownloadPageModule : IPageModule
             "community",
             2,
             (sp, _) =>
-                ActivatorUtilities.CreateInstance<PageDownloadCompPage>(sp, Comp.CompType.ModPack),
-            refresh: true),
+                ActivatorUtilities.CreateInstance<PageDownloadModpack>(sp)),
         Sub(
             PageIds.Download,
             SubPageIds.DownloadDataPack,
@@ -200,6 +199,16 @@ public sealed class DownloadPageModule : IPageModule
             visible: InstallVisible, refresh: true)
     ];
 
+    private static readonly SubPageId[] _RustMcSubPages =
+    [
+        SubPageIds.DownloadMod,
+        SubPageIds.DownloadPack,
+        SubPageIds.DownloadDataPack,
+        SubPageIds.DownloadResourcePack,
+        SubPageIds.DownloadShader,
+        SubPageIds.DownloadCompFavorites
+    ];
+
     public IReadOnlyList<PageDescriptor> Pages { get; } =
     [
         new(
@@ -208,13 +217,15 @@ public sealed class DownloadPageModule : IPageModule
             "lucide/download",
             MainTab.Download,
             210d,
-            SubPageIds.DownloadInstall,
+            SubPageIds.DownloadMod,
             [
                 new PageGroupDescriptor("minecraft", "", 0),
                 new PageGroupDescriptor("community", "Download.Left.CommunityResources", 1),
                 new PageGroupDescriptor("install", "Download.Left.Installation", 2)
             ],
-            DownloadSubPages,
+            JavaEditionUi.IsEnabled
+                ? DownloadSubPages
+                : [.. DownloadSubPages.Where(page => _RustMcSubPages.Contains(page.Id))],
             (sp, descriptor) => ActivatorUtilities.CreateInstance<PageDownloadHost>(sp, descriptor))
     ];
 

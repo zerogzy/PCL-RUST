@@ -710,6 +710,11 @@
     <sys:String x:Key="Download.Install.State.NoVersion">No version available</sys:String>
     <sys:String x:Key="Download.Install.State.UnknownUnloaded">Unknown error, the status is Unloaded</sys:String>
 
+    <!-- Download.Modpack -->
+
+    <sys:String x:Key="Download.Modpack.Unsupported.Message">rust-mc cannot run community Minecraft modpacks. This page is reserved for later</sys:String>
+    <sys:String x:Key="Download.Modpack.Unsupported.Title">Modpacks are not supported yet</sys:String>
+
     <!-- Download.Left -->
 
     <sys:String x:Key="Download.Left.Cleanroom">Cleanroom</sys:String>

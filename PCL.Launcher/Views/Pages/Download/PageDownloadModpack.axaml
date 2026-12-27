@@ -1,0 +1,20 @@
+<ui:MyPageRight xmlns="https://github.com/avaloniaui"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:ui="using:PCL.UI.Controls"
+                xmlns:loc="using:PCL.Core.UI"
+                x:Class="PCL.Views.Pages.Download.PageDownloadModpack">
+    <ui:MyCard HorizontalAlignment="Center"
+               VerticalAlignment="Center"
+               Margin="40">
+        <StackPanel Margin="20,17">
+            <TextBlock Classes="EmptyStateTitle"
+                       Text="{loc:Loc Download.Modpack.Unsupported.Title}" />
+            <Rectangle Height="2"
+                       HorizontalAlignment="Stretch"
+                       Fill="{DynamicResource ColorBrush3}" />
+            <TextBlock Margin="10,15,10,5"
+                       Classes="EmptyStateDescription"
+                       Text="{loc:Loc Download.Modpack.Unsupported.Message}" />
+        </StackPanel>
+    </ui:MyCard>
+</ui:MyPageRight>

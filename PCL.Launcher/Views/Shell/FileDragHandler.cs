@@ -224,7 +224,9 @@ public sealed class FileDragHandler
         {
             case ".zip" or ".rar" or ".mrpack":
             {
-                if (extension == ".zip")
+                if (extension == ".zip" && !Modpack.IsSupported)
+                    AnalyzeCrashReport(paths[0]);
+                else if (extension == ".zip")
                     InstallModpack(paths[0], () => AnalyzeCrashReport(paths[0]));
                 else
                     InstallModpack(paths[0]);

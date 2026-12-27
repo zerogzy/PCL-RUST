@@ -10,9 +10,18 @@ namespace PCL;
 
 public static partial class Modpack
 {
+    /// <summary>rust-mc 用不了社区整合包，安装和导入都关着。</summary>
+    public static bool IsSupported => false;
+
     /// <summary>弹窗要求选择一个整合包文件并进行安装。</summary>
     public static async Task ModpackInstall()
     {
+        if (!IsSupported)
+        {
+            _ShowUnsupportedHint();
+            return;
+        }
+
         var file = await SystemDialogs.SelectFileAsync(
             Lang.Text("Minecraft.Download.Modpack.FileDialog.Filter"),
             Lang.Text("Minecraft.Download.Modpack.FileDialog.Title"));
@@ -38,6 +47,11 @@ public static partial class Modpack
         });
     }
 
+    private static void _ShowUnsupportedHint()
+    {
+        LauncherUi.Interaction?.ShowHint(Lang.Text("Download.Modpack.Unsupported.Title"));
+    }
+
     /// <summary>构建并启动安装给定的整合包文件的加载器，并返回该加载器。若失败则抛出异常。 必须在工作线程执行。</summary>
     /// <exception cref="CancelledException" />
     public static LoaderCombo<string> ModpackInstall(
@@ -48,6 +62,12 @@ public static partial class Modpack
         bool isOnlineInstall = false)
     {
         LauncherCommon.Log($"[ModPack] 整合包安装请求：{file}");
+        if (!IsSupported)
+        {
+            _ShowUnsupportedHint();
+            throw new CancelledException();
+        }
+
         ZipArchive? archive = null;
         string? nestedTemp = null;
         LoaderCombo<string>? loader = null;

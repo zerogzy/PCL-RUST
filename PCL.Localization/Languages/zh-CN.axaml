@@ -710,6 +710,11 @@
     <sys:String x:Key="Download.Install.State.NoVersion">无可用版本</sys:String>
     <sys:String x:Key="Download.Install.State.UnknownUnloaded">未知错误，状态为 Unloaded</sys:String>
 
+    <!-- Download.Modpack -->
+
+    <sys:String x:Key="Download.Modpack.Unsupported.Message">rust-mc 用不了 Minecraft 社区的整合包，这里先留着，以后再做</sys:String>
+    <sys:String x:Key="Download.Modpack.Unsupported.Title">暂不支持整合包</sys:String>
+
     <!-- Download.Left -->
 
     <sys:String x:Key="Download.Left.Cleanroom">Cleanroom</sys:String>
