@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using PCL.Core.Minecraft.Verified;
 
@@ -62,6 +63,23 @@ public sealed class RustMcInstallTest
                 _directory,
                 _Item(VerifiedKind.Shader, "shaderpacks"),
                 null));
+    }
+
+    [TestMethod]
+    public void InstalledFileIsVerifiedOnlyByContentAndKind()
+    {
+        var catalog = VerifiedCatalogService.Current;
+        var mod = catalog.Items.First(item => item.Kind == VerifiedKind.Mod);
+        var dataPack = catalog.Items.First(item => item.Kind == VerifiedKind.DataPack);
+
+        Assert.IsTrue(_IsVerified(mod.Sha512, Comp.CompType.Mod));
+        Assert.IsTrue(_IsVerified(dataPack.Sha512, Comp.CompType.DataPack));
+        Assert.IsFalse(_IsVerified(dataPack.Sha512, Comp.CompType.Mod));
+        Assert.IsFalse(_IsVerified(new string('0', 128), Comp.CompType.Mod));
+        return;
+
+        bool _IsVerified(string sha512, Comp.CompType type) =>
+            LocalComp.LocalCompFile.IsVerifiedContent(catalog, sha512, type);
     }
 
     private void _CreateWorld(string name, DateTime lastPlayed)

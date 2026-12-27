@@ -317,6 +317,7 @@ public partial class MyLocalModItemViewModel : ViewModelBase
         else
             TagKeys =
             [
+                .. entry.IsUnverified ? ["Instance.Resource.Item.UnverifiedTag"] : (string[])[],
                 .. (entry.Comp?.Tags ?? [])
                 .Where(tag => !string.IsNullOrWhiteSpace(tag))
                 .Distinct()

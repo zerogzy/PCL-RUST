@@ -1,5 +1,7 @@
 using PCL.Core.IO;
 using PCL.Core.Minecraft.ModParser;
+using PCL.Core.Minecraft.RustMc;
+using PCL.Core.Minecraft.Verified;
 using PCL.Core.Utils;
 using static PCL.Comp;
 using static PCL.Loading;
@@ -267,6 +269,9 @@ public static partial class LocalComp
 
             if (modEntry.IsFolder)
                 continue;
+
+            if (!JavaEdition.IsEnabled && data.compType != CompType.Schematic)
+                modEntry.CheckVerified(VerifiedCatalogService.Current, data.compType);
 
             if (data.compType == CompType.Schematic)
                 modEntry.LoadBasicInfo();

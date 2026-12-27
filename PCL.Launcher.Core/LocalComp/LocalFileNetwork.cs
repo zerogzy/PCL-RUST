@@ -1,4 +1,5 @@
 ﻿using PCL.Core.App;
+using PCL.Core.Minecraft.Verified;
 using PCL.Core.Utils;
 using PCL.Core.Utils.Exts;
 using static PCL.Comp;
@@ -45,6 +46,24 @@ public static partial class LocalComp
 
         /// <summary>要更新到的文件在兼容清单里。来源上的新版本没验证过时不提示更新。</summary>
         internal bool IsUpdateVerified => UpdateFile is not null && FindVerified(UpdateFile) is not null;
+
+        /// <summary>内容不在兼容清单里。只用来标出来，不影响启用和删除。</summary>
+        public bool IsUnverified { get; private set; }
+
+        internal void CheckVerified(VerifiedCatalog catalog, CompType type)
+        {
+            var sha512 = HashCache.Value.GetSHA512Async(path).GetAwaiter().GetResult();
+            IsUnverified = !IsVerifiedContent(catalog, sha512, type);
+        }
+
+        // 类别也要一致：数据包放进 mods 里，游戏不会读
+        internal static bool IsVerifiedContent(
+            VerifiedCatalog catalog,
+            string sha512,
+            CompType type)
+        {
+            return catalog.FindBySha512(sha512) is { } item && item.Kind == GetVerifiedKind(type);
+        }
 
         private static bool IsUpdateDisabled =>
             LauncherState.SelectedInstance is { } instance

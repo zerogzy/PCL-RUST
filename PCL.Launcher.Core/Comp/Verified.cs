@@ -166,7 +166,7 @@ public static partial class Comp
         return VerifiedCatalogService.Current.GetProjectKind(projectId);
     }
 
-    private static VerifiedKind? GetVerifiedKind(CompType type)
+    internal static VerifiedKind? GetVerifiedKind(CompType type)
     {
         return type switch
         {
