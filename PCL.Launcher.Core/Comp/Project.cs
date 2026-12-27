@@ -62,9 +62,9 @@ public static partial class Comp
 
         /// <summary>
         ///     工程的种类。
-        ///     由于 Modrinth 混合使用 Mod 和数据包，结果不一定准确。
+        ///     由于 Modrinth 混合使用 Mod 和数据包，结果不一定准确；兼容清单里的工程以清单为准。
         /// </summary>
-        public readonly CompType Type;
+        public CompType Type { get; internal set; }
 
         /// <summary>
         ///     来源网站的工程页面网址。确保格式一定标准。

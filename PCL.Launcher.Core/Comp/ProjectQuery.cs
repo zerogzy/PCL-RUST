@@ -18,6 +18,8 @@ public static partial class Comp
     internal static CompProject CacheProject(CompProject project)
     {
         ArgumentNullException.ThrowIfNull(project);
+        if (GetVerifiedKind(project.Id) is { } kind)
+            project.Type = GetCompType(kind);
         if (!string.IsNullOrEmpty(project.Id))
             compProjectCache[project.Id] = project;
         return project;
@@ -175,9 +177,9 @@ public static partial class Comp
     }
 
     /// <summary>
-    ///     根据搜索请求获取一系列的工程列表。需要基于加载器运行。
+    ///     在来源网站上搜索，不按兼容清单筛选。需要基于加载器运行。
     /// </summary>
-    public static void CompProjectsGet(Loading.LoaderTask<CompProjectRequest, int> task)
+    public static void CompProjectsGetAll(Loading.LoaderTask<CompProjectRequest, int> task)
     {
         var request = task.input;
         if (request is null) return;
@@ -277,6 +279,9 @@ public static partial class Comp
 
         if (project is null)
             throw new Exception(Lang.Text("Download.Comp.Link.ResolveFailed"));
+
+        if (GetVerifiedKind(project.Id) is null)
+            throw new Exception(Lang.Text("Download.Comp.List.NotVerified"));
 
         if (request.type != CompType.Any && project.Type != request.type)
             throw new Exception(Lang.Text("Download.Comp.List.NoMatchingResults"));

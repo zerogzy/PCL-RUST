@@ -162,6 +162,30 @@ public static partial class Comp
                 ["vanilla"] = "Download.Comp.Filter.Loader.VanillaAvailable"
             };
 
+        /// <summary>
+        ///     工程是否属于某个分类。格式和 <see cref="CompProjectRequest.tag" /> 相同，空字符串匹配全部。
+        /// </summary>
+        internal bool HasCategory(string tag)
+        {
+            if (string.IsNullOrEmpty(tag)) return true;
+            string? langKey;
+            if (FromCurseForge)
+            {
+                if (!int.TryParse(tag.BeforeFirst("/"), out var id)
+                    || !CurseForgeCategoryLangKeys.TryGetValue(id, out langKey))
+                    return false;
+            }
+            else
+            {
+                var name = tag.AfterLast("/");
+                if (!ModrinthCategoryLangKeys.TryGetValue(name, out langKey)
+                    && !ResourcePackHiddenCategoryLangKeys.TryGetValue(name, out langKey))
+                    return false;
+            }
+
+            return Tags.Contains(langKey);
+        }
+
         private static CompProjectBuildResult _BuildFromCompJson(JsonObject data)
         {
             var result = new CompProjectBuildResult

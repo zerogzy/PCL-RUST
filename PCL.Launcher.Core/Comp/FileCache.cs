@@ -11,10 +11,10 @@ public static partial class Comp
         new(64, TimeSpan.FromMinutes(15));
 
     /// <summary>
-    ///     获取某个工程下的全部文件列表。
+    ///     获取某个工程下的全部文件列表，不按兼容清单筛选。
     ///     必须在工作线程执行，失败会抛出异常。
     /// </summary>
-    public static List<CompFile> CompFilesGet(string projectId, bool fromCurseForge)
+    public static List<CompFile> CompFilesGetAll(string projectId, bool fromCurseForge)
     {
         if (!compProjectCache.TryGetValue(projectId, out var targetProject))
             targetProject = _FetchCompProject(projectId, fromCurseForge);

@@ -18,7 +18,7 @@
                                UseAnimation="False">
                         <Grid Margin="7"
                               ColumnDefinitions="Auto,*,Auto,1.3*,Auto,*,Auto"
-                              RowDefinitions="28,8,28">
+                              RowDefinitions="28,Auto,Auto">
                             <TextBlock Grid.Row="0"
                                        Grid.Column="0"
                                        Margin="5,0,5,0"
@@ -85,11 +85,13 @@
                                        Grid.Column="0"
                                        Margin="5,0,5,0"
                                        VerticalAlignment="Center"
+                                       IsVisible="False"
                                        Text="{loc:Loc Download.Comp.Filter.Version}" />
                             <ui:MyComboBox x:Name="TextSearchVersion"
                                            Grid.Row="2"
                                            Grid.Column="1"
                                            IsEditable="True"
+                                           IsVisible="False"
                                            HintText="{loc:Loc Download.Comp.Filter.Version.AllInputAvailable}"
                                            MaxDropDownHeight="320" />
                             <TextBlock x:Name="LabLoader"

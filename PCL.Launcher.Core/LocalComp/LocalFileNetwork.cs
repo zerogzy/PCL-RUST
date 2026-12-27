@@ -38,9 +38,13 @@ public static partial class LocalComp
         } = null!;
 
         public bool CanUpdate =>
-            !Config.Preference.Hide.FunctionModUpdate
+            IsUpdateVerified
+            && !Config.Preference.Hide.FunctionModUpdate
             && !IsUpdateDisabled
             && ChangelogUrls.Count != 0;
+
+        /// <summary>要更新到的文件在兼容清单里。来源上的新版本没验证过时不提示更新。</summary>
+        internal bool IsUpdateVerified => UpdateFile is not null && FindVerified(UpdateFile) is not null;
 
         private static bool IsUpdateDisabled =>
             LauncherState.SelectedInstance is { } instance

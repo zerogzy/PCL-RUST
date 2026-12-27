@@ -609,6 +609,8 @@
     <sys:String x:Key="Download.Comp.List.NoMatchingResults">No matching results</sys:String>
     <sys:String x:Key="Download.Comp.List.NoResults">No results, please try searching in English</sys:String>
     <sys:String x:Key="Download.Comp.List.NoResultsSimple">No search results</sys:String>
+    <sys:String x:Key="Download.Comp.List.NotVerified">This resource has not been verified to work in rust-mc, so it cannot be downloaded</sys:String>
+    <sys:String x:Key="Download.Comp.List.NoVerified">Nothing verified to work in rust-mc yet: {0}</sys:String>
     <sys:String x:Key="Download.Comp.List.Source.CurseForgeUnavailable">Unable to connect to CurseForge; only contents from Modrinth are being displayed. Search results might be incomplete.&#xA;Please check your internet and try again.</sys:String>
     <sys:String x:Key="Download.Comp.List.Source.ModrinthUnavailable">Unable to connect to Modrinth; only contents from CurseForge are being displayed. Search results might be incomplete.&#xA;Please check your internet and try again.</sys:String>
     <sys:String x:Key="Download.Comp.List.Source.ResourceFetch">Community resource fetching: {0}</sys:String>

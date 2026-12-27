@@ -117,7 +117,7 @@ public static partial class Comp
         /// <summary>
         ///     文件的种类。
         /// </summary>
-        public readonly CompType Type;
+        public CompType Type { get; internal set; }
 
         /// <summary>
         ///     文件描述名（并非文件名，是自定义的字段）。对很多 Mod，这会给出 Mod 版本号。
@@ -197,6 +197,7 @@ public static partial class Comp
                 Type = defaultType,
                 FromCurseForge = data["FromCurseForge"]?.ToObject<bool>() ?? false,
                 Id = data["Id"]?.ToString() ?? "",
+                ProjectId = data["ProjectId"]?.ToString(),
                 DisplayName = data["DisplayName"]?.ToString() ?? "",
                 ReleaseDate = data["ReleaseDate"]?.ToObject<DateTime>() ?? default,
                 DownloadCount = data["DownloadCount"]?.ToObject<int>() ?? 0,
@@ -644,6 +645,9 @@ public static partial class Comp
                 },
                 {
                     "Id", Id
+                },
+                {
+                    "ProjectId", ProjectId
                 }
             };
             if (Version is not null)

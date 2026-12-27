@@ -181,11 +181,10 @@ public partial class PageCompViewModel : ViewModelBase
         OnPropertyChanged(nameof(LoadText));
         OnPropertyChanged(nameof(LoadingText));
         IsInstallModPackVisible = PageIds == Comp.CompType.ModPack;
-        var isModLike = PageIds is Comp.CompType.Mod or Comp.CompType.ModPack;
-        var isShader = PageIds == Comp.CompType.Shader;
-        IsLoaderLabelVisible = isModLike || isShader;
-        IsLoaderComboVisible = isModLike;
-        IsShaderLoaderComboVisible = isShader;
+        // 清单里的文件都是对着 rust-mc 验证的，加载器和游戏版本没有可选的
+        IsLoaderLabelVisible = false;
+        IsLoaderComboVisible = false;
+        IsShaderLoaderComboVisible = false;
         UpdateLoaderName();
     }
 
