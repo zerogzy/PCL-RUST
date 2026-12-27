@@ -122,6 +122,10 @@ public sealed class SetupPageModule : IPageModule
             () => !Config.Preference.Hide.SetupLog)
     ];
 
+    /// <summary>Java 的选择，以及指向 PCL CE 的更新和反馈：装上它的更新会盖掉 rust-mc 启动器。</summary>
+    private static readonly SubPageId[] _JavaEditionSubPages =
+        [SubPageIds.SetupJava, SubPageIds.SetupUpdate, SubPageIds.SetupFeedback];
+
     public IReadOnlyList<PageDescriptor> Pages { get; } =
     [
         new(
@@ -139,7 +143,7 @@ public sealed class SetupPageModule : IPageModule
             ],
             JavaEdition.IsEnabled
                 ? SetupSubPages
-                : [.. SetupSubPages.Where(page => page.Id != SubPageIds.SetupJava)],
+                : [.. SetupSubPages.Where(page => !_JavaEditionSubPages.Contains(page.Id))],
             (sp, descriptor) => ActivatorUtilities.CreateInstance<PageSetupHost>(sp, descriptor))
     ];
 

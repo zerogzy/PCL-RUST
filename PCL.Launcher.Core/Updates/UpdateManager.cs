@@ -3,6 +3,7 @@ using System.Diagnostics;
 using PCL.Core.App;
 using PCL.Core.App.Localization;
 using PCL.Core.IO;
+using PCL.Core.Minecraft.RustMc;
 using PCL.Core.Utils;
 using PCL.Core.Utils.OS;
 
@@ -333,6 +334,10 @@ public static class UpdateManager
 
     private static void ScheduleBasedOnConfig()
     {
+        // 更新源是 PCL CE 的，装上就会盖掉 rust-mc 启动器
+        if (!JavaEdition.IsEnabled)
+            return;
+
         if (!SupportsInAppUpdate)
         {
             if (Config.Update.UpdateMode == LauncherAutoUpdateBehavior.Disable)

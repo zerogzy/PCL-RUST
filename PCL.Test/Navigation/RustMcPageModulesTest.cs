@@ -26,12 +26,14 @@ public sealed class RustMcPageModulesTest
     }
 
     [TestMethod]
-    public void JavaSettingsAreNotRegistered()
+    public void JavaSettingsAndPclUpdatesAreNotRegistered()
     {
         var page = new SetupPageModule().Pages.Single();
         var ids = page.VisibleSubPages(true).Select(item => item.Id).ToArray();
 
         Assert.DoesNotContain(SubPageIds.SetupJava, ids);
+        Assert.DoesNotContain(SubPageIds.SetupUpdate, ids);
+        Assert.DoesNotContain(SubPageIds.SetupFeedback, ids);
         Assert.Contains(SubPageIds.SetupLaunch, ids);
     }
 }

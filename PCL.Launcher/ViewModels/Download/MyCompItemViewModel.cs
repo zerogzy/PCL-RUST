@@ -1,6 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using PCL.Core.App.Localization;
+using PCL.Core.Minecraft.RustMc;
 using PCL.Core.ViewModel;
 
 namespace PCL;
@@ -67,7 +68,9 @@ public partial class MyCompItemViewModel : ViewModelBase
     public string VersionText =>
         Project is null
             ? string.Empty
-            : Project.BuildVersionDescription(_showMcVersionDesc, _showLoaderDesc);
+            : JavaEdition.IsEnabled
+                ? Project.BuildVersionDescription(_showMcVersionDesc, _showLoaderDesc)
+                : RustMcGame.GameVersion;
 
     public IReadOnlyList<string> Tags { get; set; } = [];
 
