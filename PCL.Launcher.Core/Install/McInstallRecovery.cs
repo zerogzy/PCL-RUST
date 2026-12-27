@@ -194,7 +194,8 @@ public static class McInstallRecovery
             string[] userDataNames =
             [
                 "mods", "saves", "resourcepacks", "shaderpacks", "config",
-                "PCL", "logs", "crash-reports", "screenshots", "options.txt", "servers.dat"
+                "PCL", "logs", "crash-reports", "screenshots", "options.txt", "servers.dat",
+                RustMcGame.DirectoryName
             ];
             if (userDataNames.Any(name =>
                     File.Exists(Path.Combine(folder, name))

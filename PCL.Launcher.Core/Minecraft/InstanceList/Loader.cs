@@ -1,6 +1,7 @@
 ﻿using PCL.Core.App;
 using PCL.Core.App.Localization;
 using PCL.Core.IO;
+using PCL.Core.Minecraft.RustMc;
 using PCL.Core.Utils;
 
 namespace PCL;
@@ -61,6 +62,8 @@ public static partial class InstanceList
             if (loader.IsAborted)
                 return;
 
+            if (!JavaEdition.IsEnabled)
+                result = [.. result.Where(RustMcGame.IsSupported)];
             Instances = OrderForDisplay(result);
             _isFirstMcInstanceListLoad = false;
 

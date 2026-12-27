@@ -191,6 +191,7 @@
                                          Margin="0,7,20,0"
                                          Padding="13,0"
                                          Command="{Binding ExportLaunchScriptCommand}"
+                                         IsVisible="{Binding JavaEditionVisible}"
                                          Text="{loc:Loc Instance.Overall.Manage.ExportLaunchScript}" />
                             <ui:MyButton x:Name="BtnManageTest"
                                          MinWidth="140"
@@ -198,6 +199,7 @@
                                          Margin="0,7,20,0"
                                          Padding="13,0"
                                          Command="{Binding TestGameCommand}"
+                                         IsVisible="{Binding JavaEditionVisible}"
                                          Text="{loc:Loc Instance.Overall.Manage.TestGame}" />
                             <ui:MyButton x:Name="BtnManageCheck"
                                          MinWidth="140"
@@ -229,6 +231,7 @@
                                          Margin="0,7,20,0"
                                          Padding="13,0"
                                          IsEnabled="{Binding PatchButtonEnabled}"
+                                         IsVisible="{Binding JavaEditionVisible}"
                                          Text="{loc:Loc Instance.Overall.Manage.PatchCore}" />
                         </WrapPanel>
                     </StackPanel>

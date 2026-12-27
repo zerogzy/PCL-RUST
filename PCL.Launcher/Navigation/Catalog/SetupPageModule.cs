@@ -1,5 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using PCL.Core.App;
+using PCL.Core.Minecraft.RustMc;
 using PCL.Views.Pages.Setup;
 using PCL.Views.Shell;
 using static PCL.Navigation.PageDescriptorFactory;
@@ -17,7 +18,9 @@ public sealed class SetupPageModule : IPageModule
             "lucide/rocket",
             "game",
             0,
-            (sp, _) => ActivatorUtilities.CreateInstance<PageSetupLaunch>(sp),
+            (sp, _) => JavaEdition.IsEnabled
+                ? ActivatorUtilities.CreateInstance<PageSetupLaunch>(sp)
+                : ActivatorUtilities.CreateInstance<PageSetupRustMc>(sp),
             () => !Config.Preference.Hide.SetupLaunch,
             reset: "Setup.Left.Reset.Launch.Message"),
         Sub(
@@ -134,7 +137,9 @@ public sealed class SetupPageModule : IPageModule
                 new PageGroupDescriptor("launcher", "Setup.Left.Category.Launcher", 2),
                 new PageGroupDescriptor("about", "Setup.Left.Category.About", 3)
             ],
-            SetupSubPages,
+            JavaEdition.IsEnabled
+                ? SetupSubPages
+                : [.. SetupSubPages.Where(page => page.Id != SubPageIds.SetupJava)],
             (sp, descriptor) => ActivatorUtilities.CreateInstance<PageSetupHost>(sp, descriptor))
     ];
 

@@ -8,6 +8,7 @@ using PCL.Core.IO;
 using PCL.Core.Minecraft;
 using PCL.Core.Minecraft.Profile;
 using PCL.Core.Minecraft.Profile.Models;
+using PCL.Core.Minecraft.RustMc;
 using PCL.Core.Platform;
 using PCL.Core.UI;
 using PCL.Core.UI.Dialogs;
@@ -48,6 +49,9 @@ public partial class PageInstanceOverallViewModel : ViewModelBase
     [ObservableProperty] public partial bool InfoLoadingVisible { get; set; }
 
     [ObservableProperty] public partial bool HasInfoError { get; set; }
+
+    /// <summary>启动脚本、实时日志和修补核心只对 Java 版有用。</summary>
+    public bool JavaEditionVisible => JavaEdition.IsEnabled;
 
     [ObservableProperty] public partial bool ModsFolderVisible { get; set; } = true;
 

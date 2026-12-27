@@ -5,11 +5,13 @@ using PCL.Core.App;
 using PCL.Core.App.Localization;
 using PCL.Core.Minecraft.Profile;
 using PCL.Core.Minecraft.Profile.Models;
+using PCL.Core.Minecraft.RustMc;
 using PCL.Core.UI.Hints;
 using PCL.Core.Utils.Exts;
 using PCL.Core.ViewModel;
 using PCL.Navigation;
 using PCL.Network;
+using PCL.UI.Install;
 using PCL.Views.Pages.Homepage;
 using PCL.Views.Shell;
 
@@ -340,7 +342,10 @@ public partial class PageLaunchLeftViewModel : ViewModelBase
                 GameLaunch.McLaunchStart();
                 break;
             case LaunchButtonAction.Download:
-                PageRouter.Navigate(PageIds.Download, SubPageIds.DownloadInstall);
+                if (JavaEdition.IsEnabled)
+                    PageRouter.Navigate(PageIds.Download, SubPageIds.DownloadInstall);
+                else
+                    McInstallFlow.InstallRustMc();
                 break;
             case LaunchButtonAction.Loading:
             case LaunchButtonAction.Disabled:
@@ -437,7 +442,9 @@ public partial class PageLaunchLeftViewModel : ViewModelBase
             if (!string.IsNullOrEmpty(selection))
             {
                 var candidate = new McInstance(selection);
-                if (candidate.PathInstance.StartsWithF(folderPath) && candidate.Check())
+                if (candidate.PathInstance.StartsWithF(folderPath)
+                    && candidate.Check()
+                    && (JavaEdition.IsEnabled || RustMcGame.IsSupported(candidate)))
                     instance = candidate;
             }
 

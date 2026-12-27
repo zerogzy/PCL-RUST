@@ -492,6 +492,11 @@ public static partial class Config
     [ConfigGroup("Launch")] partial class LaunchConfigGroup
     {
         /// <summary>
+        /// rust-mc 客户端（client.exe）的完整路径。
+        /// </summary>
+        [ConfigItem<string>("LaunchRustMcClient", "", ConfigSource.Local)] public partial string RustMcClientPath { get; set; }
+
+        /// <summary>
         /// 内存分配模式。
         /// </summary>
         [ConfigItem<int>("LaunchRamType", 0, ConfigSource.Local)] public partial int MemoryAllocationMode { get; set; }

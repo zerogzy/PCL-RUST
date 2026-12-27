@@ -53,7 +53,8 @@ public sealed class WindowsWindowInterop : WindowInteropBase
         _ = GetClassName(windowHandle, buffer, buffer.Capacity);
 
         var className = buffer.ToString();
-        if (className is not ("GLFW30" or "LWJGL" or "SunAwtFrame"))
+        // "Window Class" 是 rust-mc 用的窗口库 winit 的默认类名
+        if (className is not ("GLFW30" or "LWJGL" or "SunAwtFrame" or "Window Class"))
         {
             windowTitle = string.Empty;
             return false;

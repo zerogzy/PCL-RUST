@@ -64,6 +64,56 @@ internal static class McInstallFlow
         return combo;
     }
 
+    /// <summary>
+    /// 下载 rust-mc 要用的原版 jar 和资源，装成一个实例。同名实例的版本不对时原地换掉，里面的游戏目录不动。
+    /// </summary>
+    public static void InstallRustMc()
+    {
+        var folder = GameFolders.mcFolderSelected;
+        if (string.IsNullOrEmpty(folder))
+        {
+            HintService.Show(Hints.Error(Lang.Text("Download.Install.NoFolder")));
+            return;
+        }
+
+        const string name = RustMcGame.DefaultInstanceName;
+        var instanceFolder = Path.Combine(folder, "versions", name) + Path.DirectorySeparatorChar;
+        var combo = TryStart(
+            new McInstallRequest
+            {
+                targetInstanceName = name,
+                targetInstanceFolder = instanceFolder,
+                minecraftName = RustMcGame.GameVersion
+            },
+            true,
+            () => $"{name} {Lang.Text("Common.Action.Install")}",
+            instanceFolder,
+            "开始安装 rust-mc 失败",
+            (loader, newState) =>
+            {
+                McInstallRecovery.HandleTerminalState(loader, instanceFolder);
+                if (newState == LoadState.Finished)
+                {
+                    ApplyFinished(name);
+                    HintService.Show(
+                        Hints.Success(
+                            Lang.Text(
+                                "Common.Status.TaskSuccess",
+                                $"{name} {Lang.Text("Common.Action.Install")}")));
+                    return;
+                }
+
+                HintService.Show(
+                    Hints.Error(
+                        newState == LoadState.Aborted
+                            ? Lang.Text("Minecraft.Download.Error.InstallationCanceled")
+                            : loader.Error?.Message
+                            ?? Lang.Text("Download.Install.Error.OperationFailed")));
+            });
+        if (combo is not null)
+            HintService.Show(Hints.Info(Lang.Text("Launch.Home.RustMc.InstallStarted")));
+    }
+
     public static void ApplyFinished(string instanceName)
     {
         try

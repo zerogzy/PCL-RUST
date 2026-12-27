@@ -364,6 +364,8 @@ public static partial class States
     [ConfigGroup("Instance", ConfigSource.GameInstance)] partial class InstanceStatesGroup
     {
         [ConfigItem<int>("VersionLaunchCount", 0)] public partial ArgConfig<int> LaunchCount { get; }
+        /// <summary>上次写进或读过 rust-mc 账号文件的令牌的哈希，用来认出客户端刷新过的令牌。</summary>
+        [ConfigItem<string>("RustMcAccountToken", "")] public partial ArgConfig<string> RustMcAccountToken { get; }
         [ConfigItem<bool>("IsStar", false)] public partial ArgConfig<bool> Starred { get; }
         /// <summary>实例归属，空为自动。</summary>
         [ConfigItem<string>("Category", "")] public partial ArgConfig<string> Category { get; }

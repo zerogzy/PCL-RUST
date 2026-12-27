@@ -1,0 +1,91 @@
+<ui:MyPageRight xmlns="https://github.com/avaloniaui"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:vm="using:PCL"
+                xmlns:ui="using:PCL.UI.Controls"
+                xmlns:loc="using:PCL.Core.UI"
+                x:DataType="vm:PageSetupRustMcViewModel"
+                x:CompileBindings="True"
+                x:Class="PCL.Views.Pages.Setup.PageSetupRustMc">
+    <ui:MyScrollViewer x:Name="PanBack"
+                       HorizontalScrollBarVisibility="Disabled"
+                       VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="25,25,25,10">
+            <ui:MyCard Margin="0,0,0,15"
+                       Title="{loc:Loc Setup.Launch.Options.Title}">
+                <Grid Margin="25,40,25,18"
+                      ColumnDefinitions="Auto,*,Auto"
+                      RowDefinitions="28,Auto,9,28,9,28,9,28">
+                    <TextBlock Grid.Row="0"
+                               VerticalAlignment="Center"
+                               Margin="0,0,25,0"
+                               Text="{loc:Loc Setup.RustMc.Client.Label}" />
+                    <ui:MyTextBox x:Name="TextClientPath"
+                                  Grid.Row="0"
+                                  Grid.Column="1"
+                                  HintText="{loc:Loc Setup.RustMc.Client.Hint}"
+                                  Text="{Binding ClientPath, Mode=TwoWay}"
+                                  ToolTip.Tip="{loc:Loc Setup.RustMc.Client.ToolTip}" />
+                    <ui:MyButton x:Name="BtnSelectClient"
+                                 Grid.Row="0"
+                                 Grid.Column="2"
+                                 MinWidth="90"
+                                 Margin="12,0,0,0"
+                                 Padding="13,0"
+                                 Text="{loc:Loc Setup.RustMc.Client.Select}" />
+                    <TextBlock Grid.Row="1"
+                               Grid.Column="1"
+                               Grid.ColumnSpan="2"
+                               Margin="0,6,0,0"
+                               TextWrapping="Wrap"
+                               Foreground="{DynamicResource ColorBrushRedLight}"
+                               IsVisible="{Binding ClientMissing}"
+                               Text="{loc:Loc Setup.RustMc.Client.Missing}" />
+
+                    <TextBlock Grid.Row="3"
+                               VerticalAlignment="Center"
+                               Margin="0,0,25,0"
+                               Text="{loc:Loc Setup.Launch.Options.Visibility.Label}" />
+                    <ui:MyComboBox Grid.Row="3"
+                                   Grid.Column="1"
+                                   Grid.ColumnSpan="2"
+                                   HorizontalAlignment="Stretch"
+                                   SelectedIndex="{Binding VisibilityIndex, Mode=TwoWay}">
+                        <ui:MyComboBoxItem Content="{loc:Loc Setup.Launch.Options.Visibility.CloseImmediately}" />
+                        <ui:MyComboBoxItem Content=""
+                                           IsEnabled="False"
+                                           IsVisible="False" />
+                        <ui:MyComboBoxItem Content="{loc:Loc Setup.Launch.Options.Visibility.HideAndCloseOnExit}" />
+                        <ui:MyComboBoxItem Content="{loc:Loc Setup.Launch.Options.Visibility.HideAndReopenOnExit}" />
+                        <ui:MyComboBoxItem Content="{loc:Loc Setup.Launch.Options.Visibility.Minimize}" />
+                        <ui:MyComboBoxItem Content="{loc:Loc Setup.Launch.Options.Visibility.KeepUnchanged}" />
+                    </ui:MyComboBox>
+
+                    <TextBlock Grid.Row="5"
+                               VerticalAlignment="Center"
+                               Margin="0,0,25,0"
+                               Text="{loc:Loc Setup.Launch.Options.Priority.Label}" />
+                    <ui:MyComboBox Grid.Row="5"
+                                   Grid.Column="1"
+                                   Grid.ColumnSpan="2"
+                                   HorizontalAlignment="Stretch"
+                                   SelectedIndex="{Binding PriorityIndex, Mode=TwoWay}">
+                        <ui:MyComboBoxItem Content="{loc:Loc Setup.Launch.Options.Priority.RealTime}" />
+                        <ui:MyComboBoxItem Content="{loc:Loc Setup.Launch.Options.Priority.High}" />
+                        <ui:MyComboBoxItem Content="{loc:Loc Setup.Launch.Options.Priority.AboveNormal}" />
+                        <ui:MyComboBoxItem Content="{loc:Loc Setup.Launch.Options.Priority.Normal}" />
+                        <ui:MyComboBoxItem Content="{loc:Loc Setup.Launch.Options.Priority.BelowNormal}" />
+                    </ui:MyComboBox>
+
+                    <TextBlock Grid.Row="7"
+                               VerticalAlignment="Center"
+                               Margin="0,0,25,0"
+                               Text="{loc:Loc Setup.Launch.Advanced.GameTail}" />
+                    <ui:MyTextBox Grid.Row="7"
+                                  Grid.Column="1"
+                                  Grid.ColumnSpan="2"
+                                  Text="{Binding GameArgsText, Mode=TwoWay}" />
+                </Grid>
+            </ui:MyCard>
+        </StackPanel>
+    </ui:MyScrollViewer>
+</ui:MyPageRight>

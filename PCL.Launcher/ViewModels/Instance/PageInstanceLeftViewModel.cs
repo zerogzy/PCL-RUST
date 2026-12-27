@@ -1,6 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using PCL.Core.App;
 using PCL.Core.App.Localization;
+using PCL.Core.Minecraft.RustMc;
 using PCL.Core.UI.Dialogs;
 using PCL.Core.ViewModel;
 using PCL.Navigation;
@@ -164,11 +165,14 @@ public partial class PageInstanceLeftViewModel : ViewModelBase
         var result = new List<PageInstanceLeftEntry>
         {
             Section("game"),
-            Item(SubPageIds.VersionOverall),
-            Item(SubPageIds.VersionSetup, reset: true),
-            Item(SubPageIds.VersionInstall, ItemInstallVisible, refresh: true),
-            Item(SubPageIds.VersionExport, ItemExportVisible, refresh: true)
+            Item(SubPageIds.VersionOverall)
         };
+        if (JavaEdition.IsEnabled)
+        {
+            result.Add(Item(SubPageIds.VersionSetup, reset: true));
+            result.Add(Item(SubPageIds.VersionInstall, ItemInstallVisible, refresh: true));
+            result.Add(Item(SubPageIds.VersionExport, ItemExportVisible, refresh: true));
+        }
 
         if (TextResourceVisible)
             result.Add(Section("resources"));
@@ -180,16 +184,16 @@ public partial class PageInstanceLeftViewModel : ViewModelBase
 
         if (ItemModVisible)
             result.Add(Item(SubPageIds.VersionMod, refresh: true));
-        else if (ItemModDisabledVisible)
+        else if (ItemModDisabledVisible && JavaEdition.IsEnabled)
             result.Add(Item(SubPageIds.VersionModDisabled));
 
         if (ItemResourcePackVisible)
             result.Add(Item(SubPageIds.VersionResourcePack, refresh: true));
         if (ItemShaderVisible)
             result.Add(Item(SubPageIds.VersionShader, refresh: true));
-        if (ItemSchematicVisible)
+        if (ItemSchematicVisible && JavaEdition.IsEnabled)
             result.Add(Item(SubPageIds.VersionSchematic, refresh: true));
-        if (ItemServerVisible)
+        if (ItemServerVisible && JavaEdition.IsEnabled)
             result.Add(Item(SubPageIds.VersionServer, refresh: true));
 
         return result;

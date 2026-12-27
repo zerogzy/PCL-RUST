@@ -5,6 +5,7 @@ using PCL.Core.App.Configuration;
 using PCL.Core.App.Configuration.Storage;
 using PCL.Core.App.Localization;
 using PCL.Core.IO;
+using PCL.Core.Minecraft.RustMc;
 using PCL.Core.Platform;
 using PCL.Core.UI.Dialogs;
 using PCL.Core.UI.Hints;
@@ -12,6 +13,7 @@ using PCL.Core.Utils.Validate;
 using PCL.Core.ViewModel;
 using PCL.InstanceCategories;
 using PCL.Navigation;
+using PCL.UI.Install;
 using PCL.Views.Shell;
 
 namespace PCL;
@@ -220,7 +222,10 @@ public partial class PageSelectRightViewModel : ViewModelBase
     [RelayCommand]
     public static void DownloadPage()
     {
-        PageRouter.Navigate(PageIds.Download, SubPageIds.DownloadInstall);
+        if (JavaEdition.IsEnabled)
+            PageRouter.Navigate(PageIds.Download, SubPageIds.DownloadInstall);
+        else
+            McInstallFlow.InstallRustMc();
     }
 
     [RelayCommand]

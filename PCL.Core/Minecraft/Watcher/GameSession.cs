@@ -213,7 +213,8 @@ public sealed class GameSession : IDisposable
 
         try
         {
-            _process.StartReading();
+            if (_options.ReadOutput)
+                _process.StartReading();
         }
         catch (Exception ex)
         {

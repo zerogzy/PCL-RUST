@@ -4,6 +4,7 @@ using System.Text.RegularExpressions;
 using PCL.Core.App;
 using PCL.Core.App.Localization;
 using PCL.Core.IO;
+using PCL.Core.Minecraft.RustMc;
 using PCL.Core.Utils;
 using PCL.InstanceCategories;
 
@@ -74,6 +75,9 @@ public class McInstance
     {
         get
         {
+            if (!JavaEdition.IsEnabled)
+                return RustMcGame.GetGameDirectory(PathInstance);
+
             if (Config.Instance.IndieV2Config.IsDefault(PathInstance))
             {
                 if (!IsLoaded)
@@ -145,6 +149,8 @@ public class McInstance
         {
             if (!IsLoaded)
                 Load();
+            if (!JavaEdition.IsEnabled)
+                return RustMcGame.IsSupported(Info, RustMcGame.GameVersion);
             return Info.HasFabric
                 || Info.HasLegacyFabric
                 || Info.HasQuilt

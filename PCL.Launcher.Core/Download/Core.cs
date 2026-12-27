@@ -1,6 +1,7 @@
 using PCL.Core.App;
 using PCL.Core.App.Localization;
 using PCL.Core.IO;
+using PCL.Core.Minecraft.RustMc;
 using PCL.Core.Utils;
 using PCL.Network;
 using PCL.Network.Loaders;
@@ -177,7 +178,9 @@ public static partial class GameDownload
         {
             new Loading.LoaderTask<string, List<DownloadFile>>(
                 Lang.Text("Minecraft.Download.Stage.AnalyzeMissingLibraries"),
-                task => task.output = Libraries.McLibNetFilesFromInstance(version))
+                task => task.output = JavaEdition.IsEnabled
+                    ? Libraries.McLibNetFilesFromInstance(version)
+                    : _GetMissingClientJar(version))
             {
                 ProgressWeight = 1d
             },
@@ -198,6 +201,12 @@ public static partial class GameDownload
                 show = false,
                 ProgressWeight = 16d
             });
+    }
+
+    /// <summary>rust-mc 只要原版的 jar 和资源，不用支持库。</summary>
+    private static List<DownloadFile> _GetMissingClientJar(McInstance version)
+    {
+        return DlClientJarGet(version, true) is { } jar ? [jar] : [];
     }
 
     private static void _AddAssetsLoaders(

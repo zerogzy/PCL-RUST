@@ -16,6 +16,9 @@ public sealed class GameSessionOptions
     /// <summary>是否记录并发布实时日志。</summary>
     public bool CaptureLiveLog { get; init; }
 
+    /// <summary>是否读取进程的标准输出。没有重定向输出的进程要关掉。</summary>
+    public bool ReadOutput { get; init; } = true;
+
     /// <summary>jstack 可执行文件路径。</summary>
     public string? StackDumpToolPath { get; init; }
 

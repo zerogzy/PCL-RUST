@@ -1,4 +1,5 @@
 using Microsoft.Extensions.DependencyInjection;
+using PCL.Core.Minecraft.RustMc;
 using PCL.Views.Pages.Instance;
 using PCL.Views.Pages.Select;
 using static PCL.Navigation.PageDescriptorFactory;
@@ -135,6 +136,17 @@ public sealed class InstancePageModule : IPageModule
             logoScale: 0.85d)
     ];
 
+    /// <summary>只对 Java 版有意义的子页：加载器、JVM 设置、整合包导出，以及 rust-mc 不读的投影和服务器列表。</summary>
+    private static readonly SubPageId[] _JavaEditionSubPages =
+    [
+        SubPageIds.VersionSetup,
+        SubPageIds.VersionInstall,
+        SubPageIds.VersionExport,
+        SubPageIds.VersionModDisabled,
+        SubPageIds.VersionSchematic,
+        SubPageIds.VersionServer
+    ];
+
     private static SubPageDescriptor[] VersionSavesSubPages { get; } =
     [
         Sub(
@@ -180,7 +192,9 @@ public sealed class InstancePageModule : IPageModule
                 new PageGroupDescriptor("game", "Instance.Left.Game", 0),
                 new PageGroupDescriptor("resources", "Instance.Left.Resources", 1)
             ],
-            InstanceSubPages,
+            JavaEdition.IsEnabled
+                ? InstanceSubPages
+                : [.. InstanceSubPages.Where(page => !_JavaEditionSubPages.Contains(page.Id))],
             (sp, descriptor) =>
                 ActivatorUtilities.CreateInstance<InstanceSetupHost>(sp, descriptor)),
         new(

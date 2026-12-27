@@ -4,6 +4,7 @@ using PCL.Core.App.Localization;
 using PCL.Core.Minecraft.Profile;
 using PCL.Core.Minecraft.Watcher;
 using PCL.Core.Minecraft.Profile.Models;
+using PCL.Core.Minecraft.RustMc;
 using PCL.Core.Utils;
 
 namespace PCL;
@@ -27,8 +28,14 @@ public static partial class GameLaunch
         if (Config.Debug.AddRandomDelay)
             Thread.Sleep(RandomUtils.NextInt(100, 2000));
 
-        _ValidateLaunchPath();
+        if (JavaEdition.IsEnabled)
+            _ValidateLaunchPath();
         _ValidateLaunchInstance();
+        if (!JavaEdition.IsEnabled)
+        {
+            _ValidateRustMc();
+            _AdoptRustMcTokens();
+        }
 
 #if BETA
         _ShowDonateHint();
@@ -431,8 +438,15 @@ public static partial class GameLaunch
     private static Loading.LoaderCombo<object> _CreateLaunchLoader()
     {
         var loaders = new List<Loading.LoaderBase>();
-        loaders.AddRange(_CreateGameFileLoaders());
-        loaders.AddRange(_CreateProcessLoaders());
+        if (JavaEdition.IsEnabled)
+        {
+            loaders.AddRange(_CreateGameFileLoaders());
+            loaders.AddRange(_CreateProcessLoaders());
+        }
+        else
+        {
+            loaders.AddRange(_CreateRustMcLoaders());
+        }
 
         return new Loading.LoaderCombo<object>(Lang.Text("Minecraft.Launch.Stage.Root"), loaders)
         {

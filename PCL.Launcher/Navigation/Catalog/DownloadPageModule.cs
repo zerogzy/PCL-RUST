@@ -1,5 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using PCL.Core.App;
+using PCL.Core.Minecraft.RustMc;
 using PCL.Views.Pages.Download;
 using PCL.Views.Shell;
 using static PCL.Navigation.PageDescriptorFactory;
@@ -223,7 +224,7 @@ public sealed class DownloadPageModule : IPageModule
                 new PageGroupDescriptor("community", "Download.Left.CommunityResources", 1),
                 new PageGroupDescriptor("install", "Download.Left.Installation", 2)
             ],
-            JavaEditionUi.IsEnabled
+            JavaEdition.IsEnabled
                 ? DownloadSubPages
                 : [.. DownloadSubPages.Where(page => _RustMcSubPages.Contains(page.Id))],
             (sp, descriptor) => ActivatorUtilities.CreateInstance<PageDownloadHost>(sp, descriptor))
