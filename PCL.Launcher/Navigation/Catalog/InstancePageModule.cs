@@ -203,9 +203,12 @@ public sealed class InstancePageModule : IPageModule
             null,
             null,
             210d,
-            SubPageIds.VersionSavesInfo,
+            JavaEdition.IsEnabled ? SubPageIds.VersionSavesInfo : SubPageIds.VersionSavesDatapack,
             [],
-            VersionSavesSubPages,
+            // 存档信息页读 level.dat，rust-mc 的世界没有这个文件
+            JavaEdition.IsEnabled
+                ? VersionSavesSubPages
+                : [.. VersionSavesSubPages.Where(page => page.Id != SubPageIds.VersionSavesInfo)],
             (sp, descriptor) => ActivatorUtilities.CreateInstance<VersionSavesHost>(sp, descriptor))
     ];
 }

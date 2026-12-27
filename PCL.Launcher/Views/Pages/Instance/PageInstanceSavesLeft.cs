@@ -21,6 +21,7 @@ public partial class PageInstanceSavesLeft : MyPageLeft, IRefreshable
         DataContext = ViewModel;
 
         ItemInfo.Tag = SubPageIds.VersionSavesInfo;
+        ItemInfo.IsVisible = PageInstanceSavesLeftViewModel.IsInfoTabVisible;
         ItemDatapack.Tag = SubPageIds.VersionSavesDatapack;
         _items.Add((SubPageIds.VersionSavesInfo, ItemInfo));
         _items.Add((SubPageIds.VersionSavesDatapack, ItemDatapack));

@@ -1,5 +1,6 @@
 using CommunityToolkit.Mvvm.Input;
 using PCL.Core.App.Localization;
+using PCL.Core.Minecraft.RustMc;
 using PCL.Core.UI.Hints;
 using PCL.Core.ViewModel;
 using PCL.Navigation;
@@ -20,7 +21,13 @@ public partial class PageInstanceSavesLeftViewModel : ViewModelBase
 
     public static bool ShowDatapackTab { get; set; } = true;
 
-    public static bool IsDatapackTabVisible => ShowDatapackTab;
+    /// <summary>信息页没注册时，数据包页是唯一的子页，始终显示。</summary>
+    public static bool IsDatapackTabVisible => ShowDatapackTab || !IsInfoTabVisible;
+
+    public static bool IsInfoTabVisible => JavaEdition.IsEnabled;
+
+    public static SubPageId DefaultSubPage =>
+        VersionSavesPage.DefaultSubPage ?? SubPageIds.VersionSavesInfo;
 
     public IReadOnlyList<PageInstanceSavesLeftItem> Items { get; } =
     [
@@ -44,8 +51,8 @@ public partial class PageInstanceSavesLeftViewModel : ViewModelBase
     public static SubPageId ResolveCurrentSubPage()
     {
         return PageRouter.Current.Page == PageIds.VersionSaves
-            ? PageRouter.Current.SubPage ?? SubPageIds.VersionSavesInfo
-            : VersionSavesPage.DefaultSubPage ?? SubPageIds.VersionSavesInfo;
+            ? PageRouter.Current.SubPage ?? DefaultSubPage
+            : DefaultSubPage;
     }
 
     [RelayCommand]
@@ -79,7 +86,7 @@ public partial class PageInstanceSavesLeftViewModel : ViewModelBase
     /// <summary>数据包子页被隐藏时退回存档信息页。</summary>
     public static void ApplyDatapackVisibility()
     {
-        if (ShowDatapackTab
+        if (IsDatapackTabVisible
             || PageRouter.Current.Page != PageIds.VersionSaves
             || PageRouter.Current.SubPage != SubPageIds.VersionSavesDatapack)
             return;

@@ -26,6 +26,20 @@ public sealed class RustMcPageModulesTest
     }
 
     [TestMethod]
+    public void SavePageOpensDatapacksBecauseWorldsHaveNoLevelDat()
+    {
+        var page = new InstancePageModule().Pages.Single(item => item.Id == PageIds.VersionSaves);
+
+        Assert.AreEqual(SubPageIds.VersionSavesDatapack, page.DefaultSubPage);
+        Assert.AreSequenceEqual(
+            [SubPageIds.VersionSavesDatapack],
+            [.. page.VisibleSubPages(true).Select(item => item.Id)]);
+        Assert.AreEqual(
+            SubPageIds.VersionSavesDatapack,
+            page.NormalizeSubPage(SubPageIds.VersionSavesInfo));
+    }
+
+    [TestMethod]
     public void JavaSettingsAndPclUpdatesAreNotRegistered()
     {
         var page = new SetupPageModule().Pages.Single();

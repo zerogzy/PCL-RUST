@@ -287,7 +287,7 @@ public partial class PageInstanceSavesViewModel : ViewModelBase
         PageRouter.Navigate(
             new PageRoute(
                 PageIds.VersionSaves,
-                SubPageIds.VersionSavesInfo,
+                PageInstanceSavesLeftViewModel.DefaultSubPage,
                 folder));
     }
 
