@@ -19,7 +19,10 @@ public interface ILaunchUi
 
     int? ShowSelect(string caption, IReadOnlyList<string> options);
 
-    Task<int?> ShowSelectAsync(string caption, IReadOnlyList<string> options);
+    Task<int?> ShowSelectAsync(
+        string caption,
+        IReadOnlyList<string> options,
+        bool cancellable);
 
     void OpenExplorer(string path);
 
@@ -89,9 +92,12 @@ public static class LaunchUi
         return Current?.ShowSelect(caption, options);
     }
 
-    public static Task<int?> ShowSelectAsync(string caption, IReadOnlyList<string> options)
+    public static Task<int?> ShowSelectAsync(
+        string caption,
+        IReadOnlyList<string> options,
+        bool cancellable = false)
     {
-        return Current?.ShowSelectAsync(caption, options) ?? Task.FromResult<int?>(null);
+        return Current?.ShowSelectAsync(caption, options, cancellable) ?? Task.FromResult<int?>(null);
     }
 
     public static void OpenExplorer(string path)

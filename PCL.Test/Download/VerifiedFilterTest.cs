@@ -76,11 +76,13 @@ public class VerifiedFilterTest
         var item = VerifiedCatalogService.Current.Items.Single(i => i.ModrinthProject == Katters);
         var file = _File(Katters, item.ModrinthVersion, item.Sha1);
         file.Dependencies.AddRange([AppleSkin, "AANobbMI"]);
+        file.GameVersions.AddRange(["26.4", "26.3"]);
 
         var selected = Comp.SelectVerifiedFiles([file]).Single();
 
         Assert.AreEqual(Comp.CompType.DataPack, selected.Type);
         Assert.AreSequenceEqual([AppleSkin], selected.Dependencies);
+        Assert.AreSequenceEqual(["26.3"], selected.GameVersions);
     }
 
     [TestMethod]

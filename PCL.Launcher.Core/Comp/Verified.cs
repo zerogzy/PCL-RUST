@@ -147,6 +147,9 @@ public static partial class Comp
         {
             if (FindVerified(file) is not { } item) continue;
             file.Type = GetCompType(item.Kind);
+            // 来源网站可能还写着别的版本，没有验证过
+            file.GameVersions.Clear();
+            file.GameVersions.Add(VerifiedCatalogService.Current.GameVersion);
             file.Dependencies.RemoveAll(id => GetVerifiedKind(id) is null);
             file.OptionalDependencies.RemoveAll(id => GetVerifiedKind(id) is null);
             selected.Add(file);

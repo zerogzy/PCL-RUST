@@ -170,14 +170,20 @@ internal static class UiInteraction
             .InputText;
     }
 
-    internal static async Task<int?> SelectAsync(string title, IReadOnlyList<string> options)
+    internal static async Task<int?> SelectAsync(
+        string title,
+        IReadOnlyList<string> options,
+        bool cancellable = false)
     {
-        return (await DialogService.Instance.ShowAsync(
+        var result = await DialogService.Instance.ShowAsync(
             new SelectDialogRequest
             {
                 Title = title,
-                Options = CreateOptions(options)
-            })).SelectedIndex;
+                Options = CreateOptions(options),
+                Buttons = cancellable ? DialogButtons.OkCancel : DialogButtons.Ok
+            });
+        // 先选中再点取消时，结果里仍带着选中的序号
+        return cancellable && result.Button != 1 ? null : result.SelectedIndex;
     }
 
     internal static int? SelectBlockingOnWorkerThread(string title, IReadOnlyList<string> options)
@@ -475,9 +481,12 @@ public sealed class LaunchUiBridge : ILaunchUi
         return UiInteraction.SelectBlockingOnWorkerThread(caption, options);
     }
 
-    public Task<int?> ShowSelectAsync(string caption, IReadOnlyList<string> options)
+    public Task<int?> ShowSelectAsync(
+        string caption,
+        IReadOnlyList<string> options,
+        bool cancellable)
     {
-        return UiInteraction.SelectAsync(caption, options);
+        return UiInteraction.SelectAsync(caption, options, cancellable);
     }
 
     public void OpenExplorer(string path)

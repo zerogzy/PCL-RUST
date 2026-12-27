@@ -36,7 +36,8 @@ public static partial class Comp
 
             var index = await LaunchUi.ShowSelectAsync(
                 Lang.Text("Download.Comp.RustMc.SelectWorld"),
-                worlds);
+                worlds,
+                cancellable: true);
             if (index is not { } selected || selected < 0 || selected >= worlds.Count)
                 return null;
             world = worlds[selected];
