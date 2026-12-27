@@ -6,7 +6,7 @@ namespace PCL;
 public static partial class Comp
 {
     /// <summary>世界存档里一定有的文件，用来认出 saves 下哪些文件夹是世界。</summary>
-    private const string WorldFileName = "world.json";
+    internal const string RustMcWorldFileName = "world.json";
 
     /// <summary>
     /// 验证过的文件在 rust-mc 里要装到哪个文件夹。数据包装在世界里，要先让玩家选一个。
@@ -56,7 +56,7 @@ public static partial class Comp
             [
                 .. saves
                     .EnumerateDirectories()
-                    .Select(folder => new FileInfo(Path.Combine(folder.FullName, WorldFileName)))
+                    .Select(folder => new FileInfo(Path.Combine(folder.FullName, RustMcWorldFileName)))
                     .Where(file => file.Exists)
                     .OrderByDescending(file => file.LastWriteTimeUtc)
                     .Select(file => file.Directory!.Name)

@@ -6,6 +6,7 @@ using PCL.Core.App;
 using PCL.Core.App.Localization;
 using PCL.Core.IO;
 using PCL.Core.Logging;
+using PCL.Core.Minecraft.RustMc;
 using PCL.Core.UI.Dialogs;
 using PCL.Core.UI.Hints;
 using PCL.Navigation;
@@ -20,6 +21,10 @@ namespace PCL.Views.Shell;
 public sealed class FileDragHandler
 {
     private const string AuthlibPrefix = "authlib-injector:yggdrasil-server:";
+
+    /// <summary>用来认出存档的文件：Java 版是 level.dat，rust-mc 是 world.json。</summary>
+    private static readonly string _SaveFileName =
+        JavaEdition.IsEnabled ? "level.dat" : Comp.RustMcWorldFileName;
 
     public FileDragHandler(Window window)
     {
@@ -449,7 +454,7 @@ public sealed class FileDragHandler
                     }
 
                     Files.CopyDirectory(saveRoot, target);
-                    if (!File.Exists(Path.Combine(target, "level.dat")))
+                    if (!File.Exists(Path.Combine(target, _SaveFileName)))
                     {
                         if (Directory.Exists(target))
                             Directory.Delete(target, true);
@@ -483,14 +488,14 @@ public sealed class FileDragHandler
             "FileDragSave");
     }
 
-    private static string? FindSaveRoot(string root)
+    internal static string? FindSaveRoot(string root)
     {
-        if (File.Exists(Path.Combine(root, "level.dat")))
+        if (File.Exists(Path.Combine(root, _SaveFileName)))
             return root;
 
         return Directory
             .EnumerateDirectories(root, "*", SearchOption.AllDirectories)
-            .FirstOrDefault(folder => File.Exists(Path.Combine(folder, "level.dat")));
+            .FirstOrDefault(folder => File.Exists(Path.Combine(folder, _SaveFileName)));
     }
 
     private static void AnalyzeCrashReport(string path)

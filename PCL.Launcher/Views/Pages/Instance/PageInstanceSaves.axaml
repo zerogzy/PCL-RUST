@@ -50,6 +50,7 @@
                                  Margin="10,10,10,0"
                                  Padding="13,0"
                                  HorizontalAlignment="Center"
+                                 IsVisible="{Binding DownloadVisible}"
                                  Text="{loc:Loc Instance.Resource.DownloadNew}" />
                     <ui:MyButton x:Name="BtnEmptyPaste"
                                  Grid.Row="3"
@@ -117,6 +118,7 @@
                                      Margin="0,0,20,0"
                                      Padding="13,0"
                                      HorizontalAlignment="Left"
+                                     IsVisible="{Binding DownloadVisible}"
                                      Text="{loc:Loc Instance.Resource.DownloadNew}" />
                         <ui:MyButton x:Name="BtnQuickPaste"
                                      Grid.Column="2"

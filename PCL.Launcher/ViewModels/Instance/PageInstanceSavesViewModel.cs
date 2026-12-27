@@ -4,6 +4,7 @@ using CommunityToolkit.Mvvm.Input;
 using PCL.Core.App;
 using PCL.Core.App.Localization;
 using PCL.Core.IO;
+using PCL.Core.Minecraft.RustMc;
 using PCL.Core.Platform;
 using PCL.Core.UI.Dialogs;
 using PCL.Core.UI.Hints;
@@ -18,6 +19,9 @@ namespace PCL;
 public partial class PageInstanceSavesViewModel : ViewModelBase
 {
     private readonly List<SaveEntry> _allSaves = [];
+
+    /// <summary>网上的世界都是 Java 版存档，rust-mc 读不了，下载页也没有世界这一类。</summary>
+    public bool DownloadVisible => JavaEdition.IsEnabled;
     private readonly List<string> _saveFolders = [];
 
     private FileSystemWatcher? _watcher;

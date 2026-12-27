@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using PCL.Core.Minecraft.Verified;
+using PCL.Views.Shell;
 
 namespace PCL.Test.Launch;
 
@@ -31,6 +32,19 @@ public sealed class RustMcInstallTest
         Directory.CreateDirectory(Path.Combine(_directory, "saves", "not-a-world"));
 
         Assert.AreSequenceEqual(["new", "old"], [.. Comp.GetRustMcWorlds(_directory)]);
+    }
+
+    [TestMethod]
+    public void DraggedArchiveIsASaveOnlyWithAWorldFile()
+    {
+        var java = Directory.CreateDirectory(Path.Combine(_directory, "java", "World"));
+        File.WriteAllText(Path.Combine(java.FullName, "level.dat"), "");
+        _CreateWorld("mine", DateTime.UtcNow);
+
+        Assert.IsNull(FileDragHandler.FindSaveRoot(Path.Combine(_directory, "java")));
+        Assert.AreEqual(
+            Path.Combine(_directory, "saves", "mine"),
+            FileDragHandler.FindSaveRoot(_directory));
     }
 
     [TestMethod]
