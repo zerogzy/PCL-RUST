@@ -75,6 +75,9 @@
         <Compile Include="**\*.cs" Exclude="bin\**;obj\**;publish\**;**\*.g.cs;SourceGenerators\**" />
     </ItemGroup>
     <ItemGroup>
+        <EmbeddedResource Include="Minecraft\Verified\verified.json" LogicalName="PCL.Core.verified.json" />
+    </ItemGroup>
+    <ItemGroup>
         <CompilerVisibleProperty Include="PCL_WRITE_SECRET" />
     </ItemGroup>
     <!-- 项目自定义源生成器 -->
