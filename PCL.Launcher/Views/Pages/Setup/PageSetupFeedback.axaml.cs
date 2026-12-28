@@ -13,8 +13,6 @@ namespace PCL.Views.Pages.Setup;
 /// </summary>
 public partial class PageSetupFeedback : MyPageRight, IRefreshable
 {
-    private const string IssuesUrl = "https://github.com/PCL-Community/PCL2-CE/issues";
-
     private readonly Loading.LoaderTask<bool, List<FeedbackItem>> _loader;
     private bool _loaded;
 
@@ -27,7 +25,7 @@ public partial class PageSetupFeedback : MyPageRight, IRefreshable
         _loader = new Loading.LoaderTask<bool, List<FeedbackItem>>(
             "FeedbackList",
             LoadFeedbackList);
-        BtnManageOpen.Click += (_, _) => Basics.OpenPath(IssuesUrl);
+        BtnManageOpen.Click += (_, _) => Basics.OpenPath(LauncherRepository.IssuesUrl);
 
         Loaded += (_, _) =>
         {

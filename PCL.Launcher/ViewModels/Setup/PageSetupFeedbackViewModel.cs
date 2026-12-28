@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using System.Text.Json.Nodes;
 using CommunityToolkit.Mvvm.ComponentModel;
+using PCL.Core.App;
 using PCL.Core.App.Localization;
 using PCL.Core.ViewModel;
 using PCL.Network;
@@ -84,7 +85,7 @@ public partial class PageSetupFeedbackViewModel : ViewModelBase
     public static List<FeedbackItem> FetchFeedbackList()
     {
         var json = Requester.FetchJson(
-            "https://api.github.com/repos/PCL-Community/PCL2-CE/issues?state=all&sort=created&per_page=200",
+            $"https://api.github.com/repos/{LauncherRepository.FullName}/issues?state=all&sort=created&per_page=100",
             new RequestParam
             {
                 Retries = 3,
@@ -123,6 +124,7 @@ public partial class PageSetupFeedbackViewModel : ViewModelBase
                     Content = issue["body"]?.ToString() ?? string.Empty,
                     Url = issue["html_url"]?.ToString() ?? string.Empty,
                     LabelIds = labels,
+                    IsClosed = issue["state"]?.ToString() == "closed",
                     Type = issueType
                 });
         }
@@ -138,8 +140,8 @@ public partial class PageSetupFeedbackViewModel : ViewModelBase
         var grouped = new List<SetupFeedbackEntry>();
         foreach (var item in source ?? [])
         {
-            var tag = item.LabelIds.Find(tagKeys.Contains);
-            if (tag is null) continue;
+            var tag = item.LabelIds.Find(tagKeys.Contains)
+                ?? ((long)(item.IsClosed ? TagId.Completed : TagId.WaitingProcess)).ToString();
             grouped.Add(new SetupFeedbackEntry(tag, item));
             if (!Groups.TryGetValue(tag, out var rows)) continue;
             rows.Rows.Add(
@@ -208,6 +210,7 @@ public sealed class FeedbackItem
     public required string Content { get; init; }
     public required string Url { get; init; }
     public required List<string> LabelIds { get; init; }
+    public bool IsClosed { get; init; }
     public required string Type { get; init; }
     public DateTime CreatedAt { get; init; }
 }

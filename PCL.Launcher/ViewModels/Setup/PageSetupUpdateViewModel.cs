@@ -30,14 +30,9 @@ public partial class PageSetupUpdateViewModel : ViewModelBase
 
     [ObservableProperty] public partial bool ChangelogDetailEnabled { get; set; } = true;
 
-    [ObservableProperty] public partial bool ChannelEnabled { get; set; } = true;
-
     [ObservableProperty] public partial bool CheckAgainEnabled { get; set; } = true;
 
     [ObservableProperty] public partial string CurrentVersionText { get; set; } = string.Empty;
-
-    [ObservableProperty]
-    public partial string MirrorChyanKey { get; set; } = Config.Update.MirrorChyanKey;
 
     [ObservableProperty] public partial bool ShowCheckCard { get; set; }
 
@@ -87,11 +82,6 @@ public partial class PageSetupUpdateViewModel : ViewModelBase
                 ? UpdateButtonState.Install
                 : UpdateButtonState.OpenDownload;
 
-    partial void OnMirrorChyanKeyChanged(string value)
-    {
-        Config.Update.MirrorChyanKey = value ?? string.Empty;
-    }
-
     partial void OnShowUpdateCardChanged(bool value)
     {
         OnPropertyChanged(nameof(ChangelogText));
@@ -104,8 +94,7 @@ public partial class PageSetupUpdateViewModel : ViewModelBase
 
     public void Reload()
     {
-        CurrentVersionText = "PCL CE " + VersionNameFormat(LauncherCommon.VersionBaseName);
-        MirrorChyanKey = Config.Update.MirrorChyanKey;
+        CurrentVersionText = "PCL RUST " + VersionNameFormat(LauncherCommon.VersionBaseName);
         UpdateModeIndex = Math.Clamp((int)Config.Update.UpdateMode, 0, 3);
         SetUpdateButtonState(InstallButtonState);
         UpdateButtonEnabled = !IsFlatpak;
@@ -139,7 +128,7 @@ public partial class PageSetupUpdateViewModel : ViewModelBase
             var version = await Task.Run(() =>
                 UpdateManager.remoteServer.GetLatestVersion(channel, arch));
             _latestVersion = version;
-            UpdateNameText = "PCL CE " + VersionNameFormat(version.VersionName);
+            UpdateNameText = "PCL RUST " + VersionNameFormat(version.VersionName);
             _changelogSummary = ExtractSummary(version.Changelog);
             OnPropertyChanged(nameof(ChangelogText));
 
@@ -293,94 +282,7 @@ public partial class PageSetupUpdateViewModel : ViewModelBase
     public static void OpenReleasesPage()
     {
         Basics.OpenPath(
-            "https://github.com/PCL-Community/PCL2-CE/releases/v"
-            + LauncherCommon.VersionBaseName);
-    }
-
-    /// <summary>切换更新通道；返回 false 表示用户取消，调用方需要把下拉恢复原值。</summary>
-    public async Task<bool> ChangeChannelAsync(int index)
-    {
-        ChannelEnabled = false;
-        try
-        {
-            switch (index)
-            {
-                case 1:
-                {
-                    var result = await Dialog.ShowAsync(
-                        new TextDialogRequest
-                        {
-                            Title = Lang.Text("Setup.Update.Channel.Common.Warning.Title"),
-                            Content = Lang.Text("Setup.Update.Channel.Beta.Warning.Message"),
-                            Buttons = DialogButtons.From(
-                                DialogButton.Create(
-                                    Lang.Text("Setup.Update.Channel.Common.Warning.Confirm")),
-                                DialogButton.Create(Lang.Text("Common.Action.Cancel"))),
-                            IsWarn = true
-                        });
-                    if (result.Button != 1) return false;
-                    break;
-                }
-                case 2:
-                {
-                    var warn = await Dialog.ShowAsync(
-                        new TextDialogRequest
-                        {
-                            Title = Lang.Text("Setup.Update.Channel.Common.Warning.Title"),
-                            Content = Lang.Text("Setup.Update.Channel.Dev.Warning.Message"),
-                            Buttons = DialogButtons.From(
-                                DialogButton.Create(
-                                    Lang.Text("Setup.Update.Channel.Common.Warning.Confirm")),
-                                DialogButton.Create(Lang.Text("Common.Action.Cancel"))),
-                            IsWarn = true
-                        });
-                    if (warn.Button != 1) return false;
-
-                    var confirmText = Lang.Text(
-                        "Setup.Update.Channel.Dev.FinalConfirm.ExpectedInput");
-                    var input = await Dialog.ShowAsync(
-                        new InputDialogRequest
-                        {
-                            Title = Lang.Text("Setup.Update.Channel.Dev.FinalConfirm.Title"),
-                            Content = Lang.Text(
-                                "Setup.Update.Channel.Dev.FinalConfirm.Message",
-                                confirmText),
-                            Buttons = DialogButtons.From(
-                                DialogButton.Create(
-                                    Lang.Text("Setup.Update.Channel.Dev.FinalConfirm.Submit")),
-                                DialogButton.Create(Lang.Text("Common.Action.Cancel"))),
-                            IsWarn = true,
-                            HighLight = false
-                        });
-                    if (!input.IsConfirmed || input.InputText != confirmText)
-                    {
-                        if (input.IsConfirmed)
-                            HintService.Show(
-                                Hints.Info(
-                                    Lang.Text("Setup.Update.Channel.Dev.FinalConfirm.WrongInput")));
-                        return false;
-                    }
-
-                    break;
-                }
-            }
-
-            Config.Update.UpdateChannel = (UpdateChannel)index;
-            return true;
-        }
-        catch (Exception ex)
-        {
-            LauncherCommon.Log(
-                ex,
-                "切换更新通道失败",
-                LauncherLogLevel.Feedback,
-                userSummary: Lang.Text("Setup.Error.OperationFailed"));
-            return false;
-        }
-        finally
-        {
-            ChannelEnabled = true;
-        }
+            $"{LauncherRepository.ReleasesUrl}/tag/v{LauncherCommon.VersionBaseName}");
     }
 
     private void SetStatusText(string key, params object?[] args)

@@ -3,7 +3,6 @@ using System.Diagnostics;
 using PCL.Core.App;
 using PCL.Core.App.Localization;
 using PCL.Core.IO;
-using PCL.Core.Minecraft.RustMc;
 using PCL.Core.Utils;
 using PCL.Core.Utils.OS;
 
@@ -11,23 +10,14 @@ namespace PCL;
 
 public static class UpdateManager
 {
+    /// <summary>下载好的新版先放在这里，由它自己替换正在用的程序。</summary>
+    private static readonly string _DownloadedPath =
+        Path.Combine(LauncherPaths.ExecutableDirectory, "PCL", "PCL RUST.exe");
+
     public static bool isUpdateWaitingRestart;
 
-    public static UpdatesWrapperModel remoteServer = new(
-        new List<IUpdateSource>
-        {
-            new UpdatesMirrorChyanModel(),
-            new UpdatesRandomModel(
-            [
-                new UpdatesMinioModel("https://s3.pysio.online/pcl2-ce/", "Pysio"),
-                new UpdatesMinioModel(
-                    "https://staticassets.naids.com/resources/pclce/",
-                    "Naids")
-            ]),
-            new UpdatesMinioModel(
-                "https://github.com/PCL-Community/PCL2_CE_Server/raw/main/",
-                "GitHub")
-        });
+    public static UpdatesWrapperModel remoteServer =
+        new([new UpdatesGitHubModel(LauncherRepository.FullName)]);
 
     public static Loading.LoaderCombo<JsonObject>? updateLoader;
 
@@ -109,10 +99,6 @@ public static class UpdateManager
             return;
         }
 
-        var dlTargetPath = Path.Combine(
-            LauncherPaths.ExecutableDirectory,
-            "PCL",
-            "Plain Craft Launcher Community Edition.exe");
         LauncherCommon.RunInNewThread(() =>
         {
             try
@@ -122,7 +108,7 @@ public static class UpdateManager
                     SystemInfo.IsArm64System ? UpdateArch.Arm64 : UpdateArch.X64
                 );
 
-                Files.WriteAllText($"{LauncherPaths.Temp}CEUpdateLog.md", version.Changelog);
+                Files.WriteAllText($"{LauncherPaths.Temp}UpdateLog.md", version.Changelog);
                 LauncherCommon.Log(
                     $"[Update] 远程最新版本: {version.VersionName}, 当前版本: {LauncherCommon.VersionBaseName}");
                 if (!(SemVer.Parse(version.VersionName)
@@ -152,14 +138,14 @@ public static class UpdateManager
                             ? UpdateSourceChannel.Beta
                             : UpdateSourceChannel.Stable,
                         SystemInfo.IsArm64System ? UpdateArch.Arm64 : UpdateArch.X64,
-                        dlTargetPath),
+                        _DownloadedPath),
 
 
                     new Loading.LoaderTask<int, int>(
                         Lang.Text("Update.Task.Check"),
                         _ =>
                         {
-                            var curHash = Files.GetFileSha256(dlTargetPath);
+                            var curHash = Files.GetFileSha256(_DownloadedPath);
                             if ((curHash ?? "") != (version.Sha256 ?? ""))
                                 throw new Exception(
                                     Lang.Text(
@@ -249,11 +235,7 @@ public static class UpdateManager
     {
         try
         {
-            var fileName = Path.Combine(
-                LauncherPaths.ExecutableDirectory,
-                "PCL",
-                "Plain Craft Launcher Community Edition.exe");
-            if (!File.Exists(fileName))
+            if (!File.Exists(_DownloadedPath))
             {
                 LauncherCommon.Log("[System] 更新失败：未找到更新文件");
                 return;
@@ -261,10 +243,10 @@ public static class UpdateManager
 
             // id old new restart
             var text =
-                $"update {Environment.ProcessId} \"{Basics.ExecutablePath}\" \"{fileName}\" {(triggerRestart ? "true" : "false")}";
+                $"update {Environment.ProcessId} \"{Basics.ExecutablePath}\" \"{_DownloadedPath}\" {(triggerRestart ? "true" : "false")}";
             LauncherCommon.Log("[System] 更新程序启动，参数：" + text);
             Process.Start(
-                new ProcessStartInfo(fileName)
+                new ProcessStartInfo(_DownloadedPath)
                 {
                     WindowStyle = ProcessWindowStyle.Hidden,
                     CreateNoWindow = true,
@@ -289,43 +271,6 @@ public static class UpdateManager
         }
     }
 
-    /// <summary>确保 PathTemp 下的 Latest.exe 是最新正式版的 PCL，它会被用于整合包打包。 如果不是，则下载一个。</summary>
-    internal static void DownloadLatestPcl(Loading.LoaderBase? loaderToSyncProgress = null)
-    {
-        // 注意：如果要自行实现这个功能，请换用另一个文件路径，以免与官方版本冲突
-        var latestPclPath = Path.Combine(LauncherPaths.Temp, "CE-Latest.exe");
-        var target = remoteServer.GetLatestVersion(
-            UpdateSourceChannel.Stable,
-            SystemInfo.IsArm64System ? UpdateArch.Arm64 : UpdateArch.X64);
-        if (target is null)
-            throw new Exception(Lang.Text("Update.Error.UnableToGetUpdate"));
-        if (File.Exists(latestPclPath)
-            && (Files.GetFileSha256(latestPclPath) ?? "") == (target.Sha256 ?? ""))
-        {
-            LauncherCommon.Log("[System] 最新版 PCL CE 已存在，跳过下载");
-            return;
-        }
-
-        if ((Files.GetFileSha256(Basics.ExecutablePath) ?? "")
-            == (target.Sha256 ?? "")) // 正在使用的版本符合要求，直接拿来用
-        {
-            Files.CopyFile(Basics.ExecutablePath, latestPclPath);
-            return;
-        }
-
-        var loaders = remoteServer.GetDownloadLoader(
-            UpdateSourceChannel.Stable,
-            SystemInfo.IsArm64System ? UpdateArch.Arm64 : UpdateArch.X64,
-            latestPclPath);
-        var loader =
-            new Loading.LoaderCombo<int>(Lang.Text("Update.Task.DownloadLatestStable"), loaders)
-            {
-                DisplayNameFactory = () => Lang.Text("Update.Task.DownloadLatestStable")
-            };
-        loader.Start();
-        loader.WaitForExit();
-    }
-
     private static void LoadOnlineInfo()
     {
         ScheduleBasedOnConfig();
@@ -334,10 +279,6 @@ public static class UpdateManager
 
     private static void ScheduleBasedOnConfig()
     {
-        // 更新源是 PCL CE 的，装上就会盖掉 rust-mc 启动器
-        if (!JavaEdition.IsEnabled)
-            return;
-
         if (!SupportsInAppUpdate)
         {
             if (Config.Update.UpdateMode == LauncherAutoUpdateBehavior.Disable)
