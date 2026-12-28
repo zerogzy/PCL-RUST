@@ -9,22 +9,20 @@ using PCL.Core.Minecraft.Profile.Models;
 namespace PCL.Core.Minecraft.RustMc;
 
 /// <summary>
-/// 游戏目录里的 <c>account.json</c>：启动器把登录好的第三方账号交给 rust-mc，格式由客户端定。
+/// 游戏目录里的 <c>account.json</c>：启动器把登录好的第三方账号交给 0.1.1 和更早的 rust-mc，格式由客户端定。
+/// 之后的版本用启动参数（<see cref="RustMcPlayer" />），不读这个文件。
 /// 客户端会刷新令牌并写回，所以下次启动前要先把新令牌读回来。令牌是明文，不能写进日志。
 /// </summary>
 public static class RustMcAccountFile
 {
     public const string FileName = "account.json";
 
-    private const string AuthServerSuffix = "/authserver";
-
     private static readonly JsonSerializerOptions _WriteOptions = new() { WriteIndented = true };
 
-    /// <summary>rust-mc 能用的账号：第三方（Yggdrasil）。离线和微软账号按没登录启动。</summary>
+    /// <summary>能写进账号文件的账号。离线和微软账号按没登录启动。</summary>
     public static bool IsSupported(McProfile? profile)
     {
-        return profile is { ProfileType: ProfileType.Authlib or ProfileType.YggdrasilConnect }
-            && !string.IsNullOrEmpty(profile.Server);
+        return RustMcPlayer.HasSupportedAccount(profile);
     }
 
     /// <summary>读取账号文件；没有文件或内容不是 JSON 对象时返回 null，和客户端一样当作没登录。</summary>
@@ -47,7 +45,7 @@ public static class RustMcAccountFile
         return IsSupported(profile)
             && string.Equals(
                 _GetString(account, "server")?.TrimEnd('/'),
-                _GetRoot(profile),
+                RustMcPlayer.GetAccountRoot(profile),
                 StringComparison.OrdinalIgnoreCase)
             && _GetString(account, "clientToken") == profile.ClientToken
             && Guid.TryParse(_GetString(account["profile"] as JsonObject, "id"), out var id)
@@ -81,7 +79,7 @@ public static class RustMcAccountFile
             throw new ArgumentException("rust-mc 不支持这种账号", nameof(profile));
 
         var account = Read(path) is { } existing && IsFor(existing, profile) ? existing : [];
-        var root = _GetRoot(profile);
+        var root = RustMcPlayer.GetAccountRoot(profile);
         account["server"] = root;
         account["serverName"] = string.IsNullOrEmpty(profile.ServerName) ? root : profile.ServerName;
         account["username"] = string.IsNullOrEmpty(profile.LoginName)
@@ -105,14 +103,6 @@ public static class RustMcAccountFile
     public static string GetTokenHash(string token)
     {
         return Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(token)));
-    }
-
-    private static string _GetRoot(McProfile profile)
-    {
-        var server = profile.Server!.TrimEnd('/');
-        return server.EndsWith(AuthServerSuffix, StringComparison.OrdinalIgnoreCase)
-            ? server[..^AuthServerSuffix.Length]
-            : server;
     }
 
     private static string? _GetString(JsonObject? json, string key)

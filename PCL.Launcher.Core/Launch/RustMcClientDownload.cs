@@ -26,6 +26,11 @@ public static class RustMcClientDownload
             ? custom
             : Store.GetInstalled()?.ExecutablePath;
 
+    /// <summary>客户端是不是从启动参数拿账号。玩家自己选的看不出版本，当作新的。</summary>
+    public static bool TakesPlayerArguments =>
+        !string.IsNullOrEmpty(Config.Launch.RustMcClientPath)
+        || Store.GetInstalled() is { IsModern: true };
+
     public static Loading.LoaderBase CreateLoader(string identifier)
     {
         Package? package = null;

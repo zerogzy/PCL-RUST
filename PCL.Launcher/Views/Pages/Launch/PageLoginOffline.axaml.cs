@@ -2,6 +2,7 @@ using Avalonia.Controls;
 using PCL.Core.App.Localization;
 using PCL.Core.Minecraft.Profile;
 using PCL.Core.Minecraft.Profile.Models;
+using PCL.Core.Minecraft.RustMc;
 using PCL.Core.UI.Dialogs;
 using PCL.Core.UI.Hints;
 using PCL.Core.Utils.Validate;
@@ -76,21 +77,12 @@ public partial class PageLoginOffline : LoginPageBase
     {
         try
         {
-            var username = _viewModel.UserName;
-            if (!new RegexValidator("^[A-z0-9_]{3,16}$")
-                    .Validate(username)
-                    .IsValid)
+            var username = _viewModel.UserName.Trim();
+            if (!RustMcPlayer.IsValidName(username))
             {
-                var result = await DialogService.Instance.ShowAsync(
-                    new TextDialogRequest
-                    {
-                        Title = Lang.Text("Launch.Account.Offline.InvalidPlayerId.Title"),
-                        Content = Lang.Text("Launch.Account.Offline.InvalidPlayerId.Message"),
-                        Buttons = DialogButtons.ContinueCancel,
-                        IsWarn = true
-                    });
-                if (result.Button == 2)
-                    return;
+                HintService.Show(
+                    Hints.Error(Lang.Text("Launch.Account.Offline.InvalidPlayerId")));
+                return;
             }
 
             string userUuid;

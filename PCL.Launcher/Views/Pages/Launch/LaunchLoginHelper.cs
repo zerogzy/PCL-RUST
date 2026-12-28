@@ -6,6 +6,7 @@ using System.Text.Json.Nodes;
 using PCL.Core.App.Localization;
 using PCL.Core.Minecraft.Profile;
 using PCL.Core.Minecraft.Profile.Models;
+using PCL.Core.Minecraft.RustMc;
 using PCL.Core.UI.Dialogs;
 using PCL.Core.UI.Hints;
 using PCL.Network;
@@ -222,7 +223,7 @@ public static class LaunchLoginHelper
         {
             Title = Lang.Text("Launch.Account.Profile.EditPlayerId.Title"),
             DefaultValue = current.UserName,
-            HintText = Lang.Text("Launch.Account.Profile.EditPlayerId.Hint"),
+            HintText = Lang.Text("Launch.Account.Offline.PlayerId.ToolTip"),
             Buttons = DialogButtons.OkCancel,
             HighLight = false
         });
@@ -236,9 +237,9 @@ public static class LaunchLoginHelper
             return;
         }
 
-        if (name.Length is < 3 or > 16 || !name.All(c => char.IsAsciiLetterOrDigit(c) || c == '_'))
+        if (!RustMcPlayer.IsValidName(name))
         {
-            HintService.Show(Hints.Error(Lang.Text("Launch.Account.Profile.EditPlayerId.NotAllowed")));
+            HintService.Show(Hints.Error(Lang.Text("Launch.Account.Offline.InvalidPlayerId")));
             return;
         }
 

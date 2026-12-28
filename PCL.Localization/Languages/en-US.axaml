@@ -1608,11 +1608,10 @@
 
     <sys:String x:Key="Launch.Account.Offline.Back">Back</sys:String>
     <sys:String x:Key="Launch.Account.Offline.Create">Create</sys:String>
-    <sys:String x:Key="Launch.Account.Offline.InvalidPlayerId.Message">Your username does not meet the standard (3 - 16 characters, letters, numbers, and underscores only), which may cause some game versions to fail to launch or encounter errors.&#xA;It is strongly recommended to use a standard username!&#xA;If you insist on using this username, you can continue.</sys:String>
-    <sys:String x:Key="Launch.Account.Offline.InvalidPlayerId.Title">Invalid username</sys:String>
+    <sys:String x:Key="Launch.Account.Offline.InvalidPlayerId">A username needs 1 - 16 characters and cannot contain spaces or any of these: @ " ' \ / : * ? &lt; &gt; | §</sys:String>
     <sys:String x:Key="Launch.Account.Offline.InvalidUuid">UUID does not meet requirements: {0}</sys:String>
     <sys:String x:Key="Launch.Account.Offline.PlayerId">Username</sys:String>
-    <sys:String x:Key="Launch.Account.Offline.PlayerId.ToolTip">3 - 16 characters, letters, numbers, and underscores only</sys:String>
+    <sys:String x:Key="Launch.Account.Offline.PlayerId.ToolTip">1 - 16 characters, no spaces or any of these: @ " ' \ / : * ? &lt; &gt; | §</sys:String>
     <sys:String x:Key="Launch.Account.Offline.Uuid.Custom.Input.ToolTip">Must be a 32-character hexadecimal string without hyphens</sys:String>
     <sys:String x:Key="Launch.Account.Offline.Uuid.Custom.ToolTip">For advanced users. If you do not know what this is, do not select this option.</sys:String>
     <sys:String x:Key="Launch.Account.Offline.Uuid.Legacy">Legacy</sys:String>
@@ -2240,7 +2239,8 @@
     <sys:String x:Key="Minecraft.Launch.RustMc.Crash.Message">rust-mc exited unexpectedly with code {0}.&#xA;Log: {1}&#xA;&#xA;{2}</sys:String>
     <sys:String x:Key="Minecraft.Launch.RustMc.Crash.OpenLog">Show Log File</sys:String>
     <sys:String x:Key="Minecraft.Launch.RustMc.Crash.Title">Game Crashed</sys:String>
-    <sys:String x:Key="Minecraft.Launch.RustMc.MicrosoftUnsupported">rust-mc does not support Microsoft accounts yet, so it is starting without signing in.</sys:String>
+    <sys:String x:Key="Minecraft.Launch.RustMc.InvalidPlayerId">rust-mc cannot use the username "{0}": it needs 1 - 16 characters and cannot contain spaces or any of these: @ " ' \ / : * ? &lt; &gt; | §&#xA;Switch to another profile, or change the username of this one.</sys:String>
+    <sys:String x:Key="Minecraft.Launch.RustMc.MicrosoftUnsupported">rust-mc does not support Microsoft accounts yet, so it is starting offline.</sys:String>
     <sys:String x:Key="Minecraft.Launch.RustMc.ReleaseUnavailable">The official rust-mc release could not be retrieved. Check that github.com is reachable, then try again.</sys:String>
     <sys:String x:Key="Minecraft.Launch.RustMc.Update.Confirm">Update</sys:String>
     <sys:String x:Key="Minecraft.Launch.RustMc.Update.Later">Not Now</sys:String>

@@ -186,7 +186,15 @@ public static partial class GameLaunch
             RustMcClientStore.CopyPresets(client, instance.PathIndie);
 
         var path = RustMcGame.GetAccountPath(instance);
-        if (ProfileService.Current is { } profile && RustMcAccountFile.IsSupported(profile))
+        if (RustMcClientDownload.TakesPlayerArguments)
+        {
+            if (!RustMcPlayer.IsValidName(ProfileService.Current?.UserName))
+                throw new Exception(
+                    Lang.Text(
+                        "Minecraft.Launch.RustMc.InvalidPlayerId",
+                        ProfileService.Current?.UserName));
+        }
+        else if (ProfileService.Current is { } profile && RustMcAccountFile.IsSupported(profile))
         {
             RustMcAccountFile.Write(path, profile);
             States.Instance.RustMcAccountToken[instance.PathInstance] =
@@ -194,7 +202,7 @@ public static partial class GameLaunch
             return;
         }
 
-        // 换成离线档案后，清掉启动器以前交过去的登录；玩家在游戏里自己登录的留着
+        // 换成离线档案或不读这个文件的客户端后，清掉启动器以前交过去的登录；玩家在游戏里自己登录的留着
         if (RustMcAccountFile.Read(path) is { } account
             && ProfileService.Profiles.Any(other => RustMcAccountFile.IsFor(account, other)))
         {
@@ -217,6 +225,9 @@ public static partial class GameLaunch
             _GetRustMcLogPath(instance))
         {
             World = currentLaunchOptions?.WorldName,
+            Player = RustMcClientDownload.TakesPlayerArguments
+                ? RustMcPlayer.FromProfile(ProfileService.Current!)
+                : null,
             ExtraArguments = string.IsNullOrEmpty(instanceArguments)
                 ? Config.Launch.GameArgs
                 : instanceArguments
@@ -226,7 +237,7 @@ public static partial class GameLaunch
             ?? throw new Exception(Lang.Text("Minecraft.Launch.RustMc.ReleaseUnavailable"));
 
         // 不重定向输出：启动器先退出时，断开的管道会让客户端崩溃。输出由 --log 写进文件
-        var startInfo = new ProcessStartInfo(client, arguments.ToString())
+        var startInfo = new ProcessStartInfo(client, arguments.ToArguments())
         {
             WorkingDirectory = instance.PathIndie,
             UseShellExecute = false,

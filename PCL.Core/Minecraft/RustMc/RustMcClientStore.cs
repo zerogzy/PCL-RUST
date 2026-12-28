@@ -12,7 +12,13 @@ namespace PCL.Core.Minecraft.RustMc;
 /// <summary>装好的一份 rust-mc 客户端。</summary>
 public sealed record RustMcClient(SemVer Version, string Directory)
 {
+    /// <summary>最后一个自己管登录、从 <c>account.json</c> 读账号的版本。</summary>
+    private static readonly SemVer _LastWithOwnLogin = new(0, 1, 1);
+
     public string ExecutablePath => Path.Combine(Directory, RustMcClientStore.ExecutableName);
+
+    /// <summary>更新的版本从启动参数拿账号。</summary>
+    public bool IsModern => Version.CompareTo(_LastWithOwnLogin) > 0;
 }
 
 /// <summary>管理从官方发行版下载的客户端：每个版本一个文件夹，名字就是版本号。</summary>

@@ -1608,11 +1608,10 @@
 
     <sys:String x:Key="Launch.Account.Offline.Back">返回</sys:String>
     <sys:String x:Key="Launch.Account.Offline.Create">创建</sys:String>
-    <sys:String x:Key="Launch.Account.Offline.InvalidPlayerId.Message">你输入的玩家 ID 不符合标准（3 - 16 位，只可以包含英文字母、数字与下划线），可能导致部分版本的游戏无法启动或发生错误。&#xA;强烈建议使用规范的玩家 ID！&#xA;如果你坚持，仍然可以继续创建档案。</sys:String>
-    <sys:String x:Key="Launch.Account.Offline.InvalidPlayerId.Title">玩家 ID 不符合规范</sys:String>
+    <sys:String x:Key="Launch.Account.Offline.InvalidPlayerId">玩家 ID 要有 1 - 16 个字，不能有空格和这些符号：@ " ' \ / : * ? &lt; &gt; | §</sys:String>
     <sys:String x:Key="Launch.Account.Offline.InvalidUuid">UUID 不符合要求：{0}</sys:String>
     <sys:String x:Key="Launch.Account.Offline.PlayerId">玩家 ID</sys:String>
-    <sys:String x:Key="Launch.Account.Offline.PlayerId.ToolTip">3 - 16 位，只可以包含英文字母、数字与下划线</sys:String>
+    <sys:String x:Key="Launch.Account.Offline.PlayerId.ToolTip">1 - 16 个字，可以用中文，不能有空格和这些符号：@ " ' \ / : * ? &lt; &gt; | §</sys:String>
     <sys:String x:Key="Launch.Account.Offline.Uuid.Custom.Input.ToolTip">应为 32 位 16 进制字符串，不含连字符</sys:String>
     <sys:String x:Key="Launch.Account.Offline.Uuid.Custom.ToolTip">适用于高级用户，如果你不知道这是什么，请不要选择此项</sys:String>
     <sys:String x:Key="Launch.Account.Offline.Uuid.Legacy">旧版</sys:String>
@@ -2240,7 +2239,8 @@
     <sys:String x:Key="Minecraft.Launch.RustMc.Crash.Message">rust-mc 意外退出，退出码 {0}。&#xA;日志：{1}&#xA;&#xA;{2}</sys:String>
     <sys:String x:Key="Minecraft.Launch.RustMc.Crash.OpenLog">打开日志位置</sys:String>
     <sys:String x:Key="Minecraft.Launch.RustMc.Crash.Title">游戏崩溃</sys:String>
-    <sys:String x:Key="Minecraft.Launch.RustMc.MicrosoftUnsupported">rust-mc 还不支持微软账号，这次按没登录启动。</sys:String>
+    <sys:String x:Key="Minecraft.Launch.RustMc.InvalidPlayerId">rust-mc 不能用玩家 ID「{0}」：要有 1 - 16 个字，不能有空格和这些符号：@ " ' \ / : * ? &lt; &gt; | §&#xA;请换一个档案，或修改这个档案的玩家 ID。</sys:String>
+    <sys:String x:Key="Minecraft.Launch.RustMc.MicrosoftUnsupported">rust-mc 还不支持微软账号，这次按离线启动。</sys:String>
     <sys:String x:Key="Minecraft.Launch.RustMc.ReleaseUnavailable">取不到 rust-mc 的官方发行版。请检查网络能否打开 github.com，再试一次。</sys:String>
     <sys:String x:Key="Minecraft.Launch.RustMc.Update.Confirm">更新</sys:String>
     <sys:String x:Key="Minecraft.Launch.RustMc.Update.Later">这次先不更新</sys:String>
