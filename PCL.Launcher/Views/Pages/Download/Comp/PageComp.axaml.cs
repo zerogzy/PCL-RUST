@@ -232,10 +232,10 @@ public partial class PageComp : UserControl
     {
         ItemSourceCurseForge.IsVisible = ViewModel.SupportCurseForge;
         ItemSourceModrinth.IsVisible = ViewModel.SupportModrinth;
-        if (!ViewModel.SupportModrinth && ComboSearchSource.SelectedIndex == 2)
-            ComboSearchSource.SelectedIndex = ViewModel.SupportCurseForge ? 1 : 0;
-        if (!ViewModel.SupportCurseForge && ComboSearchSource.SelectedIndex == 1)
-            ComboSearchSource.SelectedIndex = ViewModel.SupportModrinth ? 2 : 0;
+        // 只有一个来源时「全部」没有意义，直接选中那一个
+        ItemSourceAll.IsVisible = ViewModel.SupportCurseForge && ViewModel.SupportModrinth;
+        if (!ItemSourceAll.IsVisible)
+            ComboSearchSource.SelectedIndex = ViewModel.SupportModrinth ? 2 : 1;
     }
 
     private void RenderResults()
@@ -402,6 +402,7 @@ public partial class PageComp : UserControl
         TextSearchVersion.SelectedIndex = -1;
         TextSearchVersion.Text = "";
         ComboSearchSource.SelectedIndex = 0;
+        ApplySourceVisibility();
         ComboSearchTag.SelectedIndex = 0;
         ComboSearchLoader.SelectedIndex = 0;
         ComboSearchShaderLoader.SelectedIndex = 0;

@@ -94,7 +94,8 @@ public partial class PageCompViewModel : ViewModelBase
 
     [ObservableProperty] public partial string SearchVersionText { get; set; } = "";
 
-    [ObservableProperty] public partial bool SupportCurseForge { get; set; } = true;
+    [ObservableProperty] public partial bool SupportCurseForge { get; set; } =
+        Comp.AvailableSources.HasFlag(Comp.CompSourceType.CurseForge);
 
     [ObservableProperty] public partial bool SupportModrinth { get; set; } = true;
 

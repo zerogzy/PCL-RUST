@@ -128,6 +128,7 @@ public static partial class Comp
 
         if (site == ResourceSite.CurseForge)
         {
+            if (!AvailableSources.HasFlag(CompSourceType.CurseForge)) return null;
             var encodedSlug = WebUtility.UrlEncode(slug);
             var json = GameDownload.DlModRequest<JsonObject>(
                 $"https://api.curseforge.com/v1/mods/search?gameId=432&slug={encodedSlug}");

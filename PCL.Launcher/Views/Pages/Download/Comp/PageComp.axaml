@@ -28,7 +28,8 @@
                                            Grid.Row="0"
                                            Grid.Column="1"
                                            MaxDropDownHeight="320">
-                                <ui:MyComboBoxItem Content="{loc:Loc Common.Option.All}"
+                                <ui:MyComboBoxItem x:Name="ItemSourceAll"
+                                                   Content="{loc:Loc Common.Option.All}"
                                                    Tag="3" />
                                 <ui:MyComboBoxItem x:Name="ItemSourceCurseForge"
                                                    Content="CurseForge"

@@ -1,4 +1,5 @@
-﻿using PCL.Core.App.Localization;
+﻿using PCL.Core.App;
+using PCL.Core.App.Localization;
 
 namespace PCL;
 
@@ -132,6 +133,15 @@ public static partial class Comp
         CurseForge = 1,
         Modrinth = 2,
         Any = CurseForge | Modrinth
+    }
+
+    /// <summary>能用的来源。没有编进 CurseForge 密钥时它的接口一律拒绝，只剩 Modrinth。</summary>
+    public static CompSourceType AvailableSources { get; } =
+        GetAvailableSources(Secrets.CurseForgeAPIKey);
+
+    internal static CompSourceType GetAvailableSources(string curseForgeKey)
+    {
+        return string.IsNullOrEmpty(curseForgeKey) ? CompSourceType.Modrinth : CompSourceType.Any;
     }
 
     public enum CompType

@@ -294,6 +294,8 @@ public static partial class LocalComp
         LoaderTask<CompLocalLoaderData, int> loader,
         int currentTaskId)
     {
+        if (!AvailableSources.HasFlag(CompSourceType.CurseForge))
+            return false;
         try
         {
             var curseForgeRaw = _FetchCurseForgeMatches(mods, loader, currentTaskId);

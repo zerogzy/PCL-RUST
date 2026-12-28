@@ -49,6 +49,7 @@ public static partial class Comp
             List<string> ids)
         {
             var res = new List<CompProject>();
+            if (!AvailableSources.HasFlag(CompSourceType.CurseForge)) return res;
             try
             {
                 var jsonBody = $"{{\"modIds\": [{string.Join(",", ids)}]}}";

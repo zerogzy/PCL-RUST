@@ -24,10 +24,13 @@ public static partial class Comp
         }
 
         var catalog = VerifiedCatalogService.Current;
-        var modrinthIds = GetVerifiedKind(request.type) is { } kind
+        var source = request.source & AvailableSources;
+        var modrinthIds = source.HasFlag(CompSourceType.Modrinth)
+            && GetVerifiedKind(request.type) is { } kind
             ? catalog.GetProjectIds(kind, false)
             : [];
-        var curseForgeIds = GetVerifiedKind(request.type) is { } curseForgeKind
+        var curseForgeIds = source.HasFlag(CompSourceType.CurseForge)
+            && GetVerifiedKind(request.type) is { } curseForgeKind
             ? catalog.GetProjectIds(curseForgeKind, true)
             : [];
         if (modrinthIds.Count == 0 && curseForgeIds.Count == 0)
@@ -36,7 +39,7 @@ public static partial class Comp
 
         var projects = new List<CompProject>();
         Exception? error = null;
-        if (request.source.HasFlag(CompSourceType.Modrinth) && modrinthIds.Count != 0)
+        if (modrinthIds.Count != 0)
             try
             {
                 projects.AddRange(
@@ -54,7 +57,7 @@ public static partial class Comp
             }
 
         task.Progress = 0.5;
-        if (request.source.HasFlag(CompSourceType.CurseForge) && curseForgeIds.Count != 0)
+        if (curseForgeIds.Count != 0)
             try
             {
                 var response = GameDownload.DlModRequest<JsonObject>(

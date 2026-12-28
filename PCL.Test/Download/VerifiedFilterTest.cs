@@ -13,6 +13,13 @@ public class VerifiedFilterTest
     private const string Katters = "V6LLU8Gf";
 
     [TestMethod]
+    public void CurseForgeIsOfferedOnlyWithAKey()
+    {
+        Assert.AreEqual(Comp.CompSourceType.Modrinth, Comp.GetAvailableSources(""));
+        Assert.AreEqual(Comp.CompSourceType.Any, Comp.GetAvailableSources("key"));
+    }
+
+    [TestMethod]
     public void Projects_NotInCatalogAreDropped()
     {
         var results = Comp.SelectVerifiedProjects(
