@@ -259,7 +259,7 @@ internal static class UiInteraction
             desktop.Shutdown();
     }
 
-    /// <summary>更新完成后重启：交给生命周期在服务停止（含单实例锁释放）后以相同参数重新拉起当前可执行文件。</summary>
+    /// <summary>重启：交给生命周期在服务停止（含单实例锁释放）后以相同参数重新拉起当前可执行文件。</summary>
     internal static void Restart()
     {
         try
@@ -268,7 +268,7 @@ internal static class UiInteraction
         }
         catch (Exception ex)
         {
-            LogWrapper.Error(ex, "UI", "更新后重启请求失败，无法自动重启，请手动重新启动启动器");
+            LogWrapper.Error(ex, "UI", "重启请求失败，无法自动重启，请手动重新启动启动器");
             throw;
         }
 
@@ -408,15 +408,9 @@ public sealed class UpdateUiBridge : IUpdateUi
         });
     }
 
-    public void ExitApplication(bool restart)
+    public void ExitApplication()
     {
-        if (restart)
-        {
-            UiInteraction.Restart();
-            return;
-        }
-
-        UiInteraction.Shutdown();
+        UiInteraction.RunOnUi(UiInteraction.Shutdown);
     }
 }
 

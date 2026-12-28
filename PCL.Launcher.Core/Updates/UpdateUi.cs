@@ -21,7 +21,8 @@ public interface IUpdateUi
     void ShowUpdateRestartButton(string tooltipKey, params object?[] args);
     void RefreshDownloadButton();
     void UpdateSetupButton(string textKey, bool enabled, params object?[] args);
-    void ExitApplication(bool restart);
+    /// <summary>退出，让更新程序替换正在用的 exe。可以在任何线程调用。</summary>
+    void ExitApplication();
 }
 
 public static class UpdateUi

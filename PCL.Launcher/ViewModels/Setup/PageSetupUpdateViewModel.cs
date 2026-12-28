@@ -325,13 +325,14 @@ public partial class PageSetupUpdateViewModel : ViewModelBase
         return $"{str} {add.Replace(".", " ").Replace("beta", "Beta").Replace("rc", "RC")}";
     }
 
-    private static string ExtractSummary(string? changelog)
+    /// <summary>更新内容里标了 summary 的一段，没有标就是全部。</summary>
+    public static string ExtractSummary(string? changelog)
     {
         if (string.IsNullOrEmpty(changelog)) return string.Empty;
         const string startTag = "<summary>";
         const string endTag = "</summary>";
         var start = changelog.IndexOf(startTag, StringComparison.OrdinalIgnoreCase);
-        if (start < 0) return string.Empty;
+        if (start < 0) return changelog.Trim();
         start += startTag.Length;
         var end = changelog.IndexOf(endTag, start, StringComparison.OrdinalIgnoreCase);
         return end < 0 ? string.Empty : changelog[start..end].Trim();

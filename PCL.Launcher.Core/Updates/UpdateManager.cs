@@ -252,9 +252,10 @@ public static class UpdateManager
                     CreateNoWindow = true,
                     Arguments = text
                 });
+            isUpdateWaitingRestart = false; // 退出流程看到它还是 true 会再启动一次更新程序
             if (triggerRestartAndByEnd)
             {
-                UpdateUi.Current?.ExitApplication(true);
+                UpdateUi.Current?.ExitApplication();
                 LauncherCommon.Log("[System] 已由于更新强制结束程序");
             }
         }
