@@ -1,6 +1,6 @@
 # PCL.Checks
 
-[本工具](PCL.Checks.csproj)由开发者在本地运行，也由 [CI](../../.github/workflows/build-test.yml) 在 Windows、Linux 和 macOS 上执行。请从仓库根目录运行。
+[本工具](PCL.Checks.csproj)由开发者在本地运行，也由 [CI](../../.github/workflows/test.yml) 在 Windows 上执行。请从仓库根目录运行。
 
 ```sh
 dotnet run --project tools/PCL.Checks -c CI

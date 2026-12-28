@@ -1,0 +1,28 @@
+name: 启动器问题
+description: 启动器（PCL RUST）里遇到的错误。请不要到 PCL 或 PCL CE 的仓库反馈。
+body:
+  - type: input
+    id: version
+    attributes:
+      label: 启动器版本
+      description: 设置 → 软件更新 里能看到
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Windows 版本
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 出了什么问题，怎么重现
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志和截图
+      description: 设置 → 查看日志 → 导出日志，把文件拖进来。日志里可能有你的用户名和文件夹路径，介意的话先看一遍。

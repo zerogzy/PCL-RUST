@@ -59,7 +59,7 @@ dotnet test PCL.Test/PCL.Test.csproj -c Debug --filter "FullyQualifiedName~PCL.T
 
 ## 运行完整测试套件
 
-[CI 工作流](../.github/workflows/build-test.yml)依次执行仓库检查和测试。CI 配置将编译警告视为错误。
+[CI 工作流](../.github/workflows/test.yml)执行仓库检查和测试。CI 配置将编译警告视为错误。
 
 ```sh
 dotnet run --project tools/PCL.Checks -c CI

@@ -99,7 +99,7 @@ XML 文档注释仅用于重要的公共 API、供其他项目调用的接口，
 
 ## 构建与验证
 
-构建环境采用 .NET 11 SDK 和 C# 15。运行启动器和测试还需 .NET 10 运行时。版本及构建选项见 [CI 工作流](.github/workflows/build-test.yml)和[公共构建配置](Directory.Build.props)。以下命令均从仓库根目录执行。
+构建环境采用 .NET 11 SDK 和 C# 15。运行启动器和测试还需 .NET 10 运行时。版本及构建选项见 [CI 工作流](.github/workflows/test.yml)和[公共构建配置](Directory.Build.props)。以下命令均从仓库根目录执行。
 
 修改代码后，构建解决方案，检查编译器和分析器的诊断信息。
 
@@ -121,7 +121,7 @@ dotnet run --project tools/PCL.Checks -c CI
 dotnet run --project PCL.Launcher/PCL.Launcher.csproj -c Debug
 ```
 
-修改发布或打包流程时，对照[构建工作流](.github/workflows/reusable-build.yml)与[发布脚本](scripts/publish.sh)，按目标运行时标识符（RID）核对[发布包中的原生库与调试符号](scripts/verify-artifact.sh)。
+修改发布或打包流程时，对照[发布工作流](.github/workflows/release.yml)与[打包脚本](scripts/package-windows.ps1)。只发布 Windows x64 的自包含单文件，启动器更新自己时只替换这一个 exe。
 
 仅修改文档时，核对排版、链接和示例命令。项目、目录或测试更名后，检查指南中的路径与筛选条件。
 
@@ -135,7 +135,9 @@ dotnet run --project PCL.Launcher/PCL.Launcher.csproj -c Debug
 
 ## Git 提交与 PR 要求
 
-提交前查阅[贡献指南](CONTRIBUTING.md)，按[使用情况披露](#使用情况披露)一节核对 AI 使用声明。PR 的目标分支为 `dev`。所有提交均须签名并通过验证。提交信息和 PR 标题采用 `type(scope): digest` 格式，省略范围时写作 `type: digest`。
+> 本节是上游 PCL CE 的要求，只在给上游贡献代码时适用。
+
+提交前按[使用情况披露](#使用情况披露)一节核对 AI 使用声明。PR 的目标分支为 `dev`。所有提交均须签名并通过验证。提交信息和 PR 标题采用 `type(scope): digest` 格式，省略范围时写作 `type: digest`。
 
 单个 PR 新增和删除的代码合计超过 200 行，或涉及的 `.cs` 和 `.axaml` 文件合计超过 5 个时，按大型 PR 处理。
 

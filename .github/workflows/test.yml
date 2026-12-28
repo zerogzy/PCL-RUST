@@ -1,0 +1,34 @@
+name: 测试
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches: [ rust-mc ]
+    paths-ignore: [ '**/*.md', '.github/ISSUE_TEMPLATE/**' ]
+  pull_request:
+  workflow_call:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: 仓库检查
+            run: dotnet run --project tools/PCL.Checks -c CI
+          - name: 单元测试
+            run: dotnet test PCL.Test/PCL.Test.csproj -c CI -p:Platform=AnyCPU --nologo --blame-hang --blame-hang-timeout 120s
+    name: ${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
+        with:
+          dotnet-version: |
+            10.0.x
+            11.0.x
+      - run: ${{ matrix.run }}

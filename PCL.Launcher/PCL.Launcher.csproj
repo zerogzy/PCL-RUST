@@ -69,9 +69,10 @@
         <ProjectReference Include="..\PCL.Launcher.Core\PCL.Launcher.Core.csproj" />
         <ProjectReference Include="..\PCL.Platform\PCL.Platform.csproj" />
     </ItemGroup>
+    <!-- 自包含发布时，排除的程序集不会作为引用传给预编译器，会报找不到，所以那时全部预编译 -->
     <Target Name="SelectLauncherReadyToRunAssemblies"
             AfterTargets="ComputeResolvedFilesToPublishList"
-            Condition="'$(PublishReadyToRun)' == 'true'">
+            Condition="'$(PublishReadyToRun)' == 'true' and '$(SelfContained)' != 'true'">
         <ItemGroup>
             <_LauncherILOnly Include="@(ResolvedFileToPublish->'%(Filename)%(Extension)')"
                     Condition="'%(ResolvedFileToPublish.Extension)' == '.dll'" />
