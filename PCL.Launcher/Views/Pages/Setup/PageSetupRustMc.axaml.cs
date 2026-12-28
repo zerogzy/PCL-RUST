@@ -21,10 +21,7 @@ public partial class PageSetupRustMc : MyPageRight, ISetupResetPage
 
     public void Reset()
     {
-        // 客户端路径不清：清掉后游戏就启动不了
-        var client = Config.Launch.RustMcClientPath;
         Config.Launch.Reset();
-        Config.Launch.RustMcClientPath = client;
         ViewModel.Reload();
         HintService.Show(Hints.Success(Lang.Text("Setup.Launch.Initialized"), false));
     }

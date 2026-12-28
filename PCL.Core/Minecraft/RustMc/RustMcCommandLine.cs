@@ -1,7 +1,5 @@
 using System;
-using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 using System.Text;
 
 namespace PCL.Core.Minecraft.RustMc;
@@ -15,9 +13,6 @@ public sealed record RustMcCommandLine(string GameDirectory, string ClientJar, s
     /// <summary>启动后直接进的存档。</summary>
     public string? World { get; init; }
 
-    /// <summary>要启用的移植版模组。用户自己填了 <c>--mods</c> 时以用户的为准。</summary>
-    public IReadOnlyList<string> Mods { get; init; } = [];
-
     /// <summary>用户自己填的参数，原样接在最后。</summary>
     public string? ExtraArguments { get; init; }
 
@@ -27,21 +22,11 @@ public sealed record RustMcCommandLine(string GameDirectory, string ClientJar, s
         _Append(builder, "--game-dir", Path.TrimEndingDirectorySeparator(GameDirectory));
         _Append(builder, "--jar", ClientJar);
         _Append(builder, "--log", LogFile);
-        if (Mods.Count > 0 && !_HasOption(ExtraArguments, "--mods"))
-            _Append(builder, "--mods", string.Join(',', Mods));
         if (!string.IsNullOrEmpty(World))
             _Append(builder, "--world", World);
         if (!string.IsNullOrWhiteSpace(ExtraArguments))
             builder.Append(' ').Append(ExtraArguments.Trim());
         return builder.ToString();
-    }
-
-    private static bool _HasOption(string? arguments, string name)
-    {
-        return arguments is not null
-            && arguments
-                .Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries)
-                .Contains(name);
     }
 
     private static void _Append(StringBuilder builder, string name, string value)

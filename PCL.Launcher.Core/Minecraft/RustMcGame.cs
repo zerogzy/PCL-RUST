@@ -11,9 +11,6 @@ public static class RustMcGame
 
     public const string DefaultInstanceName = "rust-mc";
 
-    /// <summary>规则在客户端自带的 rules 里，没有 jar，一直启用。</summary>
-    private const string ModWithoutJar = "incontrol";
-
     /// <summary>rust-mc 现在对应的原版版本，由兼容清单给出。</summary>
     public static string GameVersion => VerifiedCatalogService.Current.GameVersion;
 
@@ -33,41 +30,12 @@ public static class RustMcGame
         VerifiedCatalog catalog,
         Func<string, string> getSha512)
     {
-        return _GetInstalledMods(gameDirectory, catalog, getSha512)
-            .Any(item => item.Support == VerifiedSupport.Bridge);
-    }
-
-    /// <summary>
-    /// 要启用的移植版模组：装了 jar 的，加上不靠 jar 的。
-    /// 不指定时客户端启用全部移植版，没装 jar 的画成缺失贴图。
-    /// </summary>
-    public static IReadOnlyList<string> GetPortedMods(
-        string gameDirectory,
-        VerifiedCatalog catalog,
-        Func<string, string> getSha512)
-    {
-        return
-        [
-            .. _GetInstalledMods(gameDirectory, catalog, getSha512)
-                .Select(item => item.PortedModId)
-                .OfType<string>()
-                .Prepend(ModWithoutJar)
-                .Distinct()
-        ];
-    }
-
-    private static IEnumerable<VerifiedItem> _GetInstalledMods(
-        string gameDirectory,
-        VerifiedCatalog catalog,
-        Func<string, string> getSha512)
-    {
         var mods = Path.Combine(gameDirectory, "mods");
-        return !Directory.Exists(mods)
-            ? []
-            : Directory
+        return Directory.Exists(mods)
+            && Directory
                 .EnumerateFiles(mods, "*.jar")
-                .Select(file => catalog.FindBySha512(getSha512(file)))
-                .OfType<VerifiedItem>();
+                .Any(file =>
+                    catalog.FindBySha512(getSha512(file))?.Support == VerifiedSupport.Bridge);
     }
 
     /// <summary>玩家自己给游戏目录指定过 Java。客户端先看这两处，再看环境变量 JAVA_HOME。</summary>

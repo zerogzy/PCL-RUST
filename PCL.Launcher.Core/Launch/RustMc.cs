@@ -37,9 +37,7 @@ public static partial class GameLaunch
                     RustMcGame.GameVersion));
 
         var client = Config.Launch.RustMcClientPath;
-        if (string.IsNullOrEmpty(client))
-            throw new Exception(Lang.Text("Minecraft.Launch.RustMc.ClientNotSet"));
-        if (!File.Exists(client))
+        if (!string.IsNullOrEmpty(client) && !File.Exists(client))
             throw new Exception(Lang.Text("Minecraft.Launch.RustMc.ClientNotFound", client));
     }
 
@@ -87,6 +85,7 @@ public static partial class GameLaunch
         return
         [
             mcLoginLoader,
+            RustMcClientDownload.CreateLoader(LaunchStageGetRustMcId),
             new Loading.LoaderTask<int, int>(
                 Lang.Text("Minecraft.Launch.Stage.GetJava"),
                 _SelectRustMcJava)
@@ -182,6 +181,9 @@ public static partial class GameLaunch
     private static void _PrepareRustMcDirectory(McInstance instance)
     {
         Directory.CreateDirectory(Path.GetDirectoryName(_GetRustMcLogPath(instance))!);
+        if (string.IsNullOrEmpty(Config.Launch.RustMcClientPath)
+            && RustMcClientDownload.Store.GetInstalled() is { } client)
+            RustMcClientStore.CopyPresets(client, instance.PathIndie);
 
         var path = RustMcGame.GetAccountPath(instance);
         if (ProfileService.Current is { } profile && RustMcAccountFile.IsSupported(profile))
@@ -214,18 +216,17 @@ public static partial class GameLaunch
             $"{instance.PathInstance}{instance.Name}.jar",
             _GetRustMcLogPath(instance))
         {
-            Mods = RustMcGame.GetPortedMods(
-                instance.PathIndie,
-                VerifiedCatalogService.Current,
-                LocalComp.GetSha512),
             World = currentLaunchOptions?.WorldName,
             ExtraArguments = string.IsNullOrEmpty(instanceArguments)
                 ? Config.Launch.GameArgs
                 : instanceArguments
         };
 
+        var client = RustMcClientDownload.ExecutablePath
+            ?? throw new Exception(Lang.Text("Minecraft.Launch.RustMc.ReleaseUnavailable"));
+
         // 不重定向输出：启动器先退出时，断开的管道会让客户端崩溃。输出由 --log 写进文件
-        var startInfo = new ProcessStartInfo(Config.Launch.RustMcClientPath, arguments.ToString())
+        var startInfo = new ProcessStartInfo(client, arguments.ToString())
         {
             WorkingDirectory = instance.PathIndie,
             UseShellExecute = false,

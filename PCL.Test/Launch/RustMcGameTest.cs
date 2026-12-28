@@ -81,39 +81,6 @@ public sealed class RustMcGameTest
     }
 
     [TestMethod]
-    public void OnlyPortsWithInstalledJarsAreEnabled()
-    {
-        var catalog = VerifiedCatalogService.Current;
-        var root = Directory.CreateTempSubdirectory("rmc-test-mods-").FullName;
-        try
-        {
-            Assert.AreSequenceEqual(["incontrol"], GetPortedMods());
-
-            var mods = Directory.CreateDirectory(Path.Combine(root, "mods")).FullName;
-            foreach (var (file, project) in new[]
-                     {
-                         ("a.jar", "EsAfCjCV"),
-                         ("furniture.jar", "dtWC90iB"),
-                         ("off.jar.disabled", "LlRoNRWC")
-                     })
-                File.WriteAllText(
-                    Path.Combine(mods, file),
-                    catalog.Items.Single(item => item.ModrinthProject == project).Sha512);
-
-            // 家具的移植版不全，整个 jar 走兼容桥，不能启用移植版
-            Assert.AreSequenceEqual(["incontrol", "appleskin"], GetPortedMods());
-        }
-        finally
-        {
-            Directory.Delete(root, true);
-        }
-
-        return;
-
-        string[] GetPortedMods() => [.. RustMcGame.GetPortedMods(root, catalog, File.ReadAllText)];
-    }
-
-    [TestMethod]
     public void JavaChosenByThePlayerIsRecognized()
     {
         var root = Directory.CreateTempSubdirectory("rmc-test-java-").FullName;

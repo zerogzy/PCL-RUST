@@ -2245,12 +2245,16 @@
     <sys:String x:Key="Minecraft.Launch.PurchaseHint.Message">看起来你似乎没买正版...&#xA;如果觉得 Minecraft 还不错，可以购买正版支持一下，毕竟开发游戏也真的很不容易...不要一直白嫖啦。&#xA;&#xA;在验证一个正版账号之后，就不会出现这个提示了！</sys:String>
     <sys:String x:Key="Minecraft.Launch.PurchaseHint.Purchase">支持正版游戏！</sys:String>
     <sys:String x:Key="Minecraft.Launch.PurchaseHint.Title">考虑一下正版？</sys:String>
-    <sys:String x:Key="Minecraft.Launch.RustMc.ClientNotFound">找不到 rust-mc 客户端：{0}&#xA;请在 设置 → 启动 里重新选择。</sys:String>
-    <sys:String x:Key="Minecraft.Launch.RustMc.ClientNotSet">还没有选择 rust-mc 客户端。请在 设置 → 启动 里选择 client.exe。</sys:String>
+    <sys:String x:Key="Minecraft.Launch.RustMc.ClientNotFound">找不到你选的 rust-mc 客户端：{0}&#xA;请在 设置 → 启动 里重新选择，或清空它改用官方发行版。</sys:String>
     <sys:String x:Key="Minecraft.Launch.RustMc.Crash.Message">rust-mc 意外退出，退出码 {0}。&#xA;日志：{1}&#xA;&#xA;{2}</sys:String>
     <sys:String x:Key="Minecraft.Launch.RustMc.Crash.OpenLog">打开日志位置</sys:String>
     <sys:String x:Key="Minecraft.Launch.RustMc.Crash.Title">游戏崩溃</sys:String>
     <sys:String x:Key="Minecraft.Launch.RustMc.MicrosoftUnsupported">rust-mc 还不支持微软账号，这次按没登录启动。</sys:String>
+    <sys:String x:Key="Minecraft.Launch.RustMc.ReleaseUnavailable">取不到 rust-mc 的官方发行版。请检查网络能否打开 github.com，再试一次。</sys:String>
+    <sys:String x:Key="Minecraft.Launch.RustMc.Update.Confirm">更新</sys:String>
+    <sys:String x:Key="Minecraft.Launch.RustMc.Update.Later">这次先不更新</sys:String>
+    <sys:String x:Key="Minecraft.Launch.RustMc.Update.Message">rust-mc {0} 已经发布，现在装的是 {1}。&#xA;要更新吗？更新前最好先备份重要的存档。</sys:String>
+    <sys:String x:Key="Minecraft.Launch.RustMc.Update.Title">rust-mc 有新版本</sys:String>
     <sys:String x:Key="Minecraft.Launch.RustMc.UnsupportedInstance">{0} 不能用来玩 rust-mc：需要没装加载器的 {1} 原版实例。</sys:String>
     <sys:String x:Key="Minecraft.Launch.Success">{0} 启动成功！</sys:String>
 
@@ -2379,6 +2383,7 @@
     <sys:String x:Key="Minecraft.Launch.Stage.ExtractNatives">解压文件</sys:String>
     <sys:String x:Key="Minecraft.Launch.Stage.GetArguments">获取启动参数</sys:String>
     <sys:String x:Key="Minecraft.Launch.Stage.GetJava">获取 Java</sys:String>
+    <sys:String x:Key="Minecraft.Launch.Stage.GetRustMc">获取 rust-mc 客户端</sys:String>
     <sys:String x:Key="Minecraft.Launch.Stage.Login">登录</sys:String>
     <sys:String x:Key="Minecraft.Launch.Stage.PreLaunch">预启动处理</sys:String>
     <sys:String x:Key="Minecraft.Launch.Stage.Root">Minecraft 启动</sys:String>
@@ -3184,12 +3189,12 @@
     <!-- Setup.RustMc -->
 
     <sys:String x:Key="Setup.RustMc.Client.Filter">rust-mc 客户端 (client.exe)|client.exe|可执行文件 (*.exe)|*.exe</sys:String>
-    <sys:String x:Key="Setup.RustMc.Client.Hint">选择编好的 client.exe</sys:String>
-    <sys:String x:Key="Setup.RustMc.Client.Label">rust-mc 客户端</sys:String>
+    <sys:String x:Key="Setup.RustMc.Client.Hint">留空，自动下载并使用官方发行版</sys:String>
+    <sys:String x:Key="Setup.RustMc.Client.Label">自选客户端</sys:String>
     <sys:String x:Key="Setup.RustMc.Client.Missing">这个位置没有文件。</sys:String>
     <sys:String x:Key="Setup.RustMc.Client.Select">选择</sys:String>
     <sys:String x:Key="Setup.RustMc.Client.SelectTitle">选择 rust-mc 客户端</sys:String>
-    <sys:String x:Key="Setup.RustMc.Client.ToolTip">client.exe 旁边或上级目录里要有游戏的着色器和规则文件。</sys:String>
+    <sys:String x:Key="Setup.RustMc.Client.ToolTip">给自己编译 rust-mc 的人用。client.exe 旁边或上级目录里要有游戏的着色器和规则文件。</sys:String>
 
     <!-- Setup.Ui -->
     <sys:String x:Key="Setup.Ui.Error.ConfigReset">个性化设置项存在异常，已被自动重置</sys:String>

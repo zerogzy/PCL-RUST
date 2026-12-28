@@ -153,18 +153,8 @@ public sealed class VerifiedCatalog
             Sha512 = _Hash(file, "sha512", 128),
             InstallDirectory = directory,
             InstallName = _FileName(install),
-            Support = support.Value,
-            PortedModId = element.TryGetProperty("mod", out var mod) ? _ModId(mod.GetString()) : null
+            Support = support.Value
         };
-    }
-
-    // 要写进启动参数，用逗号分隔
-    private static string _ModId(string? id)
-    {
-        return !string.IsNullOrEmpty(id)
-            && id.All(c => c is >= 'a' and <= 'z' or >= '0' and <= '9' or '_')
-                ? id
-                : throw new InvalidDataException($"兼容清单里的模组 id 不能用：{id}");
     }
 
     private static string _DirectoryOf(VerifiedKind kind)

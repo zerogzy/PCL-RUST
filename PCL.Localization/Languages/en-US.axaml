@@ -2245,12 +2245,16 @@
     <sys:String x:Key="Minecraft.Launch.PurchaseHint.Message">It looks like you haven't purchased the game...&#xA;If you think Minecraft is good, consider purchasing it to support the developers... Don't keep freeloading.&#xA;&#xA;This prompt will no longer appear after you verify a valid Microsoft account!</sys:String>
     <sys:String x:Key="Minecraft.Launch.PurchaseHint.Purchase">Purchase!</sys:String>
     <sys:String x:Key="Minecraft.Launch.PurchaseHint.Title">Purchase the game?</sys:String>
-    <sys:String x:Key="Minecraft.Launch.RustMc.ClientNotFound">The rust-mc client was not found: {0}&#xA;Select it again in Settings → Launch.</sys:String>
-    <sys:String x:Key="Minecraft.Launch.RustMc.ClientNotSet">No rust-mc client is selected. Choose client.exe in Settings → Launch.</sys:String>
+    <sys:String x:Key="Minecraft.Launch.RustMc.ClientNotFound">The rust-mc client you selected was not found: {0}&#xA;Select it again in Settings → Launch, or clear the field to use the official release.</sys:String>
     <sys:String x:Key="Minecraft.Launch.RustMc.Crash.Message">rust-mc exited unexpectedly with code {0}.&#xA;Log: {1}&#xA;&#xA;{2}</sys:String>
     <sys:String x:Key="Minecraft.Launch.RustMc.Crash.OpenLog">Show Log File</sys:String>
     <sys:String x:Key="Minecraft.Launch.RustMc.Crash.Title">Game Crashed</sys:String>
     <sys:String x:Key="Minecraft.Launch.RustMc.MicrosoftUnsupported">rust-mc does not support Microsoft accounts yet, so it is starting without signing in.</sys:String>
+    <sys:String x:Key="Minecraft.Launch.RustMc.ReleaseUnavailable">The official rust-mc release could not be retrieved. Check that github.com is reachable, then try again.</sys:String>
+    <sys:String x:Key="Minecraft.Launch.RustMc.Update.Confirm">Update</sys:String>
+    <sys:String x:Key="Minecraft.Launch.RustMc.Update.Later">Not Now</sys:String>
+    <sys:String x:Key="Minecraft.Launch.RustMc.Update.Message">rust-mc {0} is available. You have {1} installed.&#xA;Do you want to update? Back up important worlds first.</sys:String>
+    <sys:String x:Key="Minecraft.Launch.RustMc.Update.Title">rust-mc Update Available</sys:String>
     <sys:String x:Key="Minecraft.Launch.RustMc.UnsupportedInstance">{0} cannot be used with rust-mc. It needs an unmodified {1} instance without a mod loader.</sys:String>
     <sys:String x:Key="Minecraft.Launch.Success">{0} launched successfully!</sys:String>
 
@@ -2379,6 +2383,7 @@
     <sys:String x:Key="Minecraft.Launch.Stage.ExtractNatives">Extract natives</sys:String>
     <sys:String x:Key="Minecraft.Launch.Stage.GetArguments">Get launch arguments</sys:String>
     <sys:String x:Key="Minecraft.Launch.Stage.GetJava">Get Java</sys:String>
+    <sys:String x:Key="Minecraft.Launch.Stage.GetRustMc">Get the rust-mc client</sys:String>
     <sys:String x:Key="Minecraft.Launch.Stage.Login">Login</sys:String>
     <sys:String x:Key="Minecraft.Launch.Stage.PreLaunch">Pre-launch processing</sys:String>
     <sys:String x:Key="Minecraft.Launch.Stage.Root">Minecraft launch</sys:String>
@@ -3184,12 +3189,12 @@
     <!-- Setup.RustMc -->
 
     <sys:String x:Key="Setup.RustMc.Client.Filter">rust-mc client (client.exe)|client.exe|Executable (*.exe)|*.exe</sys:String>
-    <sys:String x:Key="Setup.RustMc.Client.Hint">Select a built client.exe</sys:String>
-    <sys:String x:Key="Setup.RustMc.Client.Label">rust-mc client</sys:String>
+    <sys:String x:Key="Setup.RustMc.Client.Hint">Leave empty to download and use the official release</sys:String>
+    <sys:String x:Key="Setup.RustMc.Client.Label">Custom client</sys:String>
     <sys:String x:Key="Setup.RustMc.Client.Missing">There is no file at this path.</sys:String>
     <sys:String x:Key="Setup.RustMc.Client.Select">Browse</sys:String>
     <sys:String x:Key="Setup.RustMc.Client.SelectTitle">Select the rust-mc client</sys:String>
-    <sys:String x:Key="Setup.RustMc.Client.ToolTip">The game’s shader and rule files must be next to client.exe or in a parent folder.</sys:String>
+    <sys:String x:Key="Setup.RustMc.Client.ToolTip">For people who build rust-mc themselves. The game’s shader and rule files must be next to client.exe or in a parent folder.</sys:String>
 
     <!-- Setup.Ui -->
     <sys:String x:Key="Setup.Ui.Error.ConfigReset">There is an exception in the personalization settings and it has been automatically reset.</sys:String>

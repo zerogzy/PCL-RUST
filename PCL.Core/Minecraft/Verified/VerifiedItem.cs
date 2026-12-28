@@ -45,7 +45,4 @@ public sealed record VerifiedItem
     public required string InstallName { get; init; }
 
     public required VerifiedSupport Support { get; init; }
-
-    /// <summary>移植版在游戏里的模组 id，只有 <see cref="VerifiedSupport.Native"/> 的有。</summary>
-    public string? PortedModId { get; init; }
 }
