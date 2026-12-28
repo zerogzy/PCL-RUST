@@ -19,7 +19,8 @@ public partial class PageToolsLeftViewModel : ViewModelBase
     [ObservableProperty] public partial bool UtilitiesCategoryVisible { get; set; } = true;
 
     [ObservableProperty]
-    public partial SubPageId SelectedPage { get; set; } = SubPageIds.ToolsGameLink;
+    public partial SubPageId SelectedPage { get; set; } =
+        PageCatalog.RequirePage(PageIds.Tools).DefaultSubPage ?? SubPageIds.ToolsTest;
 
     /// <summary>请求页面重新选中联机大厅并刷新其内容。</summary>
     public event Action? RefreshRequested;

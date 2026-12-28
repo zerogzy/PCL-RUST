@@ -40,6 +40,18 @@ public sealed class RustMcPageModulesTest
     }
 
     [TestMethod]
+    public void LobbyIsNotRegisteredAndToolsOpenTheToolbox()
+    {
+        var page = new ToolsPageModule().Pages.Single();
+
+        Assert.AreEqual(SubPageIds.ToolsTest, page.DefaultSubPage);
+        Assert.AreSequenceEqual(
+            [SubPageIds.ToolsTest],
+            [.. page.VisibleSubPages(true).Select(item => item.Id)]);
+        Assert.AreEqual(SubPageIds.ToolsTest, page.NormalizeSubPage(SubPageIds.ToolsGameLink, true));
+    }
+
+    [TestMethod]
     public void JavaSettingsAndPclUpdatesAreNotRegistered()
     {
         var page = new SetupPageModule().Pages.Single();

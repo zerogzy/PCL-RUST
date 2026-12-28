@@ -1,5 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using PCL.Core.App;
+using PCL.Core.Minecraft.RustMc;
 using PCL.Views.Pages.Tools;
 using PCL.Views.Shell;
 using static PCL.Navigation.PageDescriptorFactory;
@@ -35,16 +36,19 @@ public sealed class ToolsPageModule : IPageModule
     [
         new(
             PageIds.Tools,
-            "Tools.Left.Lobby",
+            JavaEdition.IsEnabled ? "Tools.Left.Lobby" : "Tools.Left.Utilities.Title",
             "lucide/wrench",
             MainTab.Tools,
             150d,
-            SubPageIds.ToolsGameLink,
+            JavaEdition.IsEnabled ? SubPageIds.ToolsGameLink : SubPageIds.ToolsTest,
             [
                 new PageGroupDescriptor("multiplayer", "Tools.Left.Multiplayer", 0),
                 new PageGroupDescriptor("utilities", "Tools.Left.Utilities", 1)
             ],
-            ToolsSubPages,
+            // 大厅连的是 Java 版的局域网世界，rust-mc 用不了
+            JavaEdition.IsEnabled
+                ? ToolsSubPages
+                : [.. ToolsSubPages.Where(page => page.Id != SubPageIds.ToolsGameLink)],
             (sp, descriptor) => ActivatorUtilities.CreateInstance<ToolsPageHost>(sp, descriptor))
     ];
 
