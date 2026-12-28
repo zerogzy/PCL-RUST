@@ -15,7 +15,7 @@
                        Title="{loc:Loc Setup.About.Title}">
                 <Grid Margin="21,40,21,16"
                       ColumnDefinitions="40,*,150"
-                      RowDefinitions="45,45,45">
+                      RowDefinitions="45,45,45,Auto">
                     <ui:MyImage Grid.Row="0"
                                 Width="34"
                                 Height="34"
@@ -39,7 +39,7 @@
                                 CornerRadius="17"
                                 VerticalAlignment="Center"
                                 IsHitTestVisible="{Binding IsLogoClickEnabled}"
-                                Source="avares://PCL.Launcher/Assets/Images/Heads/Logo-CE.png"
+                                Source="avares://PCL.Launcher/Assets/Images/Heads/Logo-Rust.png"
                                 PointerPressed="ImgPCLLogo_PointerPressed" />
 
                     <ui:MyListItem Grid.Row="0"
@@ -76,6 +76,12 @@
                                  Grid.Column="2"
                                  Height="35"
                                  Text="{loc:Loc Setup.About.SourceCode}" />
+                    <TextBlock Grid.Row="3"
+                               Grid.ColumnSpan="3"
+                               Margin="4,10,0,0"
+                               TextWrapping="Wrap"
+                               LineHeight="19"
+                               Text="{loc:Loc Setup.About.ThirdPartyNotice}" />
                 </Grid>
             </ui:MyCard>
 

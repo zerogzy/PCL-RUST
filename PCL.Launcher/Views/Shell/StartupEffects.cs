@@ -5,6 +5,7 @@ using Avalonia.Media;
 using Avalonia.Rendering.Composition;
 using Avalonia.Threading;
 using PCL.Core.App;
+using PCL.Core.App.Essentials;
 using PCL.Core.App.Configuration;
 using PCL.Core.App.Localization;
 using PCL.Core.App.Media;
@@ -307,7 +308,7 @@ public sealed class StartupEffects(
                         Lang.Text("Main.SpecialVersion.OpenDownloadPageAndExit"),
                         () =>
                         {
-                            OpenWebsite("https://github.com/PCL-Community/PCL2-CE/releases/latest");
+                            OpenWebsite(LauncherRepository.ReleasesUrl);
                             UiInteraction.Shutdown();
                         })),
                 IsWarn = true
@@ -388,7 +389,7 @@ public sealed class StartupEffects(
 
     private static async Task ShowTelemetryDialogAsync()
     {
-        if (!Config.System.TelemetryConfig.IsDefault()) return;
+        if (TelemetryService.IsBuildUntrusted || !Config.System.TelemetryConfig.IsDefault()) return;
 
         var button = (await DialogService.Instance.ShowAsync(
             new TextDialogRequest

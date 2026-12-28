@@ -58,7 +58,7 @@ public abstract class FatalDialogServiceBase : IFatalDialogService
         {
             var path = Path.Combine(
                 Path.GetTempPath(),
-                $"PCL-CE-Crash-{DateTime.Now:yyyyMMdd-HHmmss}-{Environment.ProcessId}.txt");
+                $"PCL-RUST-Crash-{DateTime.Now:yyyyMMdd-HHmmss}-{Environment.ProcessId}.txt");
 
             File.WriteAllText(
                 path,

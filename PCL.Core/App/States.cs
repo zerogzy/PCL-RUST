@@ -126,7 +126,7 @@ public static partial class States
         [ConfigItem<bool>("HintDisableGamePathCheckTip", false)] public partial bool NonAsciiGamePath { get; set; }
 
         /// <summary>
-        /// 启动时的社区版提示。
+        /// 启动页的第三方修改版说明。
         /// </summary>
         [ConfigItem<bool>("UiLauncherCEHint", true)] public partial bool CEMessage { get; set; }
 

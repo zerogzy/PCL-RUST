@@ -3,6 +3,7 @@ using Avalonia.Data;
 using Avalonia.Threading;
 using PCL.Core.App;
 using PCL.Core.App.Localization;
+using PCL.Core.Minecraft.RustMc;
 using PCL.Core.UI.Hints;
 using PCL.Navigation;
 using PCL.UI.Controls;
@@ -19,6 +20,9 @@ public partial class PageSetupLauncherLanguage : MyPageRight, ISetupResetPage
         PanScroll = PanBack;
         DataContext = ViewModel;
         LabBannerTitle.FontFamily = LaunchFonts.BannerFont;
+        // 这是 PCL CE 招募翻译的横幅，翻译平台和仓库都是他们的
+        BannerInternationalization.IsVisible = JavaEdition.IsEnabled;
+        PanInternationalization.IsVisible = JavaEdition.IsEnabled;
 
         ViewModel.ReloadRequested += OnReloadRequested;
         BtnTranslateWebsite.Click += (_, _) =>

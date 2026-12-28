@@ -52,7 +52,7 @@ public sealed class MacOsShortcutService : IShortcutService
         var destinationDirectory = Path.GetDirectoryName(fullShortcutPath)
             ?? Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
         if (string.IsNullOrWhiteSpace(Path.GetFileName(fullShortcutPath)))
-            fullShortcutPath = Path.Combine(destinationDirectory, "PCL CE");
+            fullShortcutPath = Path.Combine(destinationDirectory, "PCL RUST");
 
         Directory.CreateDirectory(destinationDirectory);
         if (new FileInfo(fullShortcutPath).LinkTarget is not null || File.Exists(fullShortcutPath))

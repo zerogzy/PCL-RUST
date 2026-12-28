@@ -133,7 +133,8 @@
                         </Grid>
                     </ui:BlurBorder>
 
-                    <StackPanel Margin="0,10,0,0"
+                    <StackPanel x:Name="PanInternationalization"
+                                Margin="0,10,0,0"
                                 HorizontalAlignment="Right"
                                 Orientation="Horizontal">
                         <ui:MyIconTextButton x:Name="BtnTranslateWebsite"

@@ -21,7 +21,9 @@ namespace PCL.Core.App.Essentials;
 [LifecycleService(LifecycleState.Running)]
 public sealed partial class TelemetryService
 {
-    public static bool IsBuildUntrusted { get; private set; }
+    /// <summary>遥测用不了：没有编进汇报地址，或者程序文件和发布的不一样。</summary>
+    public static bool IsBuildUntrusted { get; private set; } =
+        string.IsNullOrEmpty(EnvironmentInterop.GetSecret("SENTRY_DSN"));
 
     private static void _InitSentry()
     {
@@ -136,7 +138,7 @@ public sealed partial class TelemetryService
     [LifecycleStart]
     private static async Task _StartAsync()
     {
-        if (!Config.System.Telemetry) return;
+        if (IsBuildUntrusted || !Config.System.Telemetry) return;
         if (!await BuildProvenance.IsTrustedAsync().ConfigureAwait(false))
         {
             IsBuildUntrusted = true;

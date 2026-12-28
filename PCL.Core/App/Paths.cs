@@ -17,13 +17,13 @@ public static class Paths
     static Paths()
     {
 #if DEBUG
-        const string name = "PCLCE_Debug";
-        const string oldName = ".PCLCEDebug";
-        const string linuxName = "pcl-ce-debug";
+        const string name = "PCLRUST_Debug";
+        const string oldName = ".PCLRUSTDebug";
+        const string linuxName = "pcl-rust-debug";
 #else
-        const string name = "PCLCE";
-        const string oldName = ".PCLCE";
-        const string linuxName = "pcl-ce";
+        const string name = "PCLRUST";
+        const string oldName = ".PCLRUST";
+        const string linuxName = "pcl-rust";
 #endif
         PackageKind = _ReadPackageKind();
 
@@ -54,7 +54,7 @@ public static class Paths
                 ? Path.Combine(XdgPaths.DataHome, appName)
                 : Path.Combine(
                     Environment.GetFolderPath(Special.UserProfile),
-                    "PCLCE");
+                    "PCLRUST");
 
 #if DEBUG
         // read environment variables

@@ -18,7 +18,7 @@
         CanResize="True"
         CanMaximize="False"
         TransparencyBackgroundFallback="{DynamicResource ColorBrushBackground}"
-        Title="Plain Craft Launcher Community Edition ">
+        Title="PCL RUST">
     <Grid x:Name="PanRoot"
           Background="Transparent">
         <ui:MyDropShadow x:Name="ShadowHost"

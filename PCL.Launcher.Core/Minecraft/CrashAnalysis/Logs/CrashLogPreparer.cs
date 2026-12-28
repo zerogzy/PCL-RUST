@@ -28,6 +28,7 @@ internal sealed class CrashLogPreparer(CrashAnalysisContext context)
             "PCL2 启动器日志.txt",
             "PCL 启动器日志.txt",
             "PCL CE 启动器日志.txt",
+            "PCL RUST 启动器日志.txt",
             "log1.txt",
             "log-ce1.log"
         };
@@ -196,6 +197,7 @@ internal sealed class CrashLogPreparer(CrashAnalysisContext context)
                      "log1.txt",
                      "log-ce1.log",
                      "游戏崩溃前的输出.txt",
+                     "PCL RUST 启动器日志.txt",
                      "PCL CE 启动器日志.txt",
                      "PCL2 启动器日志.txt",
                      "PCL 启动器日志.txt"

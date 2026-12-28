@@ -24,7 +24,7 @@ using PCL.Xaml;
 namespace PCL.Views.Pages.Launch;
 
 /// <summary>
-/// 启动页右栏：按 <c>Preference.Homepage</c> 配置构建主页内容，另带社区版提示与启动日志卡片。
+/// 启动页右栏：按 <c>Preference.Homepage</c> 配置构建主页内容，另带第三方修改版说明与启动日志卡片。
 /// 主页来源分为空白、内置“你知道吗”、Minecraft 信息流与运行时 XAML 主页四类； 运行时内容支持旧 WPF XAML 与 AXAML
 /// 两种格式，统一走预设、本地文件、URL、 缓存与 CustomLive.json 实时补丁流程。
 /// </summary>
@@ -46,7 +46,6 @@ public partial class PageLaunchRight : MyPageRight, IRefreshable
         };
 
     private readonly TextBlock _labHint1;
-    private readonly TextBlock _labHint2;
     private readonly TextBlock _labLog;
     private PageHomepageNewsView? _newsView;
     private readonly MyScrollViewer _panBack;
@@ -54,7 +53,6 @@ public partial class PageLaunchRight : MyPageRight, IRefreshable
     private readonly MyCard _panHint;
     private readonly MyCard _panLog;
 
-    private bool _communityHintDialogOpen;
 
     private DispatcherTimer? _homepageLivePatchTimer;
     private FileSystemWatcher? _homepageLiveWatcher;
@@ -74,7 +72,6 @@ public partial class PageLaunchRight : MyPageRight, IRefreshable
         _panHint = this.FindControl<MyCard>("PanHint")!;
         _panLog = this.FindControl<MyCard>("PanLog")!;
         _labHint1 = this.FindControl<TextBlock>("LabHint1")!;
-        _labHint2 = this.FindControl<TextBlock>("LabHint2")!;
         _labLog = this.FindControl<TextBlock>("LabLog")!;
         PanScroll = _panBack;
 
@@ -84,9 +81,6 @@ public partial class PageLaunchRight : MyPageRight, IRefreshable
         _panCustom.SizeChanged += (_, e) =>
             _panHint.Margin = new Thickness(0d, e.NewSize.Height > 0d ? 15d : 0d, 0d, 15d);
         _labHint1.SetLocalizedValue(TextBlock.TextProperty, "Launch.Right.CommunityHint.Message");
-        _labHint2.SetLocalizedValue(
-            TextBlock.TextProperty,
-            "Launch.Right.CommunityHint.HidePrompt");
         this.FindControl<MyIconButton>("BtnHintClose")!.Click += (_, _) => HideCommunityHint();
 
         _panLog.IsVisible = LauncherCommon.ModeDebug;
@@ -208,7 +202,7 @@ public partial class PageLaunchRight : MyPageRight, IRefreshable
             }
             catch (Exception ex)
             {
-                LogWrapper.Error(ex, "Launch", "加载 PCL CE 主页自定义信息失败");
+                LogWrapper.Error(ex, "Launch", "加载主页自定义信息失败");
                 content = new HomepageContent
                 {
                     Kind = HomepageSourceKind.Blank,
@@ -257,46 +251,10 @@ public partial class PageLaunchRight : MyPageRight, IRefreshable
         HintService.Show(Hints.Info(Lang.Text("Launch.Homepage.Loading")));
     }
 
-    private async void HideCommunityHint()
+    private void HideCommunityHint()
     {
-        if (_communityHintDialogOpen)
-            return;
-
-        _communityHintDialogOpen = true;
-        var closeButton = this.FindControl<MyIconButton>("BtnHintClose");
-        closeButton?.IsEnabled = false;
-        try
-        {
-            var result = await DialogService.Instance.ShowAsync(
-                new InputDialogRequest
-                {
-                    Title = Lang.Text("Launch.Right.CommunityHint.InputTitle"),
-                    Buttons = DialogButtons.OkCancel,
-                    HighLight = false
-                });
-            var input = result.InputText ?? "";
-            if (string.IsNullOrWhiteSpace(input))
-                return;
-
-            input = new string(input.Where(char.IsAsciiLetter).ToArray()).ToLowerInvariant();
-            if (!input.Contains("pclcommunity"))
-            {
-                HintService.Show(Hints.Info(Lang.Text("Launch.Right.CommunityHint.WrongInput")));
-                return;
-            }
-
-            AnimationService.DisposeControl(_panHint, true);
-            States.Hint.CEMessage = false;
-        }
-        catch (Exception ex)
-        {
-            LogWrapper.Error(ex, "UI", "隐藏社区提示失败");
-        }
-        finally
-        {
-            _communityHintDialogOpen = false;
-            closeButton?.IsEnabled = true;
-        }
+        AnimationService.DisposeControl(_panHint, true);
+        States.Hint.CEMessage = false;
     }
 
     #region 主页内容

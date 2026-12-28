@@ -4,6 +4,7 @@ using Avalonia.Input;
 using Avalonia.Layout;
 using PCL.Core.App;
 using PCL.Core.App.Localization;
+using PCL.Core.Minecraft.RustMc;
 using PCL.Core.UI.Hints;
 using PCL.Navigation;
 using PCL.UI.Controls;
@@ -25,14 +26,16 @@ public partial class PageSetupAbout : MyPageRight
 
         BtnSponsorOriginalAuthor.Click += (_, _) => Basics.OpenPath("https://ifdian.net/a/LTCat");
         BtnGitHubHome.Click += (_, _) => Basics.OpenPath("https://github.com/PCL-Community");
-        BtnSourceCode.Click +=
-            (_, _) => Basics.OpenPath("https://github.com/PCL-Community/PCL2-CE");
+        BtnSourceCode.Click += (_, _) => Basics.OpenPath(LauncherRepository.HomeUrl);
         BtnContributors.Click += (_, _) =>
             Basics.OpenPath("https://github.com/PCL-Community/PCL2-CE/graphs/contributors");
         BtnCommunitySource.Click +=
             (_, _) => Basics.OpenPath("https://github.com/PCL-Community/PCL2-CE");
         BtnCommunityLobbyPrivacy.Click += (_, _) =>
             Basics.OpenPath("https://www.pclc.cc/privacy/personal-info-brief.html");
+        // 大厅没有开放
+        BtnCommunityLobbyPrivacy.IsVisible = JavaEdition.IsEnabled;
+        BtnNatayarkTerms.IsVisible = JavaEdition.IsEnabled;
         BtnNatayarkTerms.Click += (_, _) => Basics.OpenPath("https://account.naids.com/policy");
         BtnUpstreamTerms.Click +=
             (_, _) => Basics.OpenPath("https://shimo.im/docs/rGrd8pY8xWkt6ryW");
