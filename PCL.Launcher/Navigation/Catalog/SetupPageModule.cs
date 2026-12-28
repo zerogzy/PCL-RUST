@@ -122,6 +122,10 @@ public sealed class SetupPageModule : IPageModule
             () => !Config.Preference.Hide.SetupLog)
     ];
 
+    /// <summary>Java 的选择，以及联机大厅的设置：大厅没有开放。</summary>
+    private static readonly SubPageId[] _JavaEditionSubPages =
+        [SubPageIds.SetupJava, SubPageIds.SetupGameLink];
+
     public IReadOnlyList<PageDescriptor> Pages { get; } =
     [
         new(
@@ -139,7 +143,7 @@ public sealed class SetupPageModule : IPageModule
             ],
             JavaEdition.IsEnabled
                 ? SetupSubPages
-                : [.. SetupSubPages.Where(page => page.Id != SubPageIds.SetupJava)],
+                : [.. SetupSubPages.Where(page => !_JavaEditionSubPages.Contains(page.Id))],
             (sp, descriptor) => ActivatorUtilities.CreateInstance<PageSetupHost>(sp, descriptor))
     ];
 

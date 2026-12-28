@@ -2222,13 +2222,7 @@
 
     <!-- Minecraft.Launch -->
 
-    <sys:String x:Key="Minecraft.Launch.AccountVerification.Back">返回</sys:String>
-    <sys:String x:Key="Minecraft.Launch.AccountVerification.Demo">试玩</sys:String>
-    <sys:String x:Key="Minecraft.Launch.AccountVerification.Message">你必须先登录正版账号才能启动游戏！</sys:String>
-    <sys:String x:Key="Minecraft.Launch.AccountVerification.Purchase">购买正版</sys:String>
-    <sys:String x:Key="Minecraft.Launch.AccountVerification.Title">正版验证</sys:String>
     <sys:String x:Key="Minecraft.Launch.Cancelled">已取消启动！</sys:String>
-    <sys:String x:Key="Minecraft.Launch.DemoMode">游戏将以试玩模式启动！</sys:String>
     <sys:String x:Key="Minecraft.Launch.Donate.Decline">但是我拒绝</sys:String>
     <sys:String x:Key="Minecraft.Launch.Donate.Message">PCL RUST 已经为你启动了 {0} 次游戏啦！&#xA;如果 PCL RUST 还算好用的话，也许可以考虑赞助一下 PCL 原作者……&#xA;如果没有大家的支持，PCL 很难在免费、无任何广告的情况下维持数年的更新（磕头）……！</sys:String>
     <sys:String x:Key="Minecraft.Launch.Donate.Support">支持一下！</sys:String>

@@ -2222,13 +2222,7 @@
 
     <!-- Minecraft.Launch -->
 
-    <sys:String x:Key="Minecraft.Launch.AccountVerification.Back">Back</sys:String>
-    <sys:String x:Key="Minecraft.Launch.AccountVerification.Demo">Demo</sys:String>
-    <sys:String x:Key="Minecraft.Launch.AccountVerification.Message">You must log in with a Microsoft account to launch the game!</sys:String>
-    <sys:String x:Key="Minecraft.Launch.AccountVerification.Purchase">Purchase</sys:String>
-    <sys:String x:Key="Minecraft.Launch.AccountVerification.Title">Microsoft login</sys:String>
     <sys:String x:Key="Minecraft.Launch.Cancelled">Launch canceled!</sys:String>
-    <sys:String x:Key="Minecraft.Launch.DemoMode">The game will launch in demo mode!</sys:String>
     <sys:String x:Key="Minecraft.Launch.Donate.Decline">Pardon my rejection</sys:String>
     <sys:String x:Key="Minecraft.Launch.Donate.Message">PCL RUST has launched the game {0} times for you!&#xA;If PCL RUST has been useful, maybe consider supporting the original PCL author...&#xA;Without everyone's support, it's hard for PCL to maintain updates for years while staying free and ad-free!</sys:String>
     <sys:String x:Key="Minecraft.Launch.Donate.Support">Support!</sys:String>
