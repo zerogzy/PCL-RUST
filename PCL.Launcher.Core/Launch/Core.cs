@@ -14,6 +14,7 @@ public static partial class GameLaunch
     public const string LaunchStageLoginId = "Launch:Login";
     public const string LaunchStageGetJavaId = "Launch:GetJava";
     public const string LaunchStageGetRustMcId = "Launch:GetRustMc";
+    public const string LaunchStageGetRustMcModsId = "Launch:GetRustMcMods";
     public const string LaunchStageCompleteFilesId = "Launch:CompleteFiles";
     public const string LaunchStageGetArgumentsId = "Launch:GetArguments";
     public const string LaunchStageExtractNativesId = "Launch:ExtractNatives";

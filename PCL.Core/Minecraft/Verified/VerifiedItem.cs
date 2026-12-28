@@ -1,3 +1,5 @@
+using System.Linq;
+
 namespace PCL.Core.Minecraft.Verified;
 
 public enum VerifiedKind
@@ -45,4 +47,14 @@ public sealed record VerifiedItem
     public required string InstallName { get; init; }
 
     public required VerifiedSupport Support { get; init; }
+
+    /// <summary>移植版的模组编号，它的文件叫 <c>&lt;编号&gt;.dll</c>。</summary>
+    public string? NativeId { get; init; }
+
+    /// <summary>编号要拼进文件名，只能是小写字母、数字、下划线和横线。</summary>
+    public static bool IsValidNativeId(string? id)
+    {
+        return !string.IsNullOrEmpty(id)
+            && id.All(c => char.IsAsciiLetterLower(c) || char.IsAsciiDigit(c) || c is '_' or '-');
+    }
 }

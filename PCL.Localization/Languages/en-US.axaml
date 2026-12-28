@@ -2241,6 +2241,7 @@
     <sys:String x:Key="Minecraft.Launch.RustMc.Crash.Title">Game Crashed</sys:String>
     <sys:String x:Key="Minecraft.Launch.RustMc.InvalidPlayerId">rust-mc cannot use the username "{0}": it needs 1 - 16 characters and cannot contain spaces or any of these: @ " ' \ / : * ? &lt; &gt; | §&#xA;Switch to another profile, or change the username of this one.</sys:String>
     <sys:String x:Key="Minecraft.Launch.RustMc.MicrosoftUnsupported">rust-mc does not support Microsoft accounts yet, so it is starting offline.</sys:String>
+    <sys:String x:Key="Minecraft.Launch.RustMc.ModsUnavailable">Cannot get the mod files that match rust-mc {0}. Starting now would lose everything from these mods in your worlds, so the launch was stopped.&#xA;Check that you can open github.com, then try again.</sys:String>
     <sys:String x:Key="Minecraft.Launch.RustMc.ReleaseUnavailable">The official rust-mc release could not be retrieved. Check that github.com is reachable, then try again.</sys:String>
     <sys:String x:Key="Minecraft.Launch.RustMc.Update.Confirm">Update</sys:String>
     <sys:String x:Key="Minecraft.Launch.RustMc.Update.Later">Not Now</sys:String>
@@ -2375,6 +2376,7 @@
     <sys:String x:Key="Minecraft.Launch.Stage.GetArguments">Get launch arguments</sys:String>
     <sys:String x:Key="Minecraft.Launch.Stage.GetJava">Get Java</sys:String>
     <sys:String x:Key="Minecraft.Launch.Stage.GetRustMc">Get the rust-mc client</sys:String>
+    <sys:String x:Key="Minecraft.Launch.Stage.GetRustMcMods">Get the ported mods</sys:String>
     <sys:String x:Key="Minecraft.Launch.Stage.Login">Login</sys:String>
     <sys:String x:Key="Minecraft.Launch.Stage.PreLaunch">Pre-launch processing</sys:String>
     <sys:String x:Key="Minecraft.Launch.Stage.Root">Minecraft launch</sys:String>

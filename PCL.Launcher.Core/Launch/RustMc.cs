@@ -86,6 +86,7 @@ public static partial class GameLaunch
         [
             mcLoginLoader,
             RustMcClientDownload.CreateLoader(LaunchStageGetRustMcId),
+            RustMcModDownload.CreateLoader(LaunchStageGetRustMcModsId),
             new Loading.LoaderTask<int, int>(
                 Lang.Text("Minecraft.Launch.Stage.GetJava"),
                 _SelectRustMcJava)

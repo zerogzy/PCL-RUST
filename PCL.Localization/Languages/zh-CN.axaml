@@ -2241,6 +2241,7 @@
     <sys:String x:Key="Minecraft.Launch.RustMc.Crash.Title">游戏崩溃</sys:String>
     <sys:String x:Key="Minecraft.Launch.RustMc.InvalidPlayerId">rust-mc 不能用玩家 ID「{0}」：要有 1 - 16 个字，不能有空格和这些符号：@ " ' \ / : * ? &lt; &gt; | §&#xA;请换一个档案，或修改这个档案的玩家 ID。</sys:String>
     <sys:String x:Key="Minecraft.Launch.RustMc.MicrosoftUnsupported">rust-mc 还不支持微软账号，这次按离线启动。</sys:String>
+    <sys:String x:Key="Minecraft.Launch.RustMc.ModsUnavailable">取不到和 rust-mc {0} 配套的模组文件。现在启动会丢掉存档里这些模组的东西，所以先停下。&#xA;请检查网络能否打开 github.com，再试一次。</sys:String>
     <sys:String x:Key="Minecraft.Launch.RustMc.ReleaseUnavailable">取不到 rust-mc 的官方发行版。请检查网络能否打开 github.com，再试一次。</sys:String>
     <sys:String x:Key="Minecraft.Launch.RustMc.Update.Confirm">更新</sys:String>
     <sys:String x:Key="Minecraft.Launch.RustMc.Update.Later">这次先不更新</sys:String>
@@ -2375,6 +2376,7 @@
     <sys:String x:Key="Minecraft.Launch.Stage.GetArguments">获取启动参数</sys:String>
     <sys:String x:Key="Minecraft.Launch.Stage.GetJava">获取 Java</sys:String>
     <sys:String x:Key="Minecraft.Launch.Stage.GetRustMc">获取 rust-mc 客户端</sys:String>
+    <sys:String x:Key="Minecraft.Launch.Stage.GetRustMcMods">获取移植版模组</sys:String>
     <sys:String x:Key="Minecraft.Launch.Stage.Login">登录</sys:String>
     <sys:String x:Key="Minecraft.Launch.Stage.PreLaunch">预启动处理</sys:String>
     <sys:String x:Key="Minecraft.Launch.Stage.Root">Minecraft 启动</sys:String>

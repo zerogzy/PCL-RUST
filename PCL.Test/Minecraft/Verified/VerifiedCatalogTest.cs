@@ -87,6 +87,25 @@ public class VerifiedCatalogTest
     }
 
     [TestMethod]
+    public void Embedded_EveryPortedModNamesItsDll()
+    {
+        foreach (var item in VerifiedCatalogService.Current.Items)
+            Assert.AreEqual(item.Support == VerifiedSupport.Native, item.NativeId is not null, item.Name);
+    }
+
+    [TestMethod]
+    [DataRow("../evil")]
+    [DataRow("Evil Mod")]
+    [DataRow("")]
+    public void Parse_RejectsUnusableModId(string id)
+    {
+        var item = _Item();
+        item["mod"] = id;
+
+        Assert.ThrowsExactly<InvalidDataException>(() => VerifiedCatalog.Parse(_Catalog(item)));
+    }
+
+    [TestMethod]
     [DataRow("../evil.jar")]
     [DataRow("sub\\evil.jar")]
     [DataRow("C:evil.jar")]

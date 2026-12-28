@@ -20,14 +20,33 @@ public sealed record GitHubRelease(string Tag, string Notes, IReadOnlyList<GitHu
 
     /// <summary>取最新的正式版，草稿和预发布版不算；一个都没有发过时返回 null。</summary>
     /// <param name="repository"><c>所有者/仓库名</c>。</param>
-    public static async Task<GitHubRelease?> GetLatestAsync(
+    public static Task<GitHubRelease?> GetLatestAsync(
         string repository,
+        CancellationToken cancellationToken)
+    {
+        return _GetAsync($"{repository}/releases/latest", cancellationToken);
+    }
+
+    /// <summary>取某个标签的发行版；没有时返回 null。</summary>
+    /// <param name="repository"><c>所有者/仓库名</c>。</param>
+    public static Task<GitHubRelease?> GetByTagAsync(
+        string repository,
+        string tag,
+        CancellationToken cancellationToken)
+    {
+        return _GetAsync(
+            $"{repository}/releases/tags/{Uri.EscapeDataString(tag)}",
+            cancellationToken);
+    }
+
+    private static async Task<GitHubRelease?> _GetAsync(
+        string path,
         CancellationToken cancellationToken)
     {
         using var client = NetworkService.GetClient();
         using var response = await client
             .GetAsync(
-                $"https://api.github.com/repos/{repository}/releases/latest",
+                $"https://api.github.com/repos/{path}",
                 cancellationToken)
             .ConfigureAwait(false);
         if (response.StatusCode == HttpStatusCode.NotFound)

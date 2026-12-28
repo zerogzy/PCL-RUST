@@ -1,7 +1,9 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
+using System.Text.Json;
 using PCL.Core.IO;
 using PCL.Core.IO.Net;
 using PCL.Core.Logging;
@@ -12,13 +14,42 @@ namespace PCL.Core.Minecraft.RustMc;
 /// <summary>装好的一份 rust-mc 客户端。</summary>
 public sealed record RustMcClient(SemVer Version, string Directory)
 {
+    private const string ReleaseFilesName = "release-files.json";
+
     /// <summary>最后一个自己管登录、从 <c>account.json</c> 读账号的版本。</summary>
     private static readonly SemVer _LastWithOwnLogin = new(0, 1, 1);
 
     public string ExecutablePath => Path.Combine(Directory, RustMcClientStore.ExecutableName);
 
-    /// <summary>更新的版本从启动参数拿账号。</summary>
+    /// <summary>更新的版本从启动参数拿账号，移植版模组也从 exe 里拆成了单独的 dll。</summary>
     public bool IsModern => Version.CompareTo(_LastWithOwnLogin) > 0;
+
+    /// <summary>下载好的模组 dll，跟着这个版本一起删。</summary>
+    public string ModCacheDirectory => Path.Combine(Directory, "launcher-mods");
+
+    /// <summary>记下来的发行版文件清单，不用每次启动都问 GitHub；没记过时返回 null。</summary>
+    public IReadOnlyList<GitHubAsset>? ReadReleaseFiles()
+    {
+        var path = Path.Combine(Directory, ReleaseFilesName);
+        try
+        {
+            return File.Exists(path)
+                ? JsonSerializer.Deserialize<GitHubAsset[]>(File.ReadAllText(path))
+                : null;
+        }
+        catch (JsonException ex)
+        {
+            LogWrapper.Warn(ex, "RustMc", $"读不懂 {path}，重新取");
+            return null;
+        }
+    }
+
+    public void WriteReleaseFiles(IReadOnlyList<GitHubAsset> files)
+    {
+        File.WriteAllText(
+            Path.Combine(Directory, ReleaseFilesName),
+            JsonSerializer.Serialize(files));
+    }
 }
 
 /// <summary>管理从官方发行版下载的客户端：每个版本一个文件夹，名字就是版本号。</summary>

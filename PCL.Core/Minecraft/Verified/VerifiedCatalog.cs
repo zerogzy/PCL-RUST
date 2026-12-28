@@ -153,7 +153,8 @@ public sealed class VerifiedCatalog
             Sha512 = _Hash(file, "sha512", 128),
             InstallDirectory = directory,
             InstallName = _FileName(install),
-            Support = support.Value
+            Support = support.Value,
+            NativeId = _NativeId(element)
         };
     }
 
@@ -184,6 +185,16 @@ public sealed class VerifiedCatalog
         return name is "." or ".." || name.AsSpan().IndexOfAny("/\\:*?\"<>|") >= 0
             ? throw new InvalidDataException($"兼容清单里的文件名不能用：{name}")
             : name;
+    }
+
+    private static string? _NativeId(JsonElement element)
+    {
+        if (!element.TryGetProperty("mod", out _))
+            return null;
+        var id = _Text(element, "mod");
+        return VerifiedItem.IsValidNativeId(id)
+            ? id
+            : throw new InvalidDataException($"兼容清单里的模组编号不能用：{id}");
     }
 
     private static string _Hash(JsonElement element, string name, int length)
