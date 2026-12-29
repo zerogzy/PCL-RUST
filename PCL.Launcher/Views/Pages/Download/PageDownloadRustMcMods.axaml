@@ -1,0 +1,53 @@
+<ui:MyPageRight xmlns="https://github.com/avaloniaui"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:vm="using:PCL"
+                xmlns:ui="using:PCL.UI.Controls"
+                xmlns:loc="using:PCL.Core.UI"
+                x:DataType="vm:PageDownloadRustMcModsViewModel"
+                x:CompileBindings="True"
+                x:Class="PCL.Views.Pages.Download.PageDownloadRustMcMods">
+    <ui:MyScrollViewer x:Name="PanBack"
+                       HorizontalScrollBarVisibility="Disabled"
+                       VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="25,25,25,10">
+            <ui:MyCard Margin="0,0,0,15"
+                       IsVisible="{Binding !ShowRows}">
+                <TextBlock Margin="20,17"
+                           TextWrapping="Wrap"
+                           Text="{Binding Hint}" />
+            </ui:MyCard>
+            <ui:MyCard Margin="0,0,0,15"
+                       Title="{Binding Title}"
+                       IsVisible="{Binding ShowRows}">
+                <StackPanel Margin="20,40,18,15">
+                    <TextBlock Margin="6,0,6,10"
+                               TextWrapping="Wrap"
+                               Text="{loc:Loc Download.RustMcMods.Description}" />
+                    <ItemsControl ItemsSource="{Binding Rows}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="vm:RustMcModRow">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <ui:MyListItem Title="{Binding Name}"
+                                                   Info="{Binding Info}"
+                                                   ToolTip.Tip="{Binding Info}"
+                                                   SvgIcon="lucide/puzzle"
+                                                   Height="42" />
+                                    <ui:MyButton Grid.Column="1"
+                                                 MinWidth="80"
+                                                 Height="30"
+                                                 Margin="10,0,0,0"
+                                                 Padding="13,0"
+                                                 VerticalAlignment="Center"
+                                                 IsEnabled="{Binding IsEnabled}"
+                                                 Text="{Binding ActionText}"
+                                                 Command="{Binding Command}"
+                                                 CommandParameter="{Binding}" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </ui:MyCard>
+        </StackPanel>
+    </ui:MyScrollViewer>
+</ui:MyPageRight>

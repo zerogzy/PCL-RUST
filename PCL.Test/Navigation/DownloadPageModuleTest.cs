@@ -17,6 +17,7 @@ public sealed class DownloadPageModuleTest
         Assert.AreSequenceEqual(
             [
                 SubPageIds.DownloadMod,
+                SubPageIds.DownloadRustMcMods,
                 SubPageIds.DownloadPack,
                 SubPageIds.DownloadDataPack,
                 SubPageIds.DownloadResourcePack,

@@ -16,6 +16,10 @@ public static class SubPageIds
 {
     public static readonly SubPageId DownloadInstall = new(PageIds.Download, "DownloadInstall");
     public static readonly SubPageId DownloadMod = new(PageIds.Download, "DownloadMod");
+    public static readonly SubPageId DownloadRustMcMods = new(
+        PageIds.Download,
+        "DownloadRustMcMods");
+
     public static readonly SubPageId DownloadPack = new(PageIds.Download, "DownloadPack");
     public static readonly SubPageId DownloadDataPack = new(PageIds.Download, "DownloadDataPack");
 

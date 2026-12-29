@@ -721,6 +721,26 @@
     <sys:String x:Key="Download.Modpack.Unsupported.Message">rust-mc 用不了 Minecraft 社区的整合包，这里先留着，以后再做</sys:String>
     <sys:String x:Key="Download.Modpack.Unsupported.Title">暂不支持整合包</sys:String>
 
+    <!-- Download.RustMcMods -->
+
+    <sys:String x:Key="Download.RustMcMods.CustomClient">正在用自选的客户端，自带模组要和它一起编译，请自己放进 mods 文件夹。</sys:String>
+    <sys:String x:Key="Download.RustMcMods.Description">这些模组跟着游戏一起发布，更新游戏时会自动换成对应的版本。联机时服务器也要装一样的。</sys:String>
+    <sys:String x:Key="Download.RustMcMods.Failed">自带模组操作失败：{0}</sys:String>
+    <sys:String x:Key="Download.RustMcMods.Installed">已安装{0}，下次启动游戏时生效。</sys:String>
+    <sys:String x:Key="Download.RustMcMods.LoadFailed">获取自带模组列表失败，请检查网络后刷新。</sys:String>
+    <sys:String x:Key="Download.RustMcMods.Loading">正在获取自带模组列表……</sys:String>
+    <sys:String x:Key="Download.RustMcMods.NoInfo">这个模组比启动器新，还没有说明。</sys:String>
+    <sys:String x:Key="Download.RustMcMods.NoInstance">还没有可用的 rust-mc 实例。请先在启动页下载游戏。</sys:String>
+    <sys:String x:Key="Download.RustMcMods.OldClient">装着的 rust-mc 太旧，还不能单独装自带模组。请先启动一次游戏并更新。</sys:String>
+    <sys:String x:Key="Download.RustMcMods.Remove">移除</sys:String>
+    <sys:String x:Key="Download.RustMcMods.Remove.Message">将移除：{0}。&#xA;存档里用到它们的方块和物品会丢失，请先备份存档。</sys:String>
+    <sys:String x:Key="Download.RustMcMods.Remove.Title">移除自带模组</sys:String>
+    <sys:String x:Key="Download.RustMcMods.Removed">已移除{0}。</sys:String>
+    <sys:String x:Key="Download.RustMcMods.Requires">会连同{0}一起安装。</sys:String>
+    <sys:String x:Key="Download.RustMcMods.Separator">、</sys:String>
+    <sys:String x:Key="Download.RustMcMods.Task">安装自带模组：{0}</sys:String>
+    <sys:String x:Key="Download.RustMcMods.Title">rust-mc {0} 自带模组（安装到 {1}）</sys:String>
+
     <!-- Download.Left -->
 
     <sys:String x:Key="Download.Left.Cleanroom">Cleanroom</sys:String>
@@ -741,6 +761,7 @@
     <sys:String x:Key="Download.Left.NeoForge">NeoForge</sys:String>
     <sys:String x:Key="Download.Left.Optifine">OptiFine</sys:String>
     <sys:String x:Key="Download.Left.ResourcePack">资源包</sys:String>
+    <sys:String x:Key="Download.Left.RustMcMods">自带模组</sys:String>
     <sys:String x:Key="Download.Left.Shader">光影包</sys:String>
     <sys:String x:Key="Download.Left.World">世界</sys:String>
 
@@ -3179,6 +3200,67 @@
     <sys:String x:Key="Setup.Misc.System.Telemetry.ToolTip">启用此功能后，启动器将会收集并上报错误与设备环境信息，这可以帮助开发者修复潜在的问题、更好的进行规划和开发。&#xA;若启用此功能，我们将会收集以下信息：启动器内出现的错误，启动器版本信息与识别码，使用的 Windows 系统版本与架构，已安装的物理内存大小，NAT 与 IPv6 支持情况，是否使用过原版 PCL、HMCL 或 BakaXL。&#xA;&#xA;这些数据均不与你关联，我们也绝不会向第三方出售数据。不启用此功能不会影响你使用其他功能，但可能会影响开发者修复潜在 Bug。&#xA;&#xA;此项更改将在重新启动启动器后生效。</sys:String>
     <sys:String x:Key="Setup.Misc.System.Telemetry.Unavailable">此版本受到修改或非官方构建，Sentry 回报不可用</sys:String>
     <sys:String x:Key="Setup.Misc.System.Title">系统</sys:String>
+
+    <!-- RustMc.Mods -->
+
+    <sys:String x:Key="RustMc.Mods.betteranimalmodels.Info">牛、猪、羊、鸡、狼、狐狸、猫换成新的模型和贴图。</sys:String>
+    <sys:String x:Key="RustMc.Mods.betteranimalmodels.Name">更好的动物模型</sys:String>
+    <sys:String x:Key="RustMc.Mods.betteranimalsplus.Info">鹿、熊、野猪、松鼠、火鸡等十二种动物，和它们的肉、皮毛、鹿角。</sys:String>
+    <sys:String x:Key="RustMc.Mods.betteranimalsplus.Name">更多动物</sys:String>
+    <sys:String x:Key="RustMc.Mods.betterdays.Info">睡觉时时间飞快地过，白天和夜晚各有各的快慢。</sys:String>
+    <sys:String x:Key="RustMc.Mods.betterdays.Name">更好的日子</sys:String>
+    <sys:String x:Key="RustMc.Mods.butchercraft.Info">肉钩、屠宰台、绞肉机，把动物分成各种肉、皮和头。</sys:String>
+    <sys:String x:Key="RustMc.Mods.butchercraft.Name">屠宰工艺</sys:String>
+    <sys:String x:Key="RustMc.Mods.cc_system_devices.Info">能跑 Lua 程序的电脑和口袋电脑，有屏幕、键盘和扬声器。</sys:String>
+    <sys:String x:Key="RustMc.Mods.cc_system_devices.Name">系统高级电脑</sys:String>
+    <sys:String x:Key="RustMc.Mods.corn_delight.Info">两格高的玉米和玉米做的菜。</sys:String>
+    <sys:String x:Key="RustMc.Mods.corn_delight.Name">玉米乐事</sys:String>
+    <sys:String x:Key="RustMc.Mods.curios.Info">背饰、腰带、护符等格子，在物品栏左边。</sys:String>
+    <sys:String x:Key="RustMc.Mods.curios.Name">饰品栏</sys:String>
+    <sys:String x:Key="RustMc.Mods.diorama.Info">按 M 看世界地图，还有小地图和路标。</sys:String>
+    <sys:String x:Key="RustMc.Mods.diorama.Name">世界地图</sys:String>
+    <sys:String x:Key="RustMc.Mods.effortless.Info">按左 Alt 选线、墙、长方体、圆等模式，成片地放和拆，能撤销。</sys:String>
+    <sys:String x:Key="RustMc.Mods.effortless.Name">轻松建造</sys:String>
+    <sys:String x:Key="RustMc.Mods.farmers_dislikes.Info">牲畜要养熟、要喂食，有饲料槽、鸡笼、镰刀、老鼠和稻草人。</sys:String>
+    <sys:String x:Key="RustMc.Mods.farmers_dislikes.Name">农夫琐事 2</sys:String>
+    <sys:String x:Key="RustMc.Mods.farmersdelight.Info">厨锅、砧板、新作物和许多菜。</sys:String>
+    <sys:String x:Key="RustMc.Mods.farmersdelight.Name">农夫乐事</sys:String>
+    <sys:String x:Key="RustMc.Mods.ftbessentials.Info">家、路径点、返回、随机传送等指令。</sys:String>
+    <sys:String x:Key="RustMc.Mods.ftbessentials.Name">FTB Essentials</sys:String>
+    <sys:String x:Key="RustMc.Mods.incontrol.Info">用规则文件控制刷怪、掉落和各种操作，给会写规则的人用。</sys:String>
+    <sys:String x:Key="RustMc.Mods.incontrol.Name">InControl</sys:String>
+    <sys:String x:Key="RustMc.Mods.jei.Info">在物品栏旁边列出所有物品，能搜索，点一下看配方。</sys:String>
+    <sys:String x:Key="RustMc.Mods.jei.Name">配方查看</sys:String>
+    <sys:String x:Key="RustMc.Mods.kaleidoscope_cookery.Info">炒锅、汤锅、蒸笼、石磨、茶壶和桌椅。</sys:String>
+    <sys:String x:Key="RustMc.Mods.kaleidoscope_cookery.Name">森罗厨房</sys:String>
+    <sys:String x:Key="RustMc.Mods.kaleidoscope_grilling.Info">烤架、串、调料、榨油机和大缸。</sys:String>
+    <sys:String x:Key="RustMc.Mods.kaleidoscope_grilling.Name">森罗烧烤</sys:String>
+    <sys:String x:Key="RustMc.Mods.kaleidoscope_tavern.Info">葡萄、酒桶、压榨桶、酒和鸡尾酒，还有酒架和摆设。</sys:String>
+    <sys:String x:Key="RustMc.Mods.kaleidoscope_tavern.Name">森罗酒馆</sys:String>
+    <sys:String x:Key="RustMc.Mods.mcwfurnitures.Info">柜子等家具，能放东西。贴图、名字和配方在原 jar 里，还要在「模组」页安装 Macaw's Furniture。</sys:String>
+    <sys:String x:Key="RustMc.Mods.mcwfurnitures.Name">Macaw 的家具</sys:String>
+    <sys:String x:Key="RustMc.Mods.parcool.Info">疾跑、翻滚、撑越、挂边、跑墙和滑墙，有体力条。</sys:String>
+    <sys:String x:Key="RustMc.Mods.parcool.Name">跑酷</sys:String>
+    <sys:String x:Key="RustMc.Mods.passablefoliage.Info">能走进树叶里，摔进去会被托住。</sys:String>
+    <sys:String x:Key="RustMc.Mods.passablefoliage.Name">叶间穿行</sys:String>
+    <sys:String x:Key="RustMc.Mods.pointblank.Info">61 把枪，有配件、弹药和改枪界面。背上和腰上的格子要装饰品栏才有。</sys:String>
+    <sys:String x:Key="RustMc.Mods.pointblank.Name">Point Blank</sys:String>
+    <sys:String x:Key="RustMc.Mods.polymorph.Info">一种摆法能合出好几样东西时，让你挑要哪一样。</sys:String>
+    <sys:String x:Key="RustMc.Mods.polymorph.Name">多态合成</sys:String>
+    <sys:String x:Key="RustMc.Mods.real_earth.Info">新的世界类型，按真实地球的地形生成。</sys:String>
+    <sys:String x:Key="RustMc.Mods.real_earth.Name">真实地球</sys:String>
+    <sys:String x:Key="RustMc.Mods.realcamera.Info">第一人称的镜头跟着头动，低头能看到自己的身体。</sys:String>
+    <sys:String x:Key="RustMc.Mods.realcamera.Name">真实相机</sys:String>
+    <sys:String x:Key="RustMc.Mods.refurbished_furniture.Info">桌椅柜子、厨房电器、电视、电脑和邮箱，电器要接线供电。</sys:String>
+    <sys:String x:Key="RustMc.Mods.refurbished_furniture.Name">重制版家具</sys:String>
+    <sys:String x:Key="RustMc.Mods.sophisticatedbackpacks.Info">五档背包和几十种升级卡。</sys:String>
+    <sys:String x:Key="RustMc.Mods.sophisticatedbackpacks.Name">精妙背包</sys:String>
+    <sys:String x:Key="RustMc.Mods.trees.Info">圆枝干的树一段段长大，砍断后整棵倒下，还有落叶。</sys:String>
+    <sys:String x:Key="RustMc.Mods.trees.Name">会倒的树</sys:String>
+    <sys:String x:Key="RustMc.Mods.vanilla_extra.Info">补上原版的怪物和盔甲：夜里有僵尸、骷髅、苦力怕和蜘蛛。</sys:String>
+    <sys:String x:Key="RustMc.Mods.vanilla_extra.Name">原版扩展</sys:String>
+    <sys:String x:Key="RustMc.Mods.warbornrenewed.Info">头盔、防弹衣、吉利服、夜视仪和望远镜。</sys:String>
+    <sys:String x:Key="RustMc.Mods.warbornrenewed.Name">WarBorn Renewed</sys:String>
 
     <!-- Setup.RustMc -->
 

@@ -4,12 +4,13 @@ using PCL.Core.App.Localization;
 using PCL.Core.IO.Net;
 using PCL.Core.Minecraft.RustMc;
 using PCL.Core.Minecraft.Verified;
+using PCL.Core.Utils;
 using PCL.Network;
 using PCL.Network.Loaders;
 
 namespace PCL;
 
-/// <summary>启动前从客户端同一个发行版里下载移植版模组的 dll，换掉别的版本留下的。</summary>
+/// <summary>从客户端同一个发行版里下载移植版模组的 dll：启动前配齐，或者按玩家的意思单独装。</summary>
 public static class RustMcModDownload
 {
     private static readonly TimeSpan _Timeout = TimeSpan.FromSeconds(20);
@@ -28,12 +29,7 @@ public static class RustMcModDownload
                         task.output = work is null
                             ? []
                             :
-                            [
-                                .. work.Outdated.Select(asset => new DownloadFile(
-                                    [asset.Url],
-                                    work.Files.GetCachePath(asset),
-                                    new FileChecker(actualSize: asset.Size, hash: asset.Sha256)))
-                            ];
+                            _GetDownloads(work.Files, work.Outdated);
                     }) { ProgressWeight = 1d },
                 new LoaderDownload(Lang.Text("Minecraft.Launch.Stage.GetRustMcMods"), [])
                     { ProgressWeight = 5d },
@@ -47,6 +43,64 @@ public static class RustMcModDownload
             Identifier = identifier,
             DisplayNameFactory = () => Lang.Text("Minecraft.Launch.Stage.GetRustMcMods")
         };
+    }
+
+    /// <summary>
+    /// 和装着的客户端同一个版本的发行版；还没下载过客户端时是最新的那个，第一次启动会装它。
+    /// 装着的客户端太旧、不认 dll 时返回 null。会联网，不要在界面线程上调用。
+    /// </summary>
+    public static RustMcModRelease? GetRelease()
+    {
+        if (RustMcClientDownload.Store.GetInstalled() is { } client)
+            return client.IsModern
+                ? new RustMcModRelease(
+                    client.Version,
+                    _FetchReleaseFiles(client, client.ReadReleaseFiles()),
+                    client.ModCacheDirectory)
+                : null;
+
+        using var timeout = new CancellationTokenSource(_Timeout);
+        var release = GitHubRelease
+            .GetLatestAsync(RustMcClientStore.Repository, timeout.Token)
+            .GetAwaiter()
+            .GetResult();
+        return release is not null && SemVer.TryParse(release.Tag, out var version)
+            ? new RustMcModRelease(
+                version!,
+                release.Assets,
+                Path.Combine(LauncherPaths.Temp, "RustMcMods"))
+            : throw new InvalidDataException("没有找到 rust-mc 的发行版");
+    }
+
+    /// <summary>下载这些模组的 dll 并装上，已经是这个版本的跳过。</summary>
+    public static Loading.LoaderCombo<string> CreateInstallLoader(
+        string name,
+        RustMcModFiles files,
+        RustMcModRelease release,
+        IReadOnlyList<string> ids)
+    {
+        var outdated = files.FindOutdated(new RustMcModPlan(ids, []), release.Files);
+        Directory.CreateDirectory(release.CacheDirectory);
+        return new Loading.LoaderCombo<string>(
+            name,
+            [
+                new LoaderDownload(name, _GetDownloads(files, outdated)) { ProgressWeight = 10d },
+                new Loading.LoaderTask<int, int>(name, _ => files.Install(outdated))
+                    { ProgressWeight = 1d }
+            ]);
+    }
+
+    private static List<DownloadFile> _GetDownloads(
+        RustMcModFiles files,
+        IReadOnlyList<GitHubAsset> assets)
+    {
+        return
+        [
+            .. assets.Select(asset => new DownloadFile(
+                [asset.Url],
+                files.GetCachePath(asset),
+                new FileChecker(actualSize: asset.Size, hash: asset.Sha256)))
+        ];
     }
 
     private static Work? _FindWork(McInstance instance)
@@ -76,8 +130,17 @@ public static class RustMcModDownload
         IReadOnlyList<string> wanted)
     {
         var known = client.ReadReleaseFiles();
-        if (known is not null && wanted.All(id => RustMcModFiles.FindFile(known, id) is not null))
-            return known;
+        return known is not null
+            && wanted.All(id => RustMcModFiles.FindFile(known, id) is not null)
+                ? known
+                : _FetchReleaseFiles(client, known);
+    }
+
+    /// <summary>取客户端那个发行版的文件清单并记下来；取不到时用上次的。</summary>
+    private static IReadOnlyList<GitHubAsset> _FetchReleaseFiles(
+        RustMcClient client,
+        IReadOnlyList<GitHubAsset>? known)
+    {
         try
         {
             using var timeout = new CancellationTokenSource(_Timeout);
@@ -119,3 +182,12 @@ public static class RustMcModDownload
         RustMcModPlan Plan,
         IReadOnlyList<GitHubAsset> Outdated);
 }
+
+/// <summary>可以装模组的发行版。</summary>
+/// <param name="Version">游戏版本。</param>
+/// <param name="Files">发行版里的文件。</param>
+/// <param name="CacheDirectory">下载好的 dll 放在哪里。</param>
+public sealed record RustMcModRelease(
+    SemVer Version,
+    IReadOnlyList<GitHubAsset> Files,
+    string CacheDirectory);

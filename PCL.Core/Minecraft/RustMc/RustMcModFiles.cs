@@ -43,10 +43,7 @@ public sealed class RustMcModFiles(string gameDirectory, string cacheDirectory)
             .OfType<string>()
             .ToHashSet(StringComparer.OrdinalIgnoreCase);
         var orphans = _ReadManifest().Where(id => !fromJars.Contains(id)).ToList();
-        var present = Directory
-            .EnumerateFiles(ModsDirectory, $"*{Extension}")
-            .Select(file => Path.GetFileNameWithoutExtension(file))
-            .Except(orphans, StringComparer.OrdinalIgnoreCase);
+        var present = GetPresent().Except(orphans, StringComparer.OrdinalIgnoreCase);
         return new RustMcModPlan(
             [.. fromJars.Union(present, StringComparer.OrdinalIgnoreCase).Order(StringComparer.Ordinal)],
             orphans);
@@ -87,16 +84,11 @@ public sealed class RustMcModFiles(string gameDirectory, string cacheDirectory)
         var managed = _ReadManifest().ToHashSet(StringComparer.OrdinalIgnoreCase);
         foreach (var asset in outdated)
         {
-            var source = GetCachePath(asset);
-            if (!_Matches(source, asset))
-                throw new InvalidDataException($"模组文件 {asset.Name} 的 SHA256 不是 {asset.Sha256}");
-            var target = Path.Combine(ModsDirectory, asset.Name);
-            if (!File.Exists(target) && managed.Add(Path.GetFileNameWithoutExtension(asset.Name)))
+            if (!File.Exists(Path.Combine(ModsDirectory, asset.Name))
+                && managed.Add(Path.GetFileNameWithoutExtension(asset.Name)))
                 // 先记下来：中途退出也不会留下没人管的 dll
                 _WriteManifest(managed);
-            var temporary = target + ".tmp";
-            File.Copy(source, temporary, true);
-            File.Move(temporary, target, true);
+            _Put(asset);
         }
 
         foreach (var id in plan.Orphans)
@@ -111,6 +103,45 @@ public sealed class RustMcModFiles(string gameDirectory, string cacheDirectory)
             }
 
         _WriteManifest(managed);
+    }
+
+    /// <summary><c>mods</c> 里已经有 dll 的模组。</summary>
+    public IReadOnlyList<string> GetPresent()
+    {
+        return Directory.Exists(ModsDirectory)
+            ?
+            [
+                .. Directory
+                    .EnumerateFiles(ModsDirectory, $"*{Extension}")
+                    .Select(file => Path.GetFileNameWithoutExtension(file))
+            ]
+            : [];
+    }
+
+    /// <summary>按玩家的意思装上下载好的 dll。以后跟着客户端换版本，但不会自动拿走。</summary>
+    public void Install(IReadOnlyList<GitHubAsset> assets)
+    {
+        Directory.CreateDirectory(ModsDirectory);
+        foreach (var asset in assets)
+            _Put(asset);
+    }
+
+    /// <summary>按顺序删掉这些模组的 dll。</summary>
+    public void Remove(IReadOnlyList<string> ids)
+    {
+        foreach (var id in ids)
+            File.Delete(Path.Combine(ModsDirectory, id + Extension));
+    }
+
+    private void _Put(GitHubAsset asset)
+    {
+        var source = GetCachePath(asset);
+        if (!_Matches(source, asset))
+            throw new InvalidDataException($"模组文件 {asset.Name} 的 SHA256 不是 {asset.Sha256}");
+        var target = Path.Combine(ModsDirectory, asset.Name);
+        var temporary = target + ".tmp";
+        File.Copy(source, temporary, true);
+        File.Move(temporary, target, true);
     }
 
     private static bool _Matches(string path, GitHubAsset asset)

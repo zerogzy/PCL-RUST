@@ -35,11 +35,20 @@ public sealed class DownloadPageModule : IPageModule
             refresh: true),
         Sub(
             PageIds.Download,
+            SubPageIds.DownloadRustMcMods,
+            "Download.Left.RustMcMods",
+            "lucide/box",
+            "community",
+            2,
+            (sp, _) => ActivatorUtilities.CreateInstance<PageDownloadRustMcMods>(sp),
+            refresh: true),
+        Sub(
+            PageIds.Download,
             SubPageIds.DownloadPack,
             "Download.Left.Modpack",
             "lucide/package",
             "community",
-            2,
+            3,
             (sp, _) =>
                 ActivatorUtilities.CreateInstance<PageDownloadModpack>(sp)),
         Sub(
@@ -48,7 +57,7 @@ public sealed class DownloadPageModule : IPageModule
             "Download.Left.DataPack",
             "lucide/file-archive",
             "community",
-            3,
+            4,
             (sp, _) =>
                 ActivatorUtilities.CreateInstance<PageDownloadCompPage>(sp, Comp.CompType.DataPack),
             refresh: true),
@@ -58,7 +67,7 @@ public sealed class DownloadPageModule : IPageModule
             "Download.Left.ResourcePack",
             "lucide/layers",
             "community",
-            4,
+            5,
             (sp, _) =>
                 ActivatorUtilities.CreateInstance<PageDownloadCompPage>(
                     sp,
@@ -70,7 +79,7 @@ public sealed class DownloadPageModule : IPageModule
             "Download.Left.Shader",
             "lucide/sparkles",
             "community",
-            5,
+            6,
             (sp, _) =>
                 ActivatorUtilities.CreateInstance<PageDownloadCompPage>(sp, Comp.CompType.Shader),
             refresh: true),
@@ -80,7 +89,7 @@ public sealed class DownloadPageModule : IPageModule
             "Download.Left.World",
             "lucide/globe",
             "community",
-            6,
+            7,
             (sp, _) =>
                 ActivatorUtilities.CreateInstance<PageDownloadCompPage>(sp, Comp.CompType.World),
             refresh: true),
@@ -90,7 +99,7 @@ public sealed class DownloadPageModule : IPageModule
             "Download.Left.Favorites",
             "lucide/heart",
             "community",
-            7,
+            8,
             (sp, _) => ActivatorUtilities.CreateInstance<PageDownloadCompFavorites>(sp),
             refresh: true),
         Sub(
@@ -99,7 +108,7 @@ public sealed class DownloadPageModule : IPageModule
             "Download.Left.Minecraft",
             "lucide/package",
             "install",
-            8,
+            9,
             (sp, _) => ActivatorUtilities.CreateInstance<PageDownloadClient>(sp),
             visible: InstallVisible, refresh: true),
         Sub(
@@ -108,7 +117,7 @@ public sealed class DownloadPageModule : IPageModule
             "Download.Left.Optifine",
             "lucide/gauge",
             "install",
-            9,
+            10,
             (sp, _) =>
                 ActivatorUtilities.CreateInstance<PageDownloadLoaderPage>(
                     sp,
@@ -120,7 +129,7 @@ public sealed class DownloadPageModule : IPageModule
             "Download.Left.Forge",
             "lucide/anvil",
             "install",
-            10,
+            11,
             (sp, _) =>
                 ActivatorUtilities.CreateInstance<PageDownloadLoaderPage>(
                     sp,
@@ -132,7 +141,7 @@ public sealed class DownloadPageModule : IPageModule
             "Download.Left.NeoForge",
             "lucide/cat",
             "install",
-            11,
+            12,
             (sp, _) =>
                 ActivatorUtilities.CreateInstance<PageDownloadLoaderPage>(
                     sp,
@@ -144,7 +153,7 @@ public sealed class DownloadPageModule : IPageModule
             "Download.Left.Cleanroom",
             "lucide/flask-conical",
             "install",
-            12,
+            13,
             (sp, _) =>
                 ActivatorUtilities.CreateInstance<PageDownloadLoaderPage>(
                     sp,
@@ -156,7 +165,7 @@ public sealed class DownloadPageModule : IPageModule
             "Download.Left.Fabric",
             "lucide/scroll",
             "install",
-            13,
+            14,
             (sp, _) =>
                 ActivatorUtilities.CreateInstance<PageDownloadLoaderPage>(
                     sp,
@@ -168,7 +177,7 @@ public sealed class DownloadPageModule : IPageModule
             "Download.Left.LegacyFabric",
             "lucide/scroll",
             "install",
-            14,
+            15,
             (sp, _) =>
                 ActivatorUtilities.CreateInstance<PageDownloadLoaderPage>(
                     sp,
@@ -180,7 +189,7 @@ public sealed class DownloadPageModule : IPageModule
             "Download.Left.LabyMod",
             "lucide/box",
             "install",
-            15,
+            16,
             (sp, _) =>
                 ActivatorUtilities.CreateInstance<PageDownloadLoaderPage>(
                     sp,
@@ -192,7 +201,7 @@ public sealed class DownloadPageModule : IPageModule
             "Download.Left.LiteLoader",
             "lucide/egg",
             "install",
-            16,
+            17,
             (sp, _) =>
                 ActivatorUtilities.CreateInstance<PageDownloadLoaderPage>(
                     sp,
@@ -203,6 +212,7 @@ public sealed class DownloadPageModule : IPageModule
     private static readonly SubPageId[] _RustMcSubPages =
     [
         SubPageIds.DownloadMod,
+        SubPageIds.DownloadRustMcMods,
         SubPageIds.DownloadPack,
         SubPageIds.DownloadDataPack,
         SubPageIds.DownloadResourcePack,

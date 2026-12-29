@@ -721,6 +721,26 @@
     <sys:String x:Key="Download.Modpack.Unsupported.Message">rust-mc cannot run community Minecraft modpacks. This page is reserved for later</sys:String>
     <sys:String x:Key="Download.Modpack.Unsupported.Title">Modpacks are not supported yet</sys:String>
 
+    <!-- Download.RustMcMods -->
+
+    <sys:String x:Key="Download.RustMcMods.CustomClient">You are using a custom client. Its bundled mods must be built together with it, so put them into the mods folder yourself.</sys:String>
+    <sys:String x:Key="Download.RustMcMods.Description">These mods are released with the game and are updated together with it. In multiplayer, the server needs the same ones.</sys:String>
+    <sys:String x:Key="Download.RustMcMods.Failed">Bundled mod operation failed: {0}</sys:String>
+    <sys:String x:Key="Download.RustMcMods.Installed">Installed {0}. It takes effect the next time the game starts.</sys:String>
+    <sys:String x:Key="Download.RustMcMods.LoadFailed">Failed to get the list of bundled mods. Check your network and refresh.</sys:String>
+    <sys:String x:Key="Download.RustMcMods.Loading">Getting the list of bundled mods...</sys:String>
+    <sys:String x:Key="Download.RustMcMods.NoInfo">This mod is newer than the launcher and has no description yet.</sys:String>
+    <sys:String x:Key="Download.RustMcMods.NoInstance">There is no usable rust-mc instance yet. Download the game from the Launch page first.</sys:String>
+    <sys:String x:Key="Download.RustMcMods.OldClient">The installed rust-mc is too old for separate bundled mods. Start the game once and update it first.</sys:String>
+    <sys:String x:Key="Download.RustMcMods.Remove">Remove</sys:String>
+    <sys:String x:Key="Download.RustMcMods.Remove.Message">This will remove: {0}.&#xA;Blocks and items from them will be lost in your worlds, so back up first.</sys:String>
+    <sys:String x:Key="Download.RustMcMods.Remove.Title">Remove bundled mods</sys:String>
+    <sys:String x:Key="Download.RustMcMods.Removed">Removed {0}.</sys:String>
+    <sys:String x:Key="Download.RustMcMods.Requires"> Installs {0} as well.</sys:String>
+    <sys:String x:Key="Download.RustMcMods.Separator">, </sys:String>
+    <sys:String x:Key="Download.RustMcMods.Task">Install bundled mods: {0}</sys:String>
+    <sys:String x:Key="Download.RustMcMods.Title">Mods bundled with rust-mc {0} (installing to {1})</sys:String>
+
     <!-- Download.Left -->
 
     <sys:String x:Key="Download.Left.Cleanroom">Cleanroom</sys:String>
@@ -741,6 +761,7 @@
     <sys:String x:Key="Download.Left.NeoForge">NeoForge</sys:String>
     <sys:String x:Key="Download.Left.Optifine">OptiFine</sys:String>
     <sys:String x:Key="Download.Left.ResourcePack">Resource packs</sys:String>
+    <sys:String x:Key="Download.Left.RustMcMods">Bundled mods</sys:String>
     <sys:String x:Key="Download.Left.Shader">Shaders</sys:String>
     <sys:String x:Key="Download.Left.World">Worlds</sys:String>
 
@@ -3179,6 +3200,67 @@
     <sys:String x:Key="Setup.Misc.System.Telemetry.ToolTip">When enabled, the launcher will collect and report errors and device environment information. This helps developers fix potential issues and better plan and develop the launcher.&#xA;The following information will be collected: launcher errors, launcher version information and identifier, Windows system version and architecture, installed physical memory size, NAT and IPv6 support status, and whether original PCL, HMCL, or BakaXL have been used.&#xA;&#xA;This data is not associated with you, and we will never sell it to any third party. Not enabling this will not affect other features, but may affect developers' ability to fix potential bugs.&#xA;&#xA;This change will take effect after restarting the launcher.</sys:String>
     <sys:String x:Key="Setup.Misc.System.Telemetry.Unavailable">This version has been modified or is an unofficial build, so Sentry reporting is unavailable</sys:String>
     <sys:String x:Key="Setup.Misc.System.Title">System</sys:String>
+
+    <!-- RustMc.Mods -->
+
+    <sys:String x:Key="RustMc.Mods.betteranimalmodels.Info">New models and textures for cows, pigs, sheep, chickens, wolves, foxes and cats.</sys:String>
+    <sys:String x:Key="RustMc.Mods.betteranimalmodels.Name">Better Animal Models</sys:String>
+    <sys:String x:Key="RustMc.Mods.betteranimalsplus.Info">Twelve animals such as deer, bears, boars, squirrels and turkeys, with their meat, pelts and antlers.</sys:String>
+    <sys:String x:Key="RustMc.Mods.betteranimalsplus.Name">Better Animals Plus</sys:String>
+    <sys:String x:Key="RustMc.Mods.betterdays.Info">Time speeds by while you sleep, and day and night run at their own pace.</sys:String>
+    <sys:String x:Key="RustMc.Mods.betterdays.Name">Better Days</sys:String>
+    <sys:String x:Key="RustMc.Mods.butchercraft.Info">Meat hooks, butcher blocks and grinders to turn animals into cuts of meat, hides and heads.</sys:String>
+    <sys:String x:Key="RustMc.Mods.butchercraft.Name">Butchercraft</sys:String>
+    <sys:String x:Key="RustMc.Mods.cc_system_devices.Info">Computers and pocket computers that run Lua programs, with screens, keyboards and speakers.</sys:String>
+    <sys:String x:Key="RustMc.Mods.cc_system_devices.Name">System Computers</sys:String>
+    <sys:String x:Key="RustMc.Mods.corn_delight.Info">Two-block-tall corn and the dishes made from it.</sys:String>
+    <sys:String x:Key="RustMc.Mods.corn_delight.Name">Corn Delight</sys:String>
+    <sys:String x:Key="RustMc.Mods.curios.Info">Slots for back items, belts, charms and more, next to the inventory.</sys:String>
+    <sys:String x:Key="RustMc.Mods.curios.Name">Curios</sys:String>
+    <sys:String x:Key="RustMc.Mods.diorama.Info">Press M for the world map, plus a minimap and waypoints.</sys:String>
+    <sys:String x:Key="RustMc.Mods.diorama.Name">Diorama Map</sys:String>
+    <sys:String x:Key="RustMc.Mods.effortless.Info">Hold Left Alt to pick lines, walls, cubes, circles and more, then build or break in bulk with undo.</sys:String>
+    <sys:String x:Key="RustMc.Mods.effortless.Name">Effortless Structure</sys:String>
+    <sys:String x:Key="RustMc.Mods.farmers_dislikes.Info">Livestock must be tamed and fed, with troughs, coops, sickles, mice and scarecrows.</sys:String>
+    <sys:String x:Key="RustMc.Mods.farmers_dislikes.Name">Farmers Dislikes</sys:String>
+    <sys:String x:Key="RustMc.Mods.farmersdelight.Info">Cooking pots, cutting boards, new crops and many dishes.</sys:String>
+    <sys:String x:Key="RustMc.Mods.farmersdelight.Name">Farmer's Delight</sys:String>
+    <sys:String x:Key="RustMc.Mods.ftbessentials.Info">Commands for homes, warps, back, random teleport and more.</sys:String>
+    <sys:String x:Key="RustMc.Mods.ftbessentials.Name">FTB Essentials</sys:String>
+    <sys:String x:Key="RustMc.Mods.incontrol.Info">Control spawns, drops and interactions with rule files, for people who write their own rules.</sys:String>
+    <sys:String x:Key="RustMc.Mods.incontrol.Name">InControl</sys:String>
+    <sys:String x:Key="RustMc.Mods.jei.Info">Lists every item next to the inventory, with search and recipes on click.</sys:String>
+    <sys:String x:Key="RustMc.Mods.jei.Name">Just Enough Items</sys:String>
+    <sys:String x:Key="RustMc.Mods.kaleidoscope_cookery.Info">Woks, stockpots, steamers, millstones, teapots, tables and chairs.</sys:String>
+    <sys:String x:Key="RustMc.Mods.kaleidoscope_cookery.Name">Kaleidoscope Cookery</sys:String>
+    <sys:String x:Key="RustMc.Mods.kaleidoscope_grilling.Info">Grills, skewers, seasonings, oil presses and vats.</sys:String>
+    <sys:String x:Key="RustMc.Mods.kaleidoscope_grilling.Name">Kaleidoscope Grilling</sys:String>
+    <sys:String x:Key="RustMc.Mods.kaleidoscope_tavern.Info">Grapes, barrels, pressing tubs, wines and cocktails, plus racks and decorations.</sys:String>
+    <sys:String x:Key="RustMc.Mods.kaleidoscope_tavern.Name">Kaleidoscope Tavern</sys:String>
+    <sys:String x:Key="RustMc.Mods.mcwfurnitures.Info">Cabinets and other furniture with storage. The textures, names and recipes are in the original jar, so also install Macaw's Furniture from the Mods page.</sys:String>
+    <sys:String x:Key="RustMc.Mods.mcwfurnitures.Name">Macaw's Furniture</sys:String>
+    <sys:String x:Key="RustMc.Mods.parcool.Info">Sprinting, rolling, vaulting, ledge hanging, wall running and sliding, with stamina.</sys:String>
+    <sys:String x:Key="RustMc.Mods.parcool.Name">ParCool</sys:String>
+    <sys:String x:Key="RustMc.Mods.passablefoliage.Info">Walk through leaves, which also break your fall.</sys:String>
+    <sys:String x:Key="RustMc.Mods.passablefoliage.Name">Passable Foliage</sys:String>
+    <sys:String x:Key="RustMc.Mods.pointblank.Info">61 guns with attachments, ammo and a customization screen. Back and belt slots need Curios.</sys:String>
+    <sys:String x:Key="RustMc.Mods.pointblank.Name">Point Blank</sys:String>
+    <sys:String x:Key="RustMc.Mods.polymorph.Info">Pick the result when one crafting pattern can make several items.</sys:String>
+    <sys:String x:Key="RustMc.Mods.polymorph.Name">Polymorph</sys:String>
+    <sys:String x:Key="RustMc.Mods.real_earth.Info">A new world type generated from real Earth terrain.</sys:String>
+    <sys:String x:Key="RustMc.Mods.real_earth.Name">Real Earth</sys:String>
+    <sys:String x:Key="RustMc.Mods.realcamera.Info">The first-person camera follows your head, so you can look down and see your body.</sys:String>
+    <sys:String x:Key="RustMc.Mods.realcamera.Name">Real Camera</sys:String>
+    <sys:String x:Key="RustMc.Mods.refurbished_furniture.Info">Tables, chairs, cabinets, kitchen appliances, TVs, computers and mailboxes, with wired power.</sys:String>
+    <sys:String x:Key="RustMc.Mods.refurbished_furniture.Name">Refurbished Furniture</sys:String>
+    <sys:String x:Key="RustMc.Mods.sophisticatedbackpacks.Info">Five tiers of backpacks and dozens of upgrades.</sys:String>
+    <sys:String x:Key="RustMc.Mods.sophisticatedbackpacks.Name">Sophisticated Backpacks</sys:String>
+    <sys:String x:Key="RustMc.Mods.trees.Info">Trees with round branches that grow in stages, fall when cut and shed leaves.</sys:String>
+    <sys:String x:Key="RustMc.Mods.trees.Name">Falling Trees</sys:String>
+    <sys:String x:Key="RustMc.Mods.vanilla_extra.Info">Adds vanilla monsters and armor: zombies, skeletons, creepers and spiders at night.</sys:String>
+    <sys:String x:Key="RustMc.Mods.vanilla_extra.Name">Vanilla Extra</sys:String>
+    <sys:String x:Key="RustMc.Mods.warbornrenewed.Info">Helmets, body armor, ghillie suits, night vision and binoculars.</sys:String>
+    <sys:String x:Key="RustMc.Mods.warbornrenewed.Name">WarBorn Renewed</sys:String>
 
     <!-- Setup.RustMc -->
 
